@@ -258,6 +258,11 @@ async function wizardStep1Render(body) {
     api('/api/countries'),
     api('/api/location_types'),
   ]);
+  if (isApiError(locs) || isApiError(countries) || isApiError(locTypes)) {
+    const err = isApiError(locs) ? locs : (isApiError(countries) ? countries : locTypes);
+    body.innerHTML = emptyState({ icon: '📍', title: 'Nie udało się wczytać miejsc', message: apiErrorMessage(err, 'Spróbuj ponownie.') });
+    return;
+  }
   wizardState.allLocs = locs;
   wizardState.countries = countries;
   wizardState.locTypes = locTypes;
@@ -507,6 +512,11 @@ async function wizardSaveNewLocation() {
 async function wizardStep2Render(body) {
   body.innerHTML = skeletonCards(3);
   const [persons, relTypes] = await Promise.all([api('/api/persons'), api('/api/relation_types')]);
+  if (isApiError(persons) || isApiError(relTypes)) {
+    const err = isApiError(persons) ? persons : relTypes;
+    body.innerHTML = emptyState({ icon: '👥', title: 'Nie udało się wczytać uczestników', message: apiErrorMessage(err, 'Spróbuj ponownie.') });
+    return;
+  }
   wizardState.relTypes = relTypes;
 
   const addedIds = new Set(wizardState.participants.map(p => p.id));

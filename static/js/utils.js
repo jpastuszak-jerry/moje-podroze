@@ -53,26 +53,51 @@ const HOME_COORDS = [53.1583, 18.0494];
 const HOME_ZOOM = 7;
 const MAIN_ROUTES = ['travels', 'locations', 'map', 'stats'];
 
+let _authRedirectPending = false;
+
+function handleUnauthorizedResponse() {
+  if (_authRedirectPending) return;
+  _authRedirectPending = true;
+  toast('Sesja wygasła — zaloguj się ponownie', 'error');
+  if (typeof window !== 'undefined' && window.location && typeof window.location.reload === 'function') {
+    setTimeout(() => {
+      window.location.reload();
+    }, 300);
+  }
+}
+
 async function api(path) {
   try {
     const r = await fetch(API + path);
     const body = await r.json().catch(() => ({}));
+    if (r.status === 401) {
+      handleUnauthorizedResponse();
+      return decorateApiError(body, 401, 'Sesja wygasła');
+    }
     if (r.status === 503) {
-      if (body && body.error === 'offline') {
+      const isOffline = Boolean(body && body.error === 'offline');
+      if (isOffline) {
         toast('Brak połączenia — danych nie ma w cache', 'error');
       }
-      return Array.isArray(body) ? body : [];
+      return decorateApiError(
+        isOffline ? body : (body && !Array.isArray(body) ? body : { error: 'Usługa chwilowo niedostępna' }),
+        503,
+        'Usługa chwilowo niedostępna',
+      );
     }
     if (!r.ok) {
-      return body && !Array.isArray(body)
-        ? { ...body, status: r.status }
-        : { error: 'Błąd serwera: ' + r.status, status: r.status };
+      return decorateApiError(body, r.status);
     }
     return body;
   } catch {
     console.error('Błąd sieci:', path);
-    if (navigator.onLine) toast('Błąd sieci — spróbuj ponownie', 'error');
-    return [];
+    const isOffline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    if (!isOffline) toast('Błąd sieci — spróbuj ponownie', 'error');
+    return {
+      error: isOffline ? 'offline' : 'Błąd sieci — spróbuj ponownie',
+      status: 0,
+      networkError: true,
+    };
   }
 }
 
@@ -125,6 +150,7 @@ function apiErrorMessage(err, fallback = 'Nie udało się wykonać operacji') {
   if (!err) return fallback;
   if (typeof err === 'string') return err;
   const raw = String(err.error || '').trim();
+  if (raw === 'unauthorized' || err.status === 401) return 'Sesja wygasła — zaloguj się ponownie.';
   if (raw === 'offline') return 'Brak połączenia — spróbuj ponownie, gdy internet wróci.';
   if (raw === 'Not found' || err.status === 404) return 'Nie znaleziono rekordu albo został już usunięty.';
   if (raw) return raw;
@@ -166,9 +192,14 @@ async function _mutationFetch(path, opts) {
   } catch {
     return { error: 'offline' };
   }
+  if (r.status === 401) {
+    const body = await r.json().catch(() => ({}));
+    handleUnauthorizedResponse();
+    return decorateApiError(body, 401, 'Sesja wygasła');
+  }
   if (r.status === 503) {
     const body = await r.json().catch(() => ({ error: 'offline' }));
-    return body;
+    return decorateApiError(body, 503, 'Usługa chwilowo niedostępna');
   }
   if (!r.ok) {
     const body = await r.json().catch(() => ({}));
@@ -194,22 +225,7 @@ async function apiPut(path, body) {
 }
 
 async function apiDelete(path) {
-  let r;
-  try {
-    r = await fetch(API + path, { method: 'DELETE' });
-  } catch {
-    return { error: 'offline' };
-  }
-  if (r.status === 503) {
-    const body = await r.json().catch(() => ({ error: 'offline' }));
-    return body;
-  }
-  if (!r.ok) {
-    const body = await r.json().catch(() => ({}));
-    return decorateApiError(body, r.status);
-  }
-  invalidateFrontendDataCaches();
-  return {};
+  return _mutationFetch(path, { method: 'DELETE' });
 }
 
 function parseDate(s) {

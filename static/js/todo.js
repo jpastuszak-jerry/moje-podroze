@@ -79,8 +79,8 @@ async function renderTodo() {
     renderGeneration !== todoRenderGeneration
     || currentTab !== 'todo'
   ) return;
-  if (data.error) {
-    view.innerHTML = emptyState({ icon: '✍️', title: 'Nie udało się wczytać listy', message: data.error });
+  if (isApiError(data)) {
+    view.innerHTML = emptyState({ icon: '✍️', title: 'Nie udało się wczytać listy', message: apiErrorMessage(data, 'Spróbuj ponownie.') });
     return;
   }
 

@@ -2,6 +2,10 @@ async function openPersonsModal() {
   if (!beginOverlayOpen('persons-overlay')) return;
   try {
   const [persons, relTypes] = await Promise.all([api('/api/persons'), api('/api/relation_types')]);
+  if (isApiError(persons) || isApiError(relTypes)) {
+    toastApiError(isApiError(persons) ? persons : relTypes, 'Nie udało się wczytać listy osób');
+    return;
+  }
   const relOpts = renderSelectOptions(relTypes, '', {
     emptyOption: '– typ relacji –',
     valueKey: 'id',

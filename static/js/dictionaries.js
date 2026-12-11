@@ -2,6 +2,10 @@ async function openDictionaryModal(apiPath, title) {
   if (!beginOverlayOpen('dict-overlay')) return;
   try {
   const items = await api(apiPath);
+  if (isApiError(items) || !Array.isArray(items)) {
+    toastApiError(items, 'Nie udało się wczytać słownika');
+    return;
+  }
   const overlay = document.createElement('div'); overlay.className = 'modal-overlay'; overlay.id = 'dict-overlay';
   overlay.innerHTML = `<div class="modal"><div class="modal-handle"></div>
     <div class="modal-header"><span class="modal-title">${title}</span>

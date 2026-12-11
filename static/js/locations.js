@@ -74,8 +74,8 @@ async function renderLocations(q) {
     renderGeneration !== locationScreenRenderGeneration
     || document.getElementById('loc-list') !== list
   ) return;
-  if (isApiError(locs)) {
-    list.innerHTML = emptyState({ icon: '📍', title: 'Nie udało się wczytać miejsc', message: locs.error });
+  if (isApiError(locs) || !Array.isArray(locs)) {
+    list.innerHTML = emptyState({ icon: '📍', title: 'Nie udało się wczytać miejsc', message: apiErrorMessage(locs, 'Spróbuj ponownie.') });
     return;
   }
   populateLocationFilters(allLocationsCache);
@@ -1138,8 +1138,8 @@ async function renderLocationTodo(params = {}) {
     || document.getElementById('view') !== view
     || currentTab !== 'locationTodo'
   ) return;
-  if (data.error) {
-    view.innerHTML = emptyState({ icon: '📍', title: 'Nie udało się wczytać listy', message: data.error });
+  if (isApiError(data)) {
+    view.innerHTML = emptyState({ icon: '📍', title: 'Nie udało się wczytać listy', message: apiErrorMessage(data, 'Spróbuj ponownie.') });
     return;
   }
 
@@ -1294,6 +1294,15 @@ async function openEditLocationModal(id, options = {}) {
     api('/api/location_types'),
     getAllLocations()
   ]);
+  if (isApiError(loc) || !loc || !loc.id) {
+    toastApiError(loc, 'Nie udało się wczytać miejsca');
+    return;
+  }
+  if (isApiError(countries) || isApiError(locTypes)) {
+    toastApiError(isApiError(countries) ? countries : locTypes, 'Nie udało się wczytać słowników');
+    return;
+  }
+  const safeAllLocs = Array.isArray(allLocs) ? allLocs : [];
   const overlay = document.createElement('div'); overlay.className = 'modal-overlay'; overlay.id = 'edit-loc-overlay';
   overlay.innerHTML = `<div class="modal"><div class="modal-handle"></div>
     <div class="modal-header"><span class="modal-title">Edytuj miejsce</span>
@@ -1330,7 +1339,7 @@ async function openEditLocationModal(id, options = {}) {
         Zapisz zmiany
       </button>
     </div></div>`;
-  overlay._allLocs = allLocs.filter(l => l.id !== id);
+  overlay._allLocs = safeAllLocs.filter(l => l.id !== id);
   overlay._currentParentId = loc.parent_location_id || null;
   overlay._returnToTravelMap = options.returnToTravelMap === true
     || (options.returnToTravelMap !== false && hasTravelMapReturnContext());
@@ -1560,6 +1569,11 @@ async function openNewLocationModal(travelId, travelStart, travelEnd) {
   try {
   document.getElementById('loc-picker-overlay')?.remove();
   const [countries, locTypes, allLocs] = await Promise.all([api('/api/countries'), api('/api/location_types'), getAllLocations()]);
+  if (isApiError(countries) || isApiError(locTypes)) {
+    toastApiError(isApiError(countries) ? countries : locTypes, 'Nie udało się wczytać słowników');
+    return;
+  }
+  const safeAllLocs = Array.isArray(allLocs) ? allLocs : [];
   const overlay = document.createElement('div'); overlay.className = 'modal-overlay'; overlay.id = 'new-loc-overlay';
   overlay.innerHTML = `<div class="modal"><div class="modal-handle"></div>
     <div class="modal-header"><span class="modal-title">Nowe miejsce</span>
@@ -1574,7 +1588,7 @@ async function openNewLocationModal(travelId, travelStart, travelEnd) {
       })}
     </div></div>`;
   overlay._travelId = travelId || null; overlay._travelStart = travelStart || null;
-  overlay._travelEnd = travelEnd || null; overlay._allLocs = allLocs;
+  overlay._travelEnd = travelEnd || null; overlay._allLocs = safeAllLocs;
   overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(overlay); });
   document.body.appendChild(overlay);
   attachDragToDismiss(overlay, '.modal', () => closeModal(overlay));
@@ -1647,6 +1661,10 @@ async function openAddLocationToTravel(travelId, travelStart, travelEnd) {
   if (!beginOverlayOpen('loc-picker-overlay')) return;
   try {
   const locs = await getAllLocations();
+  if (!Array.isArray(locs)) {
+    toastApiError(locs, 'Nie udało się wczytać miejsc');
+    return;
+  }
   const overlay = document.createElement('div'); overlay.className = 'modal-overlay'; overlay.id = 'loc-picker-overlay';
   overlay.innerHTML = `<div class="modal"><div class="modal-handle"></div>
     <div class="modal-header"><span class="modal-title">Dodaj miejsce do podróży</span>
@@ -1775,6 +1793,10 @@ async function openTrashModal() {
   if (!beginOverlayOpen('trash-overlay')) return;
   try {
   const data = await api('/api/trash');
+  if (isApiError(data)) {
+    toastApiError(data, 'Nie udało się wczytać kosza');
+    return;
+  }
   const overlay = document.createElement('div');
   overlay.className = 'modal-overlay'; overlay.id = 'trash-overlay';
   overlay.innerHTML = `<div class="modal"><div class="modal-handle"></div>
@@ -1843,6 +1865,10 @@ async function restoreFromTrash(kind, id) {
     removeWithSlide(row, async () => {
       toast('Przywrócono', 'success');
       const data = await api('/api/trash');
+      if (isApiError(data)) {
+        toastApiError(data, 'Nie udało się odświeżyć kosza');
+        return;
+      }
       renderTrashBody(data);
     });
   });
@@ -1863,6 +1889,10 @@ async function hardDeleteFromTrash(kind, id) {
     removeWithSlide(row, async () => {
       toast('Usunięto trwale', 'success');
       const data = await api('/api/trash');
+      if (isApiError(data)) {
+        toastApiError(data, 'Nie udało się odświeżyć kosza');
+        return;
+      }
       renderTrashBody(data);
     });
   });

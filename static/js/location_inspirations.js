@@ -371,9 +371,9 @@ async function renderLocationInspirations(params = {}) {
     || document.getElementById('view') !== view
     || currentTab !== 'locationWishlist'
   ) return;
-  if (inspirations.error || collectionsPayload.error) {
-    const err = inspirations.error || collectionsPayload.error;
-    view.innerHTML = emptyState({ icon: '☆', title: 'Nie udalo sie wczytac inspiracji', message: err });
+  if (isApiError(inspirations) || isApiError(collectionsPayload)) {
+    const err = isApiError(inspirations) ? inspirations : collectionsPayload;
+    view.innerHTML = emptyState({ icon: '☆', title: 'Nie udało się wczytać inspiracji', message: apiErrorMessage(err, 'Spróbuj ponownie.') });
     return;
   }
 
@@ -490,6 +490,11 @@ async function openNewInspirationModal() {
       api('/api/location_types'),
       getAllLocations(),
     ]);
+    if (isApiError(countries) || isApiError(locTypes)) {
+      toastApiError(isApiError(countries) ? countries : locTypes, 'Nie udało się wczytać słowników');
+      return;
+    }
+    const safeAllLocs = Array.isArray(allLocs) ? allLocs : [];
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay';
     overlay.id = 'new-inspiration-overlay';
@@ -508,7 +513,7 @@ async function openNewInspirationModal() {
           saveBtnLabel: 'Zapisz na liscie marzen',
         })}
       </div></div>`;
-    overlay._allLocs = allLocs;
+    overlay._allLocs = safeAllLocs;
     overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(overlay); });
     document.body.appendChild(overlay);
     attachDragToDismiss(overlay, '.modal', () => closeModal(overlay));
@@ -606,6 +611,10 @@ async function openExistingInspirationPicker() {
   if (!beginOverlayOpen('existing-inspiration-overlay')) return;
   try {
     const [locs, inspirations] = await Promise.all([getAllLocations(), getLocationInspirationsData()]);
+    if (!Array.isArray(locs) || isApiError(inspirations)) {
+      toastApiError(!Array.isArray(locs) ? locs : inspirations, 'Nie udało się wczytać miejsc');
+      return;
+    }
     const inspiredIds = new Set((inspirations.items || []).map(item => Number(item.id)));
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay';

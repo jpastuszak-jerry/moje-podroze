@@ -2024,4 +2024,107 @@ assert.deepEqual(
   'critical UI smoke covers the main app screens',
 );
 
+// Regression tests for API error handling (503, network error, 401 session expiry)
+function createIsolatedContext(scriptPaths) {
+  const ctx = {
+    console,
+    setTimeout,
+    clearTimeout,
+    navigator: { onLine: true },
+    localStorage: { getItem() { return null; }, setItem() {} },
+    matchMedia() { return { matches: false }; },
+    indexedDB: { open() { throw new Error('IndexedDB unavailable'); } },
+    window: { addEventListener() {}, location: { hash: '#/travels', reload() {} } },
+    document: {
+      body: { appendChild() {}, classList: classListStub(), contains() { return false; } },
+      documentElement: { setAttribute() {} },
+      createElement() { return elementStub(); },
+      getElementById() { return null; },
+      querySelector() { return null; },
+      querySelectorAll() { return []; },
+      addEventListener() {},
+    },
+  };
+  ctx.globalThis = ctx;
+  vm.createContext(ctx);
+  for (const scriptPath of scriptPaths) {
+    vm.runInContext(fs.readFileSync(scriptPath, 'utf8'), ctx, { filename: scriptPath });
+  }
+  return ctx;
+}
+
+{
+  const errCtx = createIsolatedContext([utilsPath]);
+  const toasts = [];
+  let reloads = 0;
+  errCtx.toast = (msg, type) => toasts.push({ msg, type });
+  errCtx.window.location = {
+    hash: '#/travels',
+    reload: () => { reloads += 1; },
+  };
+  errCtx.setTimeout = (fn) => { fn(); return 1; };
+
+  // 1. 503 offline returns error object instead of []
+  errCtx.fetch = async () => ({
+    ok: false,
+    status: 503,
+    json: async () => ({ error: 'offline' }),
+  });
+  const offlineRes = await errCtx.api('/api/locations/todo');
+  assert.equal(Array.isArray(offlineRes), false, 'api() must not return [] on 503');
+  assert.equal(errCtx.isApiError(offlineRes), true, '503 response is recognized as API error');
+  assert.equal(offlineRes.status, 503);
+
+  // 2. Network error returns error object instead of []
+  errCtx.navigator.onLine = true;
+  errCtx.fetch = async () => { throw new Error('ECONNRESET'); };
+  const netRes = await errCtx.api('/api/stats/overview');
+  assert.equal(Array.isArray(netRes), false, 'api() must not return [] on network error');
+  assert.equal(errCtx.isApiError(netRes), true, 'network failure is recognized as API error');
+  assert.equal(netRes.status, 0);
+
+  // 3. 401 triggers debounced session expiry toast + reload
+  errCtx.fetch = async () => ({
+    ok: false,
+    status: 401,
+    json: async () => ({ error: 'unauthorized' }),
+  });
+  const unauthRead = await errCtx.api('/api/travels');
+  const unauthWrite = await errCtx.apiPost('/api/travels', {});
+  assert.equal(unauthRead.status, 401);
+  assert.equal(unauthWrite.status, 401);
+  assert.equal(reloads, 1, 'simultaneous 401 responses trigger a single reload');
+  assert.match(errCtx.apiErrorMessage(unauthRead), /Sesja wygasła/, '401 maps to clear Polish session message');
+}
+
+// Error screens must not show misleading "all complete" copy on 503/offline
+{
+  const failCtx = createIsolatedContext([utilsPath, componentsPath, locationsPath, todoPath]);
+  const failView = elementStub();
+  const origGetById = failCtx.document.getElementById;
+  failCtx.document.getElementById = (id) => (id === 'view' ? failView : origGetById(id));
+  failCtx.toast = () => {};
+  failCtx.fetch = async () => ({
+    ok: false,
+    status: 503,
+    json: async () => ({ error: 'offline' }),
+  });
+
+  vm.runInContext("currentTab = 'locationTodo'", failCtx);
+  await failCtx.renderLocationTodo();
+  assert.match(failView.innerHTML, /Nie udało się wczytać listy/, 'locationTodo shows error state on 503');
+  assert.doesNotMatch(failView.innerHTML, /Wszystkie miejsca wyglądają kompletnie/, 'locationTodo does not claim all complete on 503');
+
+  vm.runInContext("currentTab = 'todo'", failCtx);
+  await failCtx.renderTodo();
+  assert.match(failView.innerHTML, /Nie udało się wczytać listy/, 'todo shows error state on 503');
+  assert.doesNotMatch(failView.innerHTML, /Nie ma nic do uzupełnienia/, 'todo does not claim all complete on 503');
+
+  const editToasts = [];
+  failCtx.toast = (msg, type) => editToasts.push({ msg, type });
+  await failCtx.openEditLocationModal(999);
+  assert.equal(failCtx.document.getElementById('edit-loc-overlay'), null, 'edit modal does not open on API error');
+  assert.equal(editToasts.some(t => t.type === 'error'), true, 'edit modal reports API error via toast');
+}
+
 console.log('JS smoke tests passed');
