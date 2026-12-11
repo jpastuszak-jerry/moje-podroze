@@ -573,7 +573,8 @@ def healthz():
         query("SELECT 1 AS ok", one=True)
         return jsonify({'status': 'ok', 'db': 'ok', 'build': build}), 200
     except Exception as e:
-        return jsonify({'status': 'error', 'db': 'down', 'detail': str(e)[:200], 'build': build}), 503
+        app.logger.exception('Healthcheck database probe failed', exc_info=e)
+        return jsonify({'status': 'error', 'db': 'down', 'build': build}), 503
 
 
 if __name__ == '__main__':

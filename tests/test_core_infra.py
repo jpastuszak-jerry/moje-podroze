@@ -108,9 +108,124 @@ class CoreInfrastructureTests(unittest.TestCase):
             self.assertFalse(db.autocommit)
             core.close_db()
 
-        pool_cls.assert_called_once_with(2, 4, 'postgresql://example')
+        pool_cls.assert_called_once_with(2, 4, 'postgresql://example', **core.DB_CONNECT_KWARGS)
         self.assertEqual(db.rollbacks, 1)
         self.assertEqual(pool.returned, [(db, False)])
+
+    def test_get_db_discards_closed_pooled_connection_and_acquires_fresh_one(self):
+        app = Flask(__name__)
+        stale = FakeDb()
+        stale.closed = 1
+        fresh = FakeDb()
+
+        class SequencePool:
+            def __init__(self, connections):
+                self.connections = list(connections)
+                self.returned = []
+
+            def getconn(self):
+                return self.connections.pop(0)
+
+            def putconn(self, db, close=False):
+                self.returned.append((db, close))
+
+        pool = SequencePool([stale, fresh])
+        with (
+            patch.object(core, 'DATABASE_URL', 'postgresql://example'),
+            patch.object(core.psycopg2.pool, 'ThreadedConnectionPool', return_value=pool),
+            app.app_context(),
+        ):
+            self.assertIs(core.get_db(), fresh)
+            self.assertFalse(fresh.autocommit)
+            core.close_db()
+
+        self.assertEqual(pool.returned, [(stale, True), (fresh, False)])
+
+    def test_close_db_returns_broken_connection_to_pool_when_rollback_fails(self):
+        app = Flask(__name__)
+
+        class BrokenRollbackDb(FakeDb):
+            def rollback(self):
+                raise core.psycopg2.OperationalError('server closed the connection unexpectedly')
+
+        db = BrokenRollbackDb()
+        pool = FakePool(db)
+        with (
+            patch.object(core, 'DATABASE_URL', 'postgresql://example'),
+            patch.object(core.psycopg2.pool, 'ThreadedConnectionPool', return_value=pool),
+            app.app_context(),
+        ):
+            core.get_db()
+            core.close_db()
+
+        self.assertEqual(pool.returned, [(db, True)])
+
+    def test_query_retries_once_on_stale_pooled_connection(self):
+        app = Flask(__name__)
+
+        class StaleQueryCursor(FakeCursor):
+            def execute(self, sql, params=()):
+                raise core.psycopg2.OperationalError('SSL SYSCALL error: EOF detected')
+
+        class StaleQueryDb(FakeDb):
+            def cursor(self, cursor_factory=None):
+                return StaleQueryCursor(self)
+
+            def rollback(self):
+                raise core.psycopg2.InterfaceError('connection already closed')
+
+        class HealthyQueryCursor(FakeCursor):
+            def fetchone(self):
+                return {'ok': 1}
+
+        class HealthyQueryDb(FakeDb):
+            def cursor(self, cursor_factory=None):
+                return HealthyQueryCursor(self)
+
+        class SequencePool:
+            def __init__(self, connections):
+                self.connections = list(connections)
+                self.returned = []
+
+            def getconn(self):
+                return self.connections.pop(0)
+
+            def putconn(self, db, close=False):
+                self.returned.append((db, close))
+
+        stale = StaleQueryDb()
+        fresh = HealthyQueryDb()
+        pool = SequencePool([stale, fresh])
+
+        with (
+            patch.object(core, 'DATABASE_URL', 'postgresql://example'),
+            patch.object(core.psycopg2.pool, 'ThreadedConnectionPool', return_value=pool),
+            app.app_context(),
+        ):
+            row = core.query('SELECT 1 AS ok', one=True)
+            core.close_db()
+
+        self.assertEqual(row, {'ok': 1})
+        self.assertEqual(pool.returned, [(stale, True), (fresh, False)])
+
+    def test_healthz_hides_database_exception_details_from_public_response(self):
+        import app as app_module
+
+        client = app_module.app.test_client()
+        secret_error = RuntimeError('password authentication failed for user secret_db_user')
+        with (
+            patch.object(app_module, 'query', side_effect=secret_error),
+            patch.object(app_module.app.logger, 'exception') as logged,
+        ):
+            response = client.get('/healthz')
+
+        self.assertEqual(response.status_code, 503)
+        payload = response.get_json()
+        self.assertEqual(payload['status'], 'error')
+        self.assertEqual(payload['db'], 'down')
+        self.assertNotIn('detail', payload)
+        self.assertNotIn('secret_db_user', response.get_data(as_text=True))
+        logged.assert_called_once_with('Healthcheck database probe failed', exc_info=secret_error)
 
     def test_execute_commits_and_marks_write_version(self):
         db = FakeDb()

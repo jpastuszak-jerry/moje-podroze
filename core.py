@@ -24,6 +24,12 @@ def _env_int(name, default):
 
 DB_POOL_MINCONN = max(1, _env_int('DB_POOL_MINCONN', 1))
 DB_POOL_MAXCONN = max(DB_POOL_MINCONN, _env_int('DB_POOL_MAXCONN', 5))
+DB_CONNECT_KWARGS = {
+    'keepalives': 1,
+    'keepalives_idle': 30,
+    'keepalives_interval': 10,
+    'keepalives_count': 5,
+}
 SCHEMA_MIGRATION_LOCK_ID = 0x4D505F534348454D
 
 _db_pool = None
@@ -48,13 +54,26 @@ def get_db_pool():
                     DB_POOL_MINCONN,
                     DB_POOL_MAXCONN,
                     DATABASE_URL,
+                    **DB_CONNECT_KWARGS,
                 )
     return _db_pool
 
 
+def _acquire_pooled_connection(pool):
+    conn = pool.getconn()
+    if getattr(conn, 'closed', False):
+        pool.putconn(conn, close=True)
+        conn = pool.getconn()
+    return conn
+
+
 def get_db():
+    existing = g.get('db')
+    if existing is not None and getattr(existing, 'closed', False):
+        close_db()
     if 'db' not in g:
-        g.db = get_db_pool().getconn()
+        pool = get_db_pool()
+        g.db = _acquire_pooled_connection(pool)
         g.db_from_pool = True
         g.db.autocommit = False
     return g.db
@@ -63,13 +82,27 @@ def get_db():
 def close_db(e=None):
     db = g.pop('db', None)
     db_from_pool = g.pop('db_from_pool', False)
-    if db:
-        if not db.closed:
+    if not db:
+        return
+    broken = bool(getattr(db, 'closed', False))
+    if not broken:
+        try:
             db.rollback()
-        if db_from_pool and _db_pool:
-            _db_pool.putconn(db, close=bool(db.closed))
-        else:
+        except Exception:
+            broken = True
+    if db_from_pool and _db_pool:
+        try:
+            _db_pool.putconn(db, close=broken or bool(getattr(db, 'closed', False)))
+        except Exception:
+            try:
+                db.close()
+            except Exception:
+                pass
+    elif not getattr(db, 'closed', False):
+        try:
             db.close()
+        except Exception:
+            pass
 
 
 def mark_db_write():
@@ -84,10 +117,18 @@ def get_db_write_version():
 
 
 def query(sql, params=(), one=False):
-    db = get_db()
-    with db.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-        cur.execute(sql, params)
-        return cur.fetchone() if one else cur.fetchall()
+    for attempt in range(2):
+        db = get_db()
+        from_pool = bool(g.get('db_from_pool', False))
+        try:
+            with db.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
+                cur.execute(sql, params)
+                return cur.fetchone() if one else cur.fetchall()
+        except (psycopg2.OperationalError, psycopg2.InterfaceError):
+            if attempt == 0 and from_pool:
+                close_db()
+                continue
+            raise
 
 
 def execute(sql, params=()):
