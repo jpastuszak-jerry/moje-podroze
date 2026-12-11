@@ -2669,3 +2669,29 @@ button.yearbook-highlight { cursor: pointer; }
     height: auto;
   }
 }
+
+.cost-ranking-group + .cost-ranking-group {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.cost-ranking-currency {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text2);
+  margin-bottom: 6px;
+}
+
+.cost-ranking-clickable {
+  border-radius: 6px;
+  padding: 2px 4px;
+  margin-left: -4px;
+  margin-right: -4px;
+  transition: background 0.15s ease;
+}
+
+.cost-ranking-clickable:hover {
+  background: var(--bg);
+}

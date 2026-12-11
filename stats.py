@@ -28,6 +28,7 @@ def _env_int(name, default):
 
 
 STATS_CACHE_TTL_SECONDS = max(0, _env_int('STATS_CACHE_TTL_SECONDS', 60))
+STATS_CACHE_MAX_ENTRIES = max(1, _env_int('STATS_CACHE_MAX_ENTRIES', 16))
 _stats_payload_cache = {}
 _stats_overview_cache = {}
 _stats_section_cache = {}
@@ -48,13 +49,22 @@ def _cached_payload(cache, year, builder):
         return builder(year)
 
     now = time.monotonic()
-    key = _cache_key(year)
+    write_version = get_db_write_version()
+    key = (year, write_version)
     cached = cache.get(key)
     if cached and cached['expires_at'] > now:
         return copy.deepcopy(cached['payload'])
 
     payload = builder(year)
-    cache.clear()
+    stale_keys = [
+        existing_key
+        for existing_key, entry in cache.items()
+        if existing_key[1] != write_version or entry['expires_at'] <= now
+    ]
+    for stale_key in stale_keys:
+        cache.pop(stale_key, None)
+    while len(cache) >= STATS_CACHE_MAX_ENTRIES:
+        cache.pop(next(iter(cache)), None)
     cache[key] = {
         'expires_at': now + STATS_CACHE_TTL_SECONDS,
         'payload': copy.deepcopy(payload),
@@ -148,6 +158,7 @@ def _period_base(year=None):
             bucket['days'] += days
             if start and end and full_days > 0:
                 paid_trips.append({
+                    'id': t.get('id'),
                     'name': t.get('name'),
                     'amount': round(amount, 2),
                     'currency': cur,
@@ -182,24 +193,52 @@ def _period_base(year=None):
             'median_trip': round(median(amounts), 2),
             'avg_per_day': round(total / days, 2) if days else None,
         })
-    cost_summary.sort(key=lambda item: item['total'], reverse=True)
+    cost_summary.sort(key=lambda item: (-item['trip_count'], item['currency'] != 'PLN', -item['total'], item['currency']))
+    currency_order = [item['currency'] for item in cost_summary]
 
-    top_expensive = [
-        {k: trip[k] for k in ('name', 'amount', 'currency', 'start_date', 'end_date', 'days')}
-        for trip in sorted(
-            paid_trips,
-            key=lambda item: (item['_sort_amount'], item['start_date']),
-            reverse=True,
-        )[:10]
-    ]
-    cost_per_day = [
-        {k: trip[k] for k in ('name', 'amount', 'currency', 'days', 'cost_per_day')}
-        for trip in sorted(
-            paid_trips,
-            key=lambda item: (item['cost_per_day'], item['_sort_amount']),
-            reverse=True,
-        )[:5]
-    ]
+    paid_by_currency = {}
+    for trip in paid_trips:
+        paid_by_currency.setdefault(trip['currency'], []).append(trip)
+
+    top_expensive_by_currency = []
+    cost_per_day_by_currency = []
+    for cur in currency_order:
+        trips_in_currency = paid_by_currency.get(cur, [])
+        if not trips_in_currency:
+            continue
+        top_expensive_by_currency.append({
+            'currency': cur,
+            'items': [
+                {k: trip[k] for k in ('id', 'name', 'amount', 'currency', 'start_date', 'end_date', 'days')}
+                for trip in sorted(
+                    trips_in_currency,
+                    key=lambda item: (item['_sort_amount'], item['start_date']),
+                    reverse=True,
+                )[:10]
+            ],
+        })
+        cost_per_day_by_currency.append({
+            'currency': cur,
+            'items': [
+                {k: trip[k] for k in ('id', 'name', 'amount', 'currency', 'days', 'cost_per_day')}
+                for trip in sorted(
+                    trips_in_currency,
+                    key=lambda item: (item['cost_per_day'], item['_sort_amount']),
+                    reverse=True,
+                )[:5]
+            ],
+        })
+
+    top_expensive = (
+        top_expensive_by_currency[0]['items']
+        if top_expensive_by_currency
+        else []
+    )
+    cost_per_day = (
+        cost_per_day_by_currency[0]['items']
+        if cost_per_day_by_currency
+        else []
+    )
 
     period = {
         'total_trips': len(travels),
@@ -220,7 +259,9 @@ def _period_base(year=None):
             key=lambda x: -x['count'],
         ),
         'top_expensive': top_expensive,
+        'top_expensive_by_currency': top_expensive_by_currency,
         'cost_per_day': cost_per_day,
+        'cost_per_day_by_currency': cost_per_day_by_currency,
         'progress': {
             'total': len(travels),
             'described': described,
@@ -613,7 +654,9 @@ def _build_stats_section_payload(section, year):
             'cost_summary': period['cost_summary'],
             'cost_timeline': _cost_timeline(year),
             'top_expensive': period['top_expensive'],
+            'top_expensive_by_currency': period.get('top_expensive_by_currency', []),
             'cost_per_day': period['cost_per_day'],
+            'cost_per_day_by_currency': period.get('cost_per_day_by_currency', []),
         }
 
     if section == 'participants':

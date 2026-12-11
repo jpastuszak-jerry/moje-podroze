@@ -727,7 +727,8 @@ class ApiContractSmokeTests(unittest.TestCase):
         self.assertEqual(
             {
                 'year', 'by_year', 'amount_by_currency', 'cost_summary',
-                'cost_timeline', 'top_expensive', 'cost_per_day',
+                'cost_timeline', 'top_expensive', 'top_expensive_by_currency',
+                'cost_per_day', 'cost_per_day_by_currency',
             },
             set(costs_data),
         )

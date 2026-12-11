@@ -174,12 +174,43 @@ function renderTravelControls(years, resultCount) {
   });
 }
 
+function travelCurrencyOrderMap(travels) {
+  const counts = new Map();
+  (travels || []).forEach(t => {
+    const amt = parseFloat(t.amount || 0);
+    if (amt <= 0) return;
+    const cur = String(t.currency || 'PLN').toUpperCase();
+    counts.set(cur, (counts.get(cur) || 0) + 1);
+  });
+  const ordered = [...counts.entries()]
+    .sort((a, b) => (b[1] - a[1]) || ((a[0] !== 'PLN') - (b[0] !== 'PLN')) || a[0].localeCompare(b[0]))
+    .map(([cur]) => cur);
+  return new Map(ordered.map((cur, idx) => [cur, idx]));
+}
+
+function sortTravelsByCost(travels, descending) {
+  const orderMap = travelCurrencyOrderMap(travels);
+  const rankFor = t => {
+    const amt = parseFloat(t.amount || 0);
+    if (amt <= 0) return Number.MAX_SAFE_INTEGER;
+    const cur = String(t.currency || 'PLN').toUpperCase();
+    return orderMap.has(cur) ? orderMap.get(cur) : Number.MAX_SAFE_INTEGER - 1;
+  };
+  return travels.sort((a, b) => {
+    const rankDiff = rankFor(a) - rankFor(b);
+    if (rankDiff !== 0) return rankDiff;
+    const amtA = parseFloat(a.amount || 0);
+    const amtB = parseFloat(b.amount || 0);
+    return descending ? (amtB - amtA) : (amtA - amtB);
+  });
+}
+
 function sortTravels(travels, sort) {
   const arr = [...travels];
   if (sort === 'date_desc') return arr.sort((a,b) => b.start_date.localeCompare(a.start_date));
   if (sort === 'date_asc')  return arr.sort((a,b) => a.start_date.localeCompare(b.start_date));
-  if (sort === 'cost_desc') return arr.sort((a,b) => parseFloat(b.amount||0) - parseFloat(a.amount||0));
-  if (sort === 'cost_asc')  return arr.sort((a,b) => parseFloat(a.amount||0) - parseFloat(b.amount||0));
+  if (sort === 'cost_desc') return sortTravelsByCost(arr, true);
+  if (sort === 'cost_asc')  return sortTravelsByCost(arr, false);
   if (sort === 'rating_desc') return arr.sort((a,b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
   if (sort === 'rating_asc')  return arr.sort((a,b) => (parseFloat(a.rating) || Infinity) - (parseFloat(b.rating) || Infinity));
   if (sort === 'name_asc')  return arr.sort((a,b) => (a.name||'').localeCompare(b.name||'', 'pl'));

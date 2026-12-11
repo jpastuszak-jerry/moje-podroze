@@ -160,6 +160,21 @@ def _top_country():
     )[0]
 
 
+def _dominant_currency(paid_travels):
+    counts = {}
+    totals = {}
+    for travel in paid_travels:
+        currency = (travel.get('currency') or 'PLN').upper()
+        counts[currency] = counts.get(currency, 0) + 1
+        totals[currency] = totals.get(currency, 0.0) + float(travel.get('amount') or 0)
+    if not counts:
+        return None
+    return sorted(
+        counts.items(),
+        key=lambda item: (-item[1], -totals[item[0]], item[0] != 'PLN', item[0]),
+    )[0][0]
+
+
 def _hall_of_fame():
     travels = [_travel_item(r) for r in query("""
         SELECT id, name, start_date, end_date, amount, currency, rating, number_of_flights
@@ -171,9 +186,17 @@ def _hall_of_fame():
     top_country = _top_country()
     travel_days, month_days = _day_sets(travels)
 
+    paid_travels = [t for t in travels if t['amount'] > 0]
+    dominant_currency = _dominant_currency(paid_travels)
+    priciest_pool = [
+        t for t in paid_travels
+        if (t.get('currency') or 'PLN').upper() == dominant_currency
+    ] if dominant_currency else []
+    currencies_count = len({(t.get('currency') or 'PLN').upper() for t in paid_travels})
+
     longest = _best(travels, lambda t: (_travel_days(t), _travel_sort_date(t), t['id']))
     priciest = _best(
-        [t for t in travels if t['amount'] > 0],
+        priciest_pool,
         lambda t: (t['amount'], _travel_sort_date(t), t['id']),
     )
     best_rated = _best(
@@ -198,7 +221,13 @@ def _hall_of_fame():
 
     return {
         'longest': {'id': longest['id'], 'name': longest['name'], 'value': _travel_days(longest)} if longest else None,
-        'priciest': {'id': priciest['id'], 'name': priciest['name'], 'value': priciest['amount'], 'currency': priciest['currency']} if priciest else None,
+        'priciest': {
+            'id': priciest['id'],
+            'name': priciest['name'],
+            'value': priciest['amount'],
+            'currency': (priciest.get('currency') or 'PLN').upper(),
+            'currencies_count': currencies_count,
+        } if priciest else None,
         'best_rated': {'id': best_rated['id'], 'name': best_rated['name'], 'value': best_rated['rating']} if best_rated else None,
         'most_places': {'id': most_places['id'], 'name': most_places['name'], 'value': most_places['loc_count']} if most_places else None,
         'most_flights': {'id': most_flights['id'], 'name': most_flights['name'], 'value': most_flights['number_of_flights']} if most_flights else None,

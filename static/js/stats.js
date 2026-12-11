@@ -150,6 +150,30 @@ function formatCost(value, currency, digits = 0) {
   }) + (currency ? ' ' + escapeHtml(currency) : '');
 }
 
+function renderCurrencyRankingGroups(groups, fallbackItems, renderRow) {
+  const normalizedGroups = Array.isArray(groups) && groups.length
+    ? groups.filter(group => Array.isArray(group.items) && group.items.length)
+    : (Array.isArray(fallbackItems) && fallbackItems.length ? [{ currency: null, items: fallbackItems }] : []);
+  if (!normalizedGroups.length) return '';
+  const showCurrencyHeading = normalizedGroups.length > 1;
+  return normalizedGroups.map(group => {
+    const heading = showCurrencyHeading && group.currency
+      ? `<div class="cost-ranking-currency">${escapeHtml(group.currency)}</div>`
+      : '';
+    return `<div class="cost-ranking-group">${heading}${group.items.map(renderRow).join('')}</div>`;
+  }).join('');
+}
+
+function renderCostRankingRow(t, index, { showIndex = false, valueHtml = '' } = {}) {
+  const prefix = showIndex ? `${index + 1}. ` : '';
+  const clickable = Boolean(t.id);
+  const onclickAttr = clickable ? ` onclick="openTravel(${Number(t.id)})" style="cursor:pointer"` : '';
+  return `<div class="purpose-row${clickable ? ' cost-ranking-clickable' : ''}"${onclickAttr}>
+    <div class="purpose-name" style="font-size:11px;line-height:1.4">${prefix}${escapeHtml(t.name)}</div>
+    <div style="min-width:110px;text-align:right;font-size:11px;font-weight:500;color:var(--text)">${valueHtml}</div>
+  </div>`;
+}
+
 function renderCostSummary(summary) {
   if (!summary || !summary.length) return '';
   const rows = summary.map(row => {
@@ -477,6 +501,9 @@ function hallOfFameRecords(hof, monthLabels = []) {
       title: 'Najdroższa',
       value: `${Math.round(hof.priciest.value).toLocaleString('pl-PL')} ${hof.priciest.currency}`,
       name: hof.priciest.name,
+      sub: hof.priciest.currencies_count > 1
+        ? `w ${hof.priciest.currency} · ${hof.priciest.currencies_count} ${polishPlural(hof.priciest.currencies_count, 'waluta', 'waluty', 'walut')}`
+        : '',
       id: hof.priciest.id,
       tone: '#e11d48',
       soft: 'rgba(225,29,72,0.12)',
@@ -843,27 +870,40 @@ async function renderStats(params = null) {
     });
     sectionItems++;
   }
-  if (currentStatsSection === 'costs' && s.top_expensive && s.top_expensive.length) {
-    const rows = s.top_expensive.map((t, i) =>
-      '<div class="purpose-row"><div class="purpose-name" style="font-size:11px;line-height:1.4">'+(i+1)+'. '+escapeHtml(t.name)+'</div><div style="min-width:100px;text-align:right;font-size:11px;font-weight:500;color:var(--text)">'+parseFloat(t.amount).toLocaleString('pl-PL')+' '+escapeHtml(t.currency || 'PLN')+'</div></div>'
-    ).join('');
-    html += renderSectionCard({
-      title: '💰 Top 10 najdroższych wyjazdów',
-      className: 'purpose-bar',
-      body: rows,
-    });
-    sectionItems++;
+  if (currentStatsSection === 'costs' && ((s.top_expensive_by_currency && s.top_expensive_by_currency.length) || (s.top_expensive && s.top_expensive.length))) {
+    const body = renderCurrencyRankingGroups(
+      s.top_expensive_by_currency,
+      s.top_expensive,
+      (t, i) => renderCostRankingRow(t, i, {
+        showIndex: true,
+        valueHtml: `${parseFloat(t.amount).toLocaleString('pl-PL')} ${escapeHtml(t.currency || 'PLN')}`,
+      }),
+    );
+    if (body) {
+      html += renderSectionCard({
+        title: '💰 Top 10 najdroższych wyjazdów',
+        className: 'purpose-bar',
+        body,
+      });
+      sectionItems++;
+    }
   }
-  if (currentStatsSection === 'costs' && s.cost_per_day && s.cost_per_day.length) {
-    const rows = s.cost_per_day.map(t =>
-      '<div class="purpose-row"><div class="purpose-name" style="font-size:11px">'+escapeHtml(t.name)+'</div><div style="min-width:110px;text-align:right;font-size:11px;font-weight:500;color:var(--text)">'+parseFloat(t.cost_per_day).toLocaleString('pl-PL')+' '+escapeHtml(t.currency || 'PLN')+'/d</div></div>'
-    ).join('');
-    html += renderSectionCard({
-      title: '💸 Najdroższe wyjazdy per dzień',
-      className: 'purpose-bar',
-      body: rows,
-    });
-    sectionItems++;
+  if (currentStatsSection === 'costs' && ((s.cost_per_day_by_currency && s.cost_per_day_by_currency.length) || (s.cost_per_day && s.cost_per_day.length))) {
+    const body = renderCurrencyRankingGroups(
+      s.cost_per_day_by_currency,
+      s.cost_per_day,
+      (t, i) => renderCostRankingRow(t, i, {
+        valueHtml: `${parseFloat(t.cost_per_day).toLocaleString('pl-PL')} ${escapeHtml(t.currency || 'PLN')}/d`,
+      }),
+    );
+    if (body) {
+      html += renderSectionCard({
+        title: '💸 Najdroższe wyjazdy per dzień',
+        className: 'purpose-bar',
+        body,
+      });
+      sectionItems++;
+    }
   }
   if (sectionItems === 0 && currentStatsSection !== 'overview') {
     const emptyMessages = {

@@ -2127,4 +2127,39 @@ function createIsolatedContext(scriptPaths) {
   assert.equal(editToasts.some(t => t.type === 'error'), true, 'edit modal reports API error via toast');
 }
 
+// Regression tests for multi-currency travel sorting and clickable cost ranking groups
+{
+  const costCtx = createIsolatedContext([utilsPath, componentsPath, travelsPath, statsYearbookPath, statsPath]);
+  const mixedTravels = [
+    { id: 1, name: 'Praga', start_date: '2025-03-01', amount: 5000, currency: 'CZK' },
+    { id: 2, name: 'Sycylia', start_date: '2025-06-01', amount: 4000, currency: 'PLN' },
+    { id: 3, name: 'Tatry', start_date: '2025-08-01', amount: 1500, currency: 'PLN' },
+    { id: 4, name: 'Spacer', start_date: '2025-09-01', amount: 0, currency: 'PLN' },
+  ];
+  const sortedDesc = costCtx.sortTravels(mixedTravels, 'cost_desc');
+  assert.deepEqual(
+    Array.from(sortedDesc, t => t.id),
+    [2, 3, 1, 4],
+    'cost_desc groups dominant currency first so 5000 CZK does not beat 4000 PLN, keeping unpaid trips last',
+  );
+  const sortedAsc = costCtx.sortTravels(mixedTravels, 'cost_asc');
+  assert.deepEqual(
+    Array.from(sortedAsc, t => t.id),
+    [3, 2, 1, 4],
+    'cost_asc sorts paid trips ascending within each currency and keeps unpaid trips last',
+  );
+
+  const groupedHtml = costCtx.renderCurrencyRankingGroups(
+    [
+      { currency: 'PLN', items: [{ id: 2, name: 'Sycylia', amount: 4000, currency: 'PLN' }] },
+      { currency: 'CZK', items: [{ id: 1, name: 'Praga', amount: 5000, currency: 'CZK' }] },
+    ],
+    [],
+    (t, i) => costCtx.renderCostRankingRow(t, i, { showIndex: true, valueHtml: `${t.amount} ${t.currency}` }),
+  );
+  assert.match(groupedHtml, /cost-ranking-currency">PLN/, 'multi-currency cost ranking shows currency subheadings');
+  assert.match(groupedHtml, /cost-ranking-currency">CZK/, 'multi-currency cost ranking separates each currency');
+  assert.match(groupedHtml, /openTravel\(2\)/, 'cost ranking rows with trip id are clickable');
+}
+
 console.log('JS smoke tests passed');
