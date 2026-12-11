@@ -823,6 +823,49 @@ class PostgresIntegrationTests(unittest.TestCase):
             if country_id is not None:
                 self.client.delete(f'/api/countries/{country_id}')
 
+    def test_location_parent_cycle_and_soft_deleted_parent_and_quality_integrity(self):
+        # 1. Parent hierarchy cycle (Helsinki 1 -> Suomenlinna 2 -> Helsinki 1) is rejected with 400
+        cycle_res = self.client.put('/api/locations/1', json=self._location_payload(
+            name='Helsinki',
+            country_id=1,
+            location_type_id=1,
+            parent_location_id=2,
+            latitude=60.17000,
+            longitude=24.94000,
+        ))
+        self.assertEqual(cycle_res.status_code, 400)
+        self.assertIn('cykl', cycle_res.get_json()['error'].lower())
+
+        # 2. Soft-deleted parent is hidden from child's parent_name until restored
+        del_parent = self.client.delete('/api/locations/1')
+        self.assertEqual(del_parent.status_code, 200)
+        try:
+            child_detail = self.client.get('/api/locations/2')
+            self.assertEqual(child_detail.status_code, 200)
+            self.assertIsNone(child_detail.get_json()['parent_name'])
+
+            # 3. Travel whose only location is soft-deleted counts as missing_locations in quality stats
+            travel_res = self.client.post('/api/travels', json=self._travel_payload(
+                name='Only deleted location trip',
+            ))
+            self.assertEqual(travel_res.status_code, 201)
+            temp_travel_id = travel_res.get_json()['id']
+            try:
+                self.client.post(f'/api/travels/{temp_travel_id}/locations', json={
+                    'location_id': 4,  # Archived Pier (soft-deleted)
+                    'arrival_date': '2025-09-02',
+                    'departure_date': '2025-09-02',
+                })
+                todo_res = self.client.get('/api/stats/todo?year=2025')
+                self.assertEqual(todo_res.status_code, 200)
+                items_by_id = {item['id']: item for item in todo_res.get_json()['needs_attention']}
+                self.assertIn(temp_travel_id, items_by_id)
+                self.assertIn('missing_locations', items_by_id[temp_travel_id]['missing_keys'])
+            finally:
+                self._hard_delete_travel(temp_travel_id)
+        finally:
+            self.client.post('/api/locations/1/restore')
+
 
 if __name__ == '__main__':
     unittest.main()

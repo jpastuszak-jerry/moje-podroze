@@ -191,7 +191,7 @@ def _build_locations_payload(q=''):
             FROM locations l
             JOIN countries c ON l.country_id = c.id
             JOIN location_types lt ON l.location_type_id = lt.id
-            LEFT JOIN locations pl ON l.parent_location_id = pl.id
+            LEFT JOIN locations pl ON l.parent_location_id = pl.id AND pl.deleted_at IS NULL
             LEFT JOIN location_visit_stats vs ON vs.location_id = l.id
     """
     if q:
@@ -229,7 +229,7 @@ def _build_locations_todo_payload():
         FROM locations l
         JOIN countries c ON l.country_id = c.id
         JOIN location_types lt ON l.location_type_id = lt.id
-        LEFT JOIN locations parent ON parent.id = l.parent_location_id
+        LEFT JOIN locations parent ON parent.id = l.parent_location_id AND parent.deleted_at IS NULL
         LEFT JOIN location_visit_counts vc ON vc.location_id = l.id
         WHERE l.deleted_at IS NULL
         ORDER BY c.name, l.name
@@ -322,7 +322,7 @@ def _build_location_inspirations_payload():
         JOIN locations l ON l.id = li.location_id
         JOIN countries c ON c.id = l.country_id
         JOIN location_types lt ON lt.id = l.location_type_id
-        LEFT JOIN locations pl ON pl.id = l.parent_location_id
+        LEFT JOIN locations pl ON pl.id = l.parent_location_id AND pl.deleted_at IS NULL
         LEFT JOIN location_visit_counts vc ON vc.location_id = l.id
         LEFT JOIN location_collection_names lcn ON lcn.location_id = l.id
         WHERE l.deleted_at IS NULL
@@ -520,7 +520,7 @@ def get_location_collection(cid):
         JOIN locations l ON l.id = lci.location_id
         JOIN countries c ON c.id = l.country_id
         JOIN location_types lt ON lt.id = l.location_type_id
-        LEFT JOIN locations pl ON pl.id = l.parent_location_id
+        LEFT JOIN locations pl ON pl.id = l.parent_location_id AND pl.deleted_at IS NULL
         LEFT JOIN location_visit_counts vc ON vc.location_id = l.id
         LEFT JOIN location_inspirations li ON li.location_id = l.id
         WHERE lci.collection_id = %s AND l.deleted_at IS NULL
@@ -588,7 +588,7 @@ def get_location(lid):
         FROM locations l
         JOIN countries c ON l.country_id = c.id
         JOIN location_types lt ON l.location_type_id = lt.id
-        LEFT JOIN locations pl ON l.parent_location_id = pl.id
+        LEFT JOIN locations pl ON l.parent_location_id = pl.id AND pl.deleted_at IS NULL
         WHERE l.id = %s AND l.deleted_at IS NULL
     """, (lid,), one=True)
     if not row:
@@ -721,12 +721,41 @@ def create_location():
         return db_error_response(e)
 
 
+def _would_create_parent_cycle(lid, parent_id):
+    """Sprawdza, czy ustawienie parent_location_id = parent_id zamknęłoby cykl w hierarchii."""
+    if parent_id is None:
+        return False
+    if parent_id == lid:
+        return True
+    row = query("""
+        WITH RECURSIVE ancestors AS (
+            SELECT id, parent_location_id
+            FROM locations
+            WHERE id = %s
+            UNION ALL
+            SELECT l.id, l.parent_location_id
+            FROM locations l
+            JOIN ancestors a ON a.parent_location_id = l.id
+            WHERE a.parent_location_id IS NOT NULL
+        )
+        SELECT 1 AS has_cycle
+        FROM ancestors
+        WHERE id = %s
+        LIMIT 1
+    """, (parent_id, lid), one=True)
+    return bool(row)
+
+
 @bp.route('/api/locations/<int:lid>', methods=['PUT'])
 def update_location(lid):
     try:
         loc = LocationUpdate.model_validate(request.json or {})
     except ValidationError as e:
         return validation_error_response(e)
+    if _would_create_parent_cycle(lid, loc.parent_location_id):
+        return jsonify({
+            'error': 'Nie można ustawić tego miejsca nadrzędnego, bo utworzyłoby to cykl w hierarchii',
+        }), 400
     try:
         # GEO: tylko None to "brak współrzędnych"; 0.0 to ważna lokalizacja (równik / południk zerowy)
         rowcount = execute_rowcount("""

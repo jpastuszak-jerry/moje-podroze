@@ -8,9 +8,10 @@ def _data_quality(year=None, limit=8):
     main_clause, main_params = _travel_period_clause(year, 't')
     rows = [dict(r) for r in query(f"""
         SELECT t.*,
-               COUNT(tl.id) AS loc_count
+               COUNT(l.id) AS loc_count
         FROM travels t
         LEFT JOIN travel_locations tl ON tl.travel_id = t.id
+        LEFT JOIN locations l ON l.id = tl.location_id AND l.deleted_at IS NULL
         WHERE {main_clause}
         GROUP BY t.id
         ORDER BY t.start_date DESC

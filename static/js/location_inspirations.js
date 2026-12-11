@@ -544,14 +544,6 @@ async function saveNewInspiration() {
     const allLocs = overlay?._allLocs || allLocationsCache || [];
     const latVal = parseCoord(document.getElementById('in-lat').value);
     const lngVal = parseCoord(document.getElementById('in-lng').value);
-    const dup = findDuplicateLocation(allLocs, name, countryName, parentId);
-    let force = false;
-    if (dup) {
-      if (!await confirmDuplicateLocation(dup, countryName)) return;
-      force = true;
-    }
-
-    if (btn) { btn.disabled = true; btn.textContent = 'Zapisuję…'; }
     const body = {
       name,
       country_id: parseInt(countryId),
@@ -562,12 +554,13 @@ async function saveNewInspiration() {
       latitude: latVal,
       longitude: lngVal,
     };
-    if (force) body.force_duplicate = true;
-    let res = await apiPost('/api/locations', body);
-    if (res.error && res.duplicate && res.existing) {
-      if (!await confirmDuplicateLocation(res.existing, countryName)) return;
-      res = await apiPost('/api/locations', { ...body, force_duplicate: true });
-    }
+    const res = await createLocationWithDuplicateCheck({
+      body,
+      allLocs,
+      countryName,
+      onBeforePost: () => { if (btn) { btn.disabled = true; btn.textContent = 'Zapisuję…'; } },
+    });
+    if (res.cancelled) return;
     if (res.error) { toastApiError(res, 'Nie udało się zapisać miejsca'); return; }
     const inspirationRes = await apiPost(`/api/location-inspirations/${res.id}`, readInspirationPayload('in'));
     if (inspirationRes.error) { toastApiError(inspirationRes, 'Miejsce zapisane, ale nie udało się dodać go do marzeń'); return; }

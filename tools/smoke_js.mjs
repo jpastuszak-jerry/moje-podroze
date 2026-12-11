@@ -11,7 +11,9 @@ const componentsPath = path.join(repoRoot, 'static', 'js', 'components.js');
 const dictionariesPath = path.join(repoRoot, 'static', 'js', 'dictionaries.js');
 const personsPath = path.join(repoRoot, 'static', 'js', 'persons.js');
 const locationsPath = path.join(repoRoot, 'static', 'js', 'locations.js');
+const locationTodoPath = path.join(repoRoot, 'static', 'js', 'location_todo.js');
 const locationInspirationsPath = path.join(repoRoot, 'static', 'js', 'location_inspirations.js');
+const trashPath = path.join(repoRoot, 'static', 'js', 'trash.js');
 const mapPath = path.join(repoRoot, 'static', 'js', 'map.js');
 const travelsPath = path.join(repoRoot, 'static', 'js', 'travels.js');
 const todoPath = path.join(repoRoot, 'static', 'js', 'todo.js');
@@ -133,7 +135,9 @@ function decodeHtmlAttribute(value) {
 const appCssSource = fs.readFileSync(appCssPath, 'utf8');
 const utilsSource = fs.readFileSync(utilsPath, 'utf8');
 const locationsSource = fs.readFileSync(locationsPath, 'utf8');
+const locationTodoSource = fs.readFileSync(locationTodoPath, 'utf8');
 const locationInspirationsSource = fs.readFileSync(locationInspirationsPath, 'utf8');
+const trashSource = fs.readFileSync(trashPath, 'utf8');
 const mapSource = fs.readFileSync(mapPath, 'utf8');
 const travelsSource = fs.readFileSync(travelsPath, 'utf8');
 const wizardSource = fs.readFileSync(wizardPath, 'utf8');
@@ -185,14 +189,14 @@ assert.match(utilsSource, /requestVersion !== getFrontendDataCacheVersion\(\)[\s
 assert.match(locationsSource, /const LOCATION_COLLATOR[\s\S]*new Intl\.Collator\('pl', \{ sensitivity: 'base' \}\)/, 'location sorting reuses one Polish collator');
 assert.match(locationsSource, /function compareLocName\(a, b\)\s*\{\s*return compareLocationText\(a\.name, b\.name\);\s*\}/, 'location name sorting uses the shared text comparator');
 assert.match(locationsSource, /\.sort\(compareLocationText\)/, 'location filter options use the shared text comparator');
-assert.match(locationsSource, /function compareLocationTodoText\(a, b\)\s*\{\s*return compareLocationText\(a, b\);\s*\}/, 'location worklist reuses the main text comparator');
+assert.match(locationTodoSource, /function compareLocationTodoText\(a, b\)\s*\{\s*return compareLocationText\(a, b\);\s*\}/, 'location worklist reuses the main text comparator');
 assert.match(locationsSource, /function filterLocPicker\(q\)[\s\S]*const query = String\(q \|\| ''\)\.trim\(\)\.toLowerCase\(\)/, 'location picker normalizes search text once');
 const trickyInlineValue = "Xi'an \"Old Town\"\\route\n<script>";
 const trickyInlineArg = context.jsStringArg(trickyInlineValue);
 vm.runInContext(`globalThis.__trickyInlineValue = '${decodeHtmlAttribute(trickyInlineArg)}'`, context);
 assert.equal(context.__trickyInlineValue, trickyInlineValue, 'JavaScript string arguments preserve quotes, slashes, newlines and markup safely');
 assert.match(locationsSource, /const search = String\(currentLocationSearch[\s\S]*toLocaleLowerCase\('pl'\)/, 'location search filters the cached list locally');
-assert.match(locationsSource, /function getLocationTodoData\(\)[\s\S]*locationTodoDataCache/, 'location worklist reuses its loaded payload');
+assert.match(locationTodoSource, /function getLocationTodoData\(\)[\s\S]*locationTodoDataCache/, 'location worklist reuses its loaded payload');
 assert.match(locationsSource, /function renderLocationBatches\(list, batches\)[\s\S]*requestIdleCallback[\s\S]*setTimeout/, 'large location lists render in responsive batches');
 assert.match(locationsSource, /function locationCardBatches\(locs, batchSize = 60\)/, 'location cards have a bounded render batch size');
 assert.match(locationsSource, /renderGeneration !== locationScreenRenderGeneration[\s\S]*document\.getElementById\('loc-list'\) !== list/, 'late location responses cannot render into a replaced view');
@@ -861,8 +865,14 @@ assert.match(personsListHtml, /modal-row-button neutral/, 'persons modal keeps e
 assert.match(personsListHtml, /person-row-info/, 'persons modal uses shared picker row content');
 
 vm.runInContext(fs.readFileSync(locationsPath, 'utf8'), context, { filename: locationsPath });
+vm.runInContext(fs.readFileSync(locationTodoPath, 'utf8'), context, { filename: locationTodoPath });
 vm.runInContext(fs.readFileSync(locationInspirationsPath, 'utf8'), context, { filename: locationInspirationsPath });
+vm.runInContext(fs.readFileSync(trashPath, 'utf8'), context, { filename: trashPath });
 assert.doesNotMatch(locationsSource, /function renderLocationInspirations\(/, 'location inspirations stay outside the core locations module');
+assert.doesNotMatch(locationsSource, /function renderLocationTodo\(/, 'location todo worklist stays outside the core locations module');
+assert.doesNotMatch(locationsSource, /function openTrashModal\(/, 'trash modal stays outside the core locations module');
+assert.match(locationTodoSource, /function renderLocationTodo\(/, 'location todo module exposes its main worklist view');
+assert.match(trashSource, /function openTrashModal\(/, 'trash module exposes the trash modal');
 assert.match(locationInspirationsSource, /function renderLocationInspirations\(/, 'location inspirations module exposes its main view');
 assert.match(locationInspirationsSource, /function openLocationCollectionModal\(/, 'location inspirations module owns collection details');
 assert.match(locationsSource, /overlay\._returnToTravelMap[\s\S]*hasTravelMapReturnContext\(\)/, 'location editor remembers when it was opened from a travel map');
@@ -1230,8 +1240,8 @@ vm.runInContext(
 await context.renderLocationTodo({ group: 'missing' });
 assert.match(locationTodoView.innerHTML, /worklist-group-title">Bez GPS/, 'location todo can group by missing type');
 assert.equal(locationTodoApiCalls, 1, 'location todo controls reuse the loaded worklist');
-assert.match(locationsSource, /function openLocationTodoTravelPicker\(locationId\)[\s\S]*getTravelList\(\)/, 'location todo reuses the cached travel list for assignment');
-assert.match(locationsSource, /confirmOverlay\._returnToLocationTodo = true/, 'location assignment preserves the worklist return context');
+assert.match(locationTodoSource, /function openLocationTodoTravelPicker\(locationId\)[\s\S]*getTravelList\(\)/, 'location todo reuses the cached travel list for assignment');
+assert.match(locationTodoSource, /confirmOverlay\._returnToLocationTodo = true/, 'location assignment preserves the worklist return context');
 assert.match(locationsSource, /if \(returnToLocationTodo\) renderLocationTodo\(\)/, 'successful worklist edits and assignments return to the worklist');
 
 const inspirationView = elementStub();
@@ -2099,7 +2109,7 @@ function createIsolatedContext(scriptPaths) {
 
 // Error screens must not show misleading "all complete" copy on 503/offline
 {
-  const failCtx = createIsolatedContext([utilsPath, componentsPath, locationsPath, todoPath]);
+  const failCtx = createIsolatedContext([utilsPath, componentsPath, locationsPath, locationTodoPath, todoPath]);
   const failView = elementStub();
   const origGetById = failCtx.document.getElementById;
   failCtx.document.getElementById = (id) => (id === 'view' ? failView : origGetById(id));
@@ -2164,7 +2174,7 @@ function createIsolatedContext(scriptPaths) {
 
 // Regression tests for Polish diacritics, contextual back navigation, Escape modal close, and travel picker search
 {
-  const uiCtx = createIsolatedContext([utilsPath, componentsPath, locationsPath, locationInspirationsPath]);
+  const uiCtx = createIsolatedContext([utilsPath, componentsPath, locationsPath, locationTodoPath, locationInspirationsPath, trashPath]);
   assert.equal(uiCtx.locationInspirationStatusLabel('want'), 'Chcę odwiedzić', 'inspiration status uses Polish diacritics');
   assert.equal(uiCtx.locationInspirationStatusLabel('paused'), 'Odłożone', 'paused status uses Polish diacritics');
   assert.equal(uiCtx.locationInspirationPriorityLabel(2), 'Średni', 'priority label uses Polish diacritics');
@@ -2197,6 +2207,44 @@ function createIsolatedContext(scriptPaths) {
   assert.doesNotMatch(filteredByYear, /Sycylia/, 'travel picker search excludes non-matching trips');
   const emptySearch = uiCtx.buildLocationTodoTravelPickerList(pickerTravels, 'Antarktyda');
   assert.match(emptySearch, /Brak pasujących podróży/, 'travel picker shows explicit empty search result');
+
+  // Shared createLocationWithDuplicateCheck helper handles local cancel & server 409 force retry
+  const dupPosts = [];
+  uiCtx.confirmDuplicateLocation = async () => false;
+  const cancelled = await uiCtx.createLocationWithDuplicateCheck({
+    body: { name: 'Helsinki', country_id: 1, location_type_id: 1, parent_location_id: null },
+    allLocs: [{ id: 10, name: 'Helsinki', country_name: 'Finlandia', parent_location_id: null }],
+    countryName: 'Finlandia',
+  });
+  assert.equal(cancelled.cancelled, true, 'duplicate helper cancels cleanly when user rejects duplicate');
+
+  uiCtx.confirmDuplicateLocation = async () => true;
+  let postAttempt = 0;
+  uiCtx.apiPost = async (url, payload) => {
+    dupPosts.push({ url, payload });
+    postAttempt += 1;
+    if (postAttempt === 1) return { error: 'Takie miejsce już istnieje', duplicate: true, existing: { id: 10, name: 'Porto' } };
+    return { id: 99, name: payload.name };
+  };
+  const createdAfterConfirm = await uiCtx.createLocationWithDuplicateCheck({
+    body: { name: 'Porto', country_id: 2, location_type_id: 1, parent_location_id: null },
+    allLocs: [],
+    countryName: 'Portugalia',
+  });
+  assert.equal(createdAfterConfirm.id, 99, 'duplicate helper retries with force_duplicate after server 409 confirmation');
+  assert.equal(dupPosts.length, 2);
+  assert.equal(dupPosts[1].payload.force_duplicate, true);
+
+  // Shared mountSheetModal helper creates modal with backdrop close
+  let appendedModal = null;
+  uiCtx.document.body.appendChild = (el) => { appendedModal = el; };
+  const mounted = uiCtx.mountSheetModal({
+    id: 'shared-sheet-test',
+    title: 'Testowy arkusz',
+    bodyHtml: '<div class="form-section">OK</div>',
+  });
+  assert.equal(mounted, appendedModal, 'mountSheetModal appends overlay to body');
+  assert.match(mounted.innerHTML, /Testowy arkusz/, 'mountSheetModal renders escaped title');
 }
 
 console.log('JS smoke tests passed');

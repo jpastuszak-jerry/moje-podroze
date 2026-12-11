@@ -460,29 +460,21 @@ async function wizardSaveNewLocation() {
   const cSel = document.getElementById('wnl-country');
   const countryName = cSel.options[cSel.selectedIndex]?.text || '';
 
-  const dup = findDuplicateLocation(wizardState.allLocs, name, countryName, parentId);
-  let force = false;
-  if (dup) {
-    if (!await confirmDuplicateLocation(dup, countryName)) return;
-    force = true;
-  }
-
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ Zapisuję…'; }
-
   try {
     const body = {
       name, country_id: parseInt(countryId), location_type_id: parseInt(typeId),
       parent_location_id: parentId ? parseInt(parentId) : null,
       address: address || null, latitude: latVal, longitude: lngVal,
     };
-    if (force) body.force_duplicate = true;
-    let res = await apiPost('/api/locations', body);
-    if (res.error && res.duplicate && res.existing) {
-      if (!await confirmDuplicateLocation(res.existing, countryName)) {
-        if (btn) { btn.disabled = false; btn.textContent = origLabel; }
-        return;
-      }
-      res = await apiPost('/api/locations', { ...body, force_duplicate: true });
+    const res = await createLocationWithDuplicateCheck({
+      body,
+      allLocs: wizardState.allLocs,
+      countryName,
+      onBeforePost: () => { if (btn) { btn.disabled = true; btn.textContent = '⏳ Zapisuję…'; } },
+    });
+    if (res.cancelled) {
+      if (btn) { btn.disabled = false; btn.textContent = origLabel; }
+      return;
     }
     if (res.error) {
       toastApiError(res, 'Nie udało się zapisać miejsca');

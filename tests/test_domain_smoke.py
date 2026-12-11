@@ -267,6 +267,50 @@ class DataQualitySmokeTests(unittest.TestCase):
         self.assertEqual(quality['needs_attention'][0]['name'], '(bez nazwy)')
         self.assertEqual(quality['labels']['missing_reflections'], 'brak wspomnień')
 
+    def test_data_quality_sql_excludes_soft_deleted_locations(self):
+        captured = []
+
+        def capture_query(sql, params=(), one=False):
+            captured.append(sql)
+            return []
+
+        with patch.object(stats_quality, 'query', side_effect=capture_query):
+            stats_quality._data_quality(2025)
+
+        self.assertEqual(len(captured), 1)
+        self.assertIn('l.deleted_at IS NULL', captured[0])
+        self.assertIn('COUNT(l.id) AS loc_count', captured[0])
+
+    def test_update_location_rejects_parent_hierarchy_cycle(self):
+        import app as app_module
+        import locations as locations_module
+
+        client = app_module.app.test_client()
+        with client.session_transaction() as sess:
+            sess[app_module.AUTH_SESSION_KEY] = True
+
+        # Self-cycle rejected before DB write
+        self_cycle = client.put('/api/locations/5', json={
+            'name': 'Katania',
+            'country_id': 1,
+            'location_type_id': 1,
+            'parent_location_id': 5,
+        })
+        self.assertEqual(self_cycle.status_code, 400)
+        self.assertIn('cykl', self_cycle.get_json()['error'].lower())
+
+        # Ancestor cycle (5 -> 6 -> 5) rejected via recursive check
+        with patch.object(locations_module, 'query', return_value={'has_cycle': 1}) as cycle_query:
+            ancestor_cycle = client.put('/api/locations/5', json={
+                'name': 'Katania',
+                'country_id': 1,
+                'location_type_id': 1,
+                'parent_location_id': 6,
+            })
+        self.assertEqual(ancestor_cycle.status_code, 400)
+        self.assertIn('cykl', ancestor_cycle.get_json()['error'].lower())
+        cycle_query.assert_called_once()
+
 
 class SchemaValidationSmokeTests(unittest.TestCase):
     def test_travel_accepts_half_point_ratings_and_normalizes_currency(self):

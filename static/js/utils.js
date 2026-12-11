@@ -515,6 +515,50 @@ function confirmDuplicateLocation(existing, countryName) {
   });
 }
 
+async function createLocationWithDuplicateCheck({ body, allLocs, countryName, onBeforePost = null }) {
+  const dup = findDuplicateLocation(allLocs, body.name, countryName, body.parent_location_id);
+  let force = false;
+  if (dup) {
+    if (!await confirmDuplicateLocation(dup, countryName)) return { cancelled: true };
+    force = true;
+  }
+  if (typeof onBeforePost === 'function') onBeforePost();
+  const payload = force ? { ...body, force_duplicate: true } : body;
+  let res = await apiPost('/api/locations', payload);
+  if (res.error && res.duplicate && res.existing) {
+    if (!await confirmDuplicateLocation(res.existing, countryName)) return { cancelled: true };
+    res = await apiPost('/api/locations', { ...body, force_duplicate: true });
+  }
+  return res;
+}
+
+function mountSheetModal({
+  id,
+  title = '',
+  titleHtml = null,
+  headerActionLabel = 'Anuluj',
+  headerActionOnclick = '',
+  bodyHtml = '',
+  overlayClass = 'modal-overlay',
+  onClose = null,
+}) {
+  document.getElementById(id)?.remove();
+  const overlay = document.createElement('div');
+  overlay.className = overlayClass;
+  overlay.id = id;
+  const closeHandler = typeof onClose === 'function' ? () => onClose(overlay) : () => closeModal(overlay);
+  const titleContent = titleHtml != null ? titleHtml : escapeHtml(String(title || ''));
+  const actionOnclick = headerActionOnclick || `closeModal(document.getElementById('${jsStringArg(id)}'))`;
+  overlay.innerHTML = `<div class="modal"><div class="modal-handle"></div>
+    <div class="modal-header"><span class="modal-title">${titleContent}</span>
+      <button class="modal-save" onclick="${escapeAttr(actionOnclick)}">${escapeHtml(headerActionLabel)}</button></div>
+    ${bodyHtml}</div>`;
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeHandler(); });
+  document.body.appendChild(overlay);
+  attachDragToDismiss(overlay, '.modal', closeHandler);
+  return overlay;
+}
+
 function clipVisitDatesToTravelRange(arrival, departure, travelStart, travelEnd) {
   const clipOne = (value) => {
     if (!value) return null;
