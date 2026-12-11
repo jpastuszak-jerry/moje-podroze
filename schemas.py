@@ -162,7 +162,7 @@ class LocationCollectionInput(BaseModel):
     def _name_required(cls, v):
         s = (str(v).strip() if v is not None else '')
         if not s:
-            raise ValueError('Podaj nazwe kolekcji')
+            raise ValueError('Podaj nazwę kolekcji')
         return s
 
     @field_validator('description', mode='before')

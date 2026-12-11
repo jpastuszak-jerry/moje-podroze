@@ -665,9 +665,44 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
   });
 }
 
+function closeTopOverlayOnEscape() {
+  const menu = document.getElementById('app-menu');
+  if (menu && menu.classList.contains('open')) {
+    closeAppMenu();
+    return true;
+  }
+  if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return false;
+  const overlays = [...document.querySelectorAll('.confirm-overlay, .modal-overlay, .wizard-overlay')]
+    .filter(el => el && (!el.classList || !el.classList.contains('leaving')));
+  if (!overlays.length) return false;
+  const top = overlays[overlays.length - 1];
+  if (top.id === 'confirm-overlay') {
+    const cancelBtn = typeof top.querySelector === 'function' ? top.querySelector('[data-act="cancel"]') : null;
+    if (cancelBtn && typeof cancelBtn.click === 'function') cancelBtn.click();
+    else closeModal(top);
+    return true;
+  }
+  if (top.id === 'visit-range-overlay' || top.id === 'travel-conflict-overlay') {
+    const cancelBtn = typeof top.querySelector === 'function' ? top.querySelector('[data-choice="cancel"]') : null;
+    if (cancelBtn && typeof cancelBtn.click === 'function') cancelBtn.click();
+    else closeModal(top);
+    return true;
+  }
+  if (top.id === 'edit-loc-overlay' && typeof closeEditLocationModal === 'function') {
+    closeEditLocationModal();
+    return true;
+  }
+  if (top.id === 'wizard-overlay' && typeof closeWizard === 'function') {
+    closeWizard();
+    return true;
+  }
+  closeModal(top);
+  return true;
+}
+
 if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
   window.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeAppMenu();
+    if (event.key === 'Escape') closeTopOverlayOnEscape();
   });
 }
 
@@ -938,8 +973,66 @@ function canUseHashRouter() {
 
 /* ── Scroll restoration per route + pull-to-refresh ────────── */
 const _viewScrollByPath = {};
+const _routeHistoryStack = [];
 let _pendingScroll = null;
 let _suppressScrollRestore = false;
+
+const ROUTE_BACK_LABELS = {
+  travels: 'Podróże',
+  locations: 'Miejsca',
+  map: 'Mapa',
+  stats: 'Statystyki',
+  todo: 'Do uzupełnienia',
+  locationTodo: 'Braki miejsc',
+  locationWishlist: 'Inspiracje',
+  travelDetail: 'Podróż',
+  locationDetail: 'Miejsce',
+};
+
+function currentRawHash() {
+  if (typeof window === 'undefined' || !window.location) return '';
+  return String(window.location.hash || '');
+}
+
+function recordPreviousRoute(nextHash) {
+  const prevHash = currentRawHash();
+  if (!prevHash || prevHash === nextHash) return;
+  const last = _routeHistoryStack[_routeHistoryStack.length - 1];
+  if (last === prevHash) return;
+  _routeHistoryStack.push(prevHash);
+  if (_routeHistoryStack.length > 30) _routeHistoryStack.shift();
+}
+
+function previousRouteBackLabel(fallbackTab) {
+  const prevHash = _routeHistoryStack[_routeHistoryStack.length - 1];
+  if (!prevHash) return ROUTE_BACK_LABELS[fallbackTab] || 'Wróć';
+  const prevRoute = routeFromHash(prevHash);
+  if (prevRoute.name === 'stats' && prevRoute.params?.section === 'yearbook') return 'Rocznik';
+  return ROUTE_BACK_LABELS[prevRoute.name] || ROUTE_BACK_LABELS[fallbackTab] || 'Wróć';
+}
+
+function navigateBackOr(fallbackTab) {
+  const prevHash = _routeHistoryStack.pop();
+  if (!prevHash) {
+    showTab(fallbackTab);
+    return;
+  }
+  rememberCurrentScroll();
+  const prevRoute = routeFromHash(prevHash);
+  const path = routePath(prevRoute.name, prevRoute.params);
+  const y = _viewScrollByPath[path];
+  _pendingScroll = (typeof y === 'number' && y > 1) ? { path, y } : null;
+  if (!canUseHashRouter()) {
+    renderRoute(prevRoute);
+    return;
+  }
+  if (window.location.hash === prevHash) {
+    renderRoute(prevRoute);
+    return;
+  }
+  _suppressScrollRestore = false;
+  window.location.hash = prevHash;
+}
 
 function currentRoutePath() {
   if (typeof window === 'undefined' || !window.location) return '/travels';
@@ -1093,6 +1186,7 @@ function navigateTo(name, params = {}, options = {}) {
     renderRoute(routeFromHash(hash));
     return;
   }
+  if (!options.skipHistory) recordPreviousRoute(hash);
   // Programowa nawigacja resetuje scroll; przywracamy tylko przy back/forward.
   _suppressScrollRestore = true;
   window.location.hash = hash;
@@ -1103,7 +1197,8 @@ function replaceRoute(name, params = {}) {
 }
 
 function showTab(tab) {
-  navigateTo(tab, {}, { force: true });
+  if (MAIN_ROUTES.includes(tab)) _routeHistoryStack.length = 0;
+  navigateTo(tab, {}, { force: true, skipHistory: MAIN_ROUTES.includes(tab) });
 }
 
 function startRouter() {

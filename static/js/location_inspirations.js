@@ -10,15 +10,15 @@ let locationCollectionsLoadPromise = null;
 let locationInspirationRenderGeneration = 0;
 
 const LOCATION_INSPIRATION_TABS = [
-  { id: 'wishlist', label: 'Lista marzen' },
+  { id: 'wishlist', label: 'Lista marzeń' },
   { id: 'collections', label: 'Kolekcje' },
 ];
 
 const LOCATION_INSPIRATION_STATUS_OPTIONS = [
   { key: 'all', label: 'Wszystkie' },
   { key: 'planning', label: 'W planie' },
-  { key: 'want', label: 'Chce odwiedzic' },
-  { key: 'paused', label: 'Odlozone' },
+  { key: 'want', label: 'Chcę odwiedzić' },
+  { key: 'paused', label: 'Odłożone' },
 ];
 
 const LOCATION_INSPIRATION_SORTS = [
@@ -161,7 +161,8 @@ function locationInspirationStatusLabel(status, data) {
 }
 
 function locationInspirationPriorityLabel(priority, data) {
-  return data?.priority_labels?.[String(priority)] || `${priority}`;
+  const defaults = { 1: 'Wysoki', 2: 'Średni', 3: 'Niski' };
+  return data?.priority_labels?.[String(priority)] || defaults[Number(priority)] || `${priority}`;
 }
 
 function locationInspirationSortRecord(item, index) {
@@ -237,7 +238,7 @@ function renderLocationInspirationControls({ totalItems, visibleItems }) {
     summary: {
       count: visibleItems,
       countLabel: worklistCountLabel(visibleItems),
-      detail: detail.length ? detail : `${totalItems} miejsc na liscie marzen`,
+      detail: detail.length ? detail : `${totalItems} miejsc na liście marzeń`,
       resetOnclick: hasActiveControls ? 'resetLocationInspirationControls()' : '',
     },
   });
@@ -266,14 +267,14 @@ function locationInspirationBadges(item, data) {
 function locationInspirationActionsHtml(item) {
   const statusButtons = [
     ['planning', 'W planie'],
-    ['want', 'Chce odwiedzic'],
-    ['paused', 'Odloz'],
+    ['want', 'Chcę odwiedzić'],
+    ['paused', 'Odłóż'],
   ].filter(([status]) => status !== item.status);
   return `<div class="worklist-card-actions">
     ${statusButtons.map(([status, label]) => `<button type="button" class="worklist-action-btn" onclick="event.stopPropagation(); updateLocationInspiration(${item.id}, '${jsStringArg(status)}')">${escapeHtml(label)}</button>`).join('')}
     <button type="button" class="worklist-action-btn" onclick="event.stopPropagation(); openEditLocationInspirationModal(${item.id})">Edytuj</button>
     <button type="button" class="worklist-action-btn" onclick="event.stopPropagation(); openAddInspirationToCollectionModal(${item.id})">Kolekcja</button>
-    <button type="button" class="worklist-action-btn" onclick="event.stopPropagation(); removeLocationInspiration(${item.id})">Usun</button>
+    <button type="button" class="worklist-action-btn" onclick="event.stopPropagation(); removeLocationInspiration(${item.id})">Usuń</button>
   </div>`;
 }
 
@@ -304,10 +305,10 @@ function renderLocationInspirationList(items, data) {
   if (!items.length) {
     return emptyState({
       icon: '☆',
-      title: currentLocationInspirationStatus === 'all' ? 'Lista marzen jest pusta' : 'Brak miejsc w tym statusie',
+      title: currentLocationInspirationStatus === 'all' ? 'Lista marzeń jest pusta' : 'Brak miejsc w tym statusie',
       message: currentLocationInspirationStatus === 'all'
-        ? 'Dodaj miejsce, ktore chcesz kiedys odwiedzic, albo przypnij istniejace miejsce z bazy.'
-        : 'Zmien filtr albo dodaj nowe miejsce do tego statusu.',
+        ? 'Dodaj miejsce, które chcesz kiedyś odwiedzić, albo przypnij istniejące miejsce z bazy.'
+        : 'Zmień filtr albo dodaj nowe miejsce do tego statusu.',
       ctaLabel: '+ Dodaj marzenie',
       ctaOnclick: 'openNewInspirationModal()',
     });
@@ -345,7 +346,7 @@ function renderLocationCollectionsPanel(collections) {
     return emptyState({
       icon: '#',
       title: 'Nie ma jeszcze kolekcji',
-      message: 'Utworz pierwsza kolekcje, np. UNESCO, wyspy, stolice albo najlepsze widoki.',
+      message: 'Utwórz pierwszą kolekcję, np. UNESCO, wyspy, stolice albo najlepsze widoki.',
       ctaLabel: '+ Nowa kolekcja',
       ctaOnclick: 'openNewLocationCollectionModal()',
     });
@@ -403,9 +404,9 @@ async function renderLocationInspirations(params = {}) {
   html += `<div class="hero-card">
     <div class="hero-label">Planowanie miejsc</div>
     ${renderHeroMetrics([
-      { value: itemsAll.length, label: 'na liscie' },
+      { value: itemsAll.length, label: 'na liście' },
       { value: planningCount, label: 'w planie' },
-      { value: wantCount, label: 'chce odwiedzic' },
+      { value: wantCount, label: 'chcę odwiedzić' },
       { value: collections.length, label: 'kolekcje' },
     ])}
   </div>`;
@@ -413,14 +414,14 @@ async function renderLocationInspirations(params = {}) {
   if (currentLocationInspirationTab === 'collections') {
     html += `<div class="action-strip inspiration-actions">
       <button class="action-button" type="button" onclick="openNewLocationCollectionModal()"><span class="action-button-icon">+</span><span>Nowa kolekcja</span></button>
-      <button class="action-button" type="button" onclick="setLocationInspirationTab('wishlist')"><span class="action-button-icon">☆</span><span>Lista marzen</span></button>
+      <button class="action-button" type="button" onclick="setLocationInspirationTab('wishlist')"><span class="action-button-icon">☆</span><span>Lista marzeń</span></button>
     </div>`;
     html += `<div class="hero-card inspiration-mini-hero">
       <div class="hero-label">Kolekcje</div>
       ${renderHeroMetrics([
         { value: collections.length, label: 'kolekcje' },
-        { value: collectionItemCount, label: 'przypietych miejsc' },
-        { value: pausedCount, label: 'odlozone' },
+        { value: collectionItemCount, label: 'przypiętych miejsc' },
+        { value: pausedCount, label: 'odłożone' },
       ])}
     </div>`;
     html += renderLocationCollectionsPanel(collections);
@@ -436,7 +437,7 @@ async function renderLocationInspirations(params = {}) {
   });
   html += `<div class="action-strip inspiration-actions">
     <button class="action-button" type="button" onclick="openNewInspirationModal()"><span class="action-button-icon">+</span><span>Nowe miejsce</span></button>
-    <button class="action-button" type="button" onclick="openExistingInspirationPicker()"><span class="action-button-icon">☆</span><span>Istniejace</span></button>
+    <button class="action-button" type="button" onclick="openExistingInspirationPicker()"><span class="action-button-icon">☆</span><span>Istniejące</span></button>
     <button class="action-button" type="button" onclick="setLocationInspirationTab('collections')"><span class="action-button-icon">#</span><span>Kolekcje</span></button>
   </div>`;
   html += renderLocationInspirationList(items, inspirations);
@@ -459,14 +460,14 @@ function inspirationMetaFieldsHtml(prefix, item = {}) {
         <select class="form-input" id="${prefix}-inspiration-priority">
           ${renderSelectOptions([
             { value: '1', label: 'Wysoki' },
-            { value: '2', label: 'Sredni' },
+            { value: '2', label: 'Średni' },
             { value: '3', label: 'Niski' },
           ], priority)}
         </select>
       </div>
     </div>
     <div class="form-label">Sezon / moment (opcjonalnie)</div>
-    <input class="form-input" id="${prefix}-inspiration-season" placeholder="np. wiosna, grudzien, za 2 lata" value="${escapeAttr(item.season || '')}">
+    <input class="form-input" id="${prefix}-inspiration-season" placeholder="np. wiosna, grudzień, za 2 lata" value="${escapeAttr(item.season || '')}">
     <div class="form-label">Notatka planu (opcjonalnie)</div>
     <textarea class="form-input form-textarea" id="${prefix}-inspiration-notes" placeholder="Dlaczego to miejsce?">${escapeHtml(item.inspiration_notes || item.notes || '')}</textarea>
   `;
@@ -510,7 +511,7 @@ async function openNewInspirationModal() {
           extraFieldsHtml: inspirationMetaFieldsHtml('in'),
           saveBtnId: 'in-save-btn',
           saveBtnOnclick: 'saveNewInspiration()',
-          saveBtnLabel: 'Zapisz na liscie marzen',
+          saveBtnLabel: 'Zapisz na liście marzeń',
         })}
       </div></div>`;
     overlay._allLocs = safeAllLocs;
@@ -535,7 +536,7 @@ async function saveNewInspiration() {
     const notes = document.getElementById('in-notes').value.trim();
     const cSel = document.getElementById('in-country');
     const countryName = cSel.options[cSel.selectedIndex]?.text || '';
-    if (!name) { toast('Podaj nazwe miejsca', 'error'); return; }
+    if (!name) { toast('Podaj nazwę miejsca', 'error'); return; }
     if (!countryId) { toast('Wybierz kraj', 'error'); return; }
     if (!typeId) { toast('Wybierz typ miejsca', 'error'); return; }
 
@@ -550,7 +551,7 @@ async function saveNewInspiration() {
       force = true;
     }
 
-    if (btn) { btn.disabled = true; btn.textContent = 'Zapisuje...'; }
+    if (btn) { btn.disabled = true; btn.textContent = 'Zapisuję…'; }
     const body = {
       name,
       country_id: parseInt(countryId),
@@ -567,15 +568,15 @@ async function saveNewInspiration() {
       if (!await confirmDuplicateLocation(res.existing, countryName)) return;
       res = await apiPost('/api/locations', { ...body, force_duplicate: true });
     }
-    if (res.error) { toastApiError(res, 'Nie udalo sie zapisac miejsca'); return; }
+    if (res.error) { toastApiError(res, 'Nie udało się zapisać miejsca'); return; }
     const inspirationRes = await apiPost(`/api/location-inspirations/${res.id}`, readInspirationPayload('in'));
-    if (inspirationRes.error) { toastApiError(inspirationRes, 'Miejsce zapisane, ale nie udalo sie dodac go do marzen'); return; }
+    if (inspirationRes.error) { toastApiError(inspirationRes, 'Miejsce zapisane, ale nie udało się dodać go do marzeń'); return; }
     closeModal(overlay);
     toast('Dodano do inspiracji', 'success');
     currentLocationInspirationTab = 'wishlist';
     renderLocationInspirations();
   } catch (err) {
-    toast('Nieoczekiwany blad: ' + err.message, 'error');
+    toast('Nieoczekiwany błąd: ' + err.message, 'error');
   } finally {
     if (btn && document.body.contains(btn)) { btn.disabled = false; btn.textContent = origLabel; }
   }
@@ -620,7 +621,7 @@ async function openExistingInspirationPicker() {
     overlay.className = 'modal-overlay';
     overlay.id = 'existing-inspiration-overlay';
     overlay.innerHTML = `<div class="modal"><div class="modal-handle"></div>
-      <div class="modal-header"><span class="modal-title">Dodaj istniejace miejsce</span>
+      <div class="modal-header"><span class="modal-title">Dodaj istniejące miejsce</span>
         <button class="modal-save" onclick="closeModal(document.getElementById('existing-inspiration-overlay'))">Anuluj</button></div>
       <div class="form-section">
         <div class="search-box modal-search"><input type="search" placeholder="Szukaj miejsca lub kraju..." oninput="filterExistingInspirationPicker(this.value)"></div>
@@ -651,9 +652,9 @@ async function addExistingLocationInspiration(locationId) {
       season: null,
       notes: null,
     });
-    if (res.error) { toastApiError(res, 'Nie udalo sie dodac miejsca do inspiracji'); return; }
+    if (res.error) { toastApiError(res, 'Nie udało się dodać miejsca do inspiracji'); return; }
     closeModal(document.getElementById('existing-inspiration-overlay'));
-    toast('Dodano do listy marzen', 'success');
+    toast('Dodano do listy marzeń', 'success');
     refreshLocationInspirationSurface(locationId);
   });
 }
@@ -667,7 +668,7 @@ async function updateLocationInspiration(locationId, status) {
     notes: item?.inspiration_notes || null,
   };
   const res = await apiPost(`/api/location-inspirations/${locationId}`, payload);
-  if (res.error) { toastApiError(res, 'Nie udalo sie zmienic statusu'); return; }
+  if (res.error) { toastApiError(res, 'Nie udało się zmienić statusu'); return; }
   toast('Zmieniono status', 'success');
   refreshLocationInspirationSurface(locationId);
 }
@@ -684,7 +685,7 @@ function openEditLocationInspirationModal(locationId) {
       <button class="modal-save" onclick="closeModal(document.getElementById('edit-inspiration-overlay'))">Anuluj</button></div>
     <div class="form-section">
       ${inspirationMetaFieldsHtml('ei', item)}
-      <button class="form-primary-btn" id="ei-save-btn" onclick="saveLocationInspirationMeta(${item.id})">Zapisz inspiracje</button>
+      <button class="form-primary-btn" id="ei-save-btn" onclick="saveLocationInspirationMeta(${item.id})">Zapisz inspirację</button>
     </div></div>`;
   overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(overlay); });
   document.body.appendChild(overlay);
@@ -695,29 +696,29 @@ async function saveLocationInspirationMeta(locationId) {
   const btn = document.getElementById('ei-save-btn');
   if (btn?.disabled) return;
   const origLabel = btn?.textContent;
-  if (btn) { btn.disabled = true; btn.textContent = 'Zapisuje...'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Zapisuję…'; }
   const res = await apiPost(`/api/location-inspirations/${locationId}`, readInspirationPayload('ei'));
   if (res.error) {
-    toastApiError(res, 'Nie udalo sie zapisac inspiracji');
+    toastApiError(res, 'Nie udało się zapisać inspiracji');
     if (btn) { btn.disabled = false; btn.textContent = origLabel; }
     return;
   }
   closeModal(document.getElementById('edit-inspiration-overlay'));
-  toast('Zapisano inspiracje', 'success');
+  toast('Zapisano inspirację', 'success');
   refreshLocationInspirationSurface(locationId);
 }
 
 async function removeLocationInspiration(locationId) {
   const ok = await askConfirm({
-    title: 'Usunac z listy marzen?',
+    title: 'Usunąć z listy marzeń?',
     message: 'Miejsce zostanie w bazie, zniknie tylko z Inspiracji.',
-    confirmText: 'Usun z listy',
+    confirmText: 'Usuń z listy',
     danger: true,
   });
   if (!ok) return;
   const res = await apiDelete(`/api/location-inspirations/${locationId}`);
-  if (res.error) { toastApiError(res, 'Nie udalo sie usunac inspiracji'); return; }
-  toast('Usunieto z inspiracji', 'success');
+  if (res.error) { toastApiError(res, 'Nie udało się usunąć inspiracji'); return; }
+  toast('Usunięto z inspiracji', 'success');
   refreshLocationInspirationSurface(locationId);
 }
 
@@ -733,8 +734,8 @@ function openNewLocationCollectionModal() {
       <div class="form-label">Nazwa</div>
       <input class="form-input" id="nc-name" placeholder="np. UNESCO, wyspy, stolice">
       <div class="form-label">Opis (opcjonalnie)</div>
-      <textarea class="form-input form-textarea" id="nc-description" placeholder="Co laczy te miejsca?"></textarea>
-      <button class="form-primary-btn" id="nc-save-btn" onclick="saveNewLocationCollection()">Utworz kolekcje</button>
+      <textarea class="form-input form-textarea" id="nc-description" placeholder="Co łączy te miejsca?"></textarea>
+      <button class="form-primary-btn" id="nc-save-btn" onclick="saveNewLocationCollection()">Utwórz kolekcję</button>
     </div></div>`;
   overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(overlay); });
   document.body.appendChild(overlay);
@@ -746,17 +747,17 @@ async function saveNewLocationCollection() {
   if (btn?.disabled) return;
   const name = document.getElementById('nc-name').value.trim();
   const description = document.getElementById('nc-description').value.trim() || null;
-  if (!name) { toast('Podaj nazwe kolekcji', 'error'); return; }
+  if (!name) { toast('Podaj nazwę kolekcji', 'error'); return; }
   const origLabel = btn?.textContent;
-  if (btn) { btn.disabled = true; btn.textContent = 'Zapisuje...'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Zapisuję…'; }
   const res = await apiPost('/api/location-collections', { name, description });
   if (res.error) {
-    toastApiError(res, 'Nie udalo sie utworzyc kolekcji');
+    toastApiError(res, 'Nie udało się utworzyć kolekcji');
     if (btn) { btn.disabled = false; btn.textContent = origLabel; }
     return;
   }
   closeModal(document.getElementById('new-collection-overlay'));
-  toast('Utworzono kolekcje', 'success');
+  toast('Utworzono kolekcję', 'success');
   currentLocationInspirationTab = 'collections';
   renderLocationInspirations();
 }
@@ -765,7 +766,7 @@ async function openLocationCollectionModal(collectionId) {
   if (!beginOverlayOpen('collection-detail-overlay')) return;
   try {
     const data = await api(`/api/location-collections/${collectionId}`);
-    if (data.error) { toastApiError(data, 'Nie udalo sie wczytac kolekcji'); return; }
+    if (data.error) { toastApiError(data, 'Nie udało się wczytać kolekcji'); return; }
     const items = data.items || [];
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay';
@@ -777,7 +778,7 @@ async function openLocationCollectionModal(collectionId) {
         ${data.description ? `<div class="collection-description">${escapeHtml(data.description)}</div>` : ''}
         <div class="collection-actions">
           <button class="form-secondary-btn" onclick="openCollectionLocationPicker(${data.id})">Dodaj miejsce</button>
-          <button class="form-tertiary-btn danger-text" onclick="deleteLocationCollection(${data.id})">Usun kolekcje</button>
+          <button class="form-tertiary-btn danger-text" onclick="deleteLocationCollection(${data.id})">Usuń kolekcję</button>
         </div>
         <div id="collection-items" class="modal-scroll-list">
           ${items.length ? items.map(item => collectionItemRowHtml(data.id, item)).join('') : '<div class="modal-list-empty">Ta kolekcja jest pusta</div>'}
@@ -802,7 +803,7 @@ function collectionItemRowHtml(collectionId, item) {
     </div>
     <div class="trash-actions">
       <button class="trash-action restore" onclick="closeModal(document.getElementById('collection-detail-overlay')); openLocation(${item.id})">Miejsce</button>
-      <button class="trash-action danger" onclick="removeLocationFromCollection(${collectionId}, ${item.id})">Usun</button>
+      <button class="trash-action danger" onclick="removeLocationFromCollection(${collectionId}, ${item.id})">Usuń</button>
     </div>
   </div>`;
 }
@@ -868,7 +869,7 @@ async function addLocationToCollection(collectionId, locationId) {
     location_id: locationId,
     note: null,
   });
-  if (res.error) { toastApiError(res, 'Nie udalo sie dodac miejsca do kolekcji'); return; }
+  if (res.error) { toastApiError(res, 'Nie udało się dodać miejsca do kolekcji'); return; }
   closeModal(document.getElementById('collection-picker-overlay'));
   closeModal(document.getElementById('collection-detail-overlay'));
   toast('Dodano do kolekcji', 'success');
@@ -878,9 +879,9 @@ async function addLocationToCollection(collectionId, locationId) {
 
 async function removeLocationFromCollection(collectionId, locationId) {
   const res = await apiDelete(`/api/location-collections/${collectionId}/locations/${locationId}`);
-  if (res.error) { toastApiError(res, 'Nie udalo sie usunac miejsca z kolekcji'); return; }
+  if (res.error) { toastApiError(res, 'Nie udało się usunąć miejsca z kolekcji'); return; }
   closeModal(document.getElementById('collection-detail-overlay'));
-  toast('Usunieto z kolekcji', 'success');
+  toast('Usunięto z kolekcji', 'success');
   setTimeout(() => openLocationCollectionModal(collectionId), 260);
   refreshLocationInspirationSurface(locationId);
 }
@@ -888,26 +889,26 @@ async function removeLocationFromCollection(collectionId, locationId) {
 async function deleteLocationCollection(collectionId) {
   const detailLocationId = currentTab === 'locationDetail' ? window._currentLocationDetail?.id : null;
   const ok = await askConfirm({
-    title: 'Usunac kolekcje?',
-    message: 'Miejsca zostana w bazie, zniknie tylko ta kolekcja.',
-    confirmText: 'Usun kolekcje',
+    title: 'Usunąć kolekcję?',
+    message: 'Miejsca zostaną w bazie, zniknie tylko ta kolekcja.',
+    confirmText: 'Usuń kolekcję',
     danger: true,
   });
   if (!ok) return;
   const res = await apiDelete(`/api/location-collections/${collectionId}`);
-  if (res.error) { toastApiError(res, 'Nie udalo sie usunac kolekcji'); return; }
+  if (res.error) { toastApiError(res, 'Nie udało się usunąć kolekcji'); return; }
   closeModal(document.getElementById('collection-detail-overlay'));
-  toast('Usunieto kolekcje', 'success');
+  toast('Usunięto kolekcję', 'success');
   if (detailLocationId) refreshLocationInspirationSurface(detailLocationId);
   else renderLocationInspirations();
 }
 
 async function openAddInspirationToCollectionModal(locationId) {
   const collectionsPayload = await getLocationCollectionsData();
-  if (collectionsPayload.error) { toastApiError(collectionsPayload, 'Nie udalo sie wczytac kolekcji'); return; }
+  if (collectionsPayload.error) { toastApiError(collectionsPayload, 'Nie udało się wczytać kolekcji'); return; }
   const collections = collectionsPayload.collections || [];
   if (!collections.length) {
-    toast('Najpierw utworz kolekcje', 'info');
+    toast('Najpierw utwórz kolekcję', 'info');
     currentLocationInspirationTab = 'collections';
     openLocationInspirationsView();
     return;
@@ -940,7 +941,7 @@ async function addLocationToCollectionFromInspiration(collectionId, locationId) 
     location_id: locationId,
     note: null,
   });
-  if (res.error) { toastApiError(res, 'Nie udalo sie dodac do kolekcji'); return; }
+  if (res.error) { toastApiError(res, 'Nie udało się dodać do kolekcji'); return; }
   closeModal(document.getElementById('inspiration-collection-overlay'));
   toast('Dodano do kolekcji', 'success');
   refreshLocationInspirationSurface(locationId);

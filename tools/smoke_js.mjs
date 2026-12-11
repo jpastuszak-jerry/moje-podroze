@@ -1241,8 +1241,8 @@ context.api = async path => {
   inspirationApiCalls.push(path);
   if (path === '/api/location-inspirations') {
     return {
-      labels: { want: 'Chce odwiedzic', planning: 'W planie', paused: 'Odlozone' },
-      priority_labels: { 1: 'Wysoki', 2: 'Sredni', 3: 'Niski' },
+      labels: { want: 'Chcę odwiedzić', planning: 'W planie', paused: 'Odłożone' },
+      priority_labels: { 1: 'Wysoki', 2: 'Średni', 3: 'Niski' },
       counts: { want: 1, planning: 1, paused: 0 },
       items: [{
         id: 10,
@@ -2160,6 +2160,43 @@ function createIsolatedContext(scriptPaths) {
   assert.match(groupedHtml, /cost-ranking-currency">PLN/, 'multi-currency cost ranking shows currency subheadings');
   assert.match(groupedHtml, /cost-ranking-currency">CZK/, 'multi-currency cost ranking separates each currency');
   assert.match(groupedHtml, /openTravel\(2\)/, 'cost ranking rows with trip id are clickable');
+}
+
+// Regression tests for Polish diacritics, contextual back navigation, Escape modal close, and travel picker search
+{
+  const uiCtx = createIsolatedContext([utilsPath, componentsPath, locationsPath, locationInspirationsPath]);
+  assert.equal(uiCtx.locationInspirationStatusLabel('want'), 'Chcę odwiedzić', 'inspiration status uses Polish diacritics');
+  assert.equal(uiCtx.locationInspirationStatusLabel('paused'), 'Odłożone', 'paused status uses Polish diacritics');
+  assert.equal(uiCtx.locationInspirationPriorityLabel(2), 'Średni', 'priority label uses Polish diacritics');
+
+  // Contextual back navigation remembers exact source route (e.g., Yearbook -> Travel Detail -> Yearbook)
+  uiCtx.window.__spaRouterStarted = true;
+  uiCtx.window.location.hash = '#/stats?section=yearbook&year=2025';
+  uiCtx.navigateTo('travelDetail', { id: 7 });
+  assert.equal(uiCtx.window.location.hash, '#/travels/7');
+  assert.equal(uiCtx.previousRouteBackLabel('travels'), 'Rocznik', 'back label reflects Yearbook origin');
+  uiCtx.navigateBackOr('travels');
+  assert.equal(uiCtx.window.location.hash, '#/stats?section=yearbook&year=2025', 'navigateBackOr returns to exact origin route');
+  assert.equal(uiCtx.previousRouteBackLabel('travels'), 'Podróże', 'after stack drains, back label falls back to default tab');
+
+  // Escape closes topmost modal / confirm overlay
+  const modalEl = elementStub();
+  modalEl.id = 'test-modal-overlay';
+  modalEl.classList.add('modal-overlay');
+  uiCtx.document.querySelectorAll = (sel) => (sel.includes('modal-overlay') ? [modalEl] : []);
+  assert.equal(uiCtx.closeTopOverlayOnEscape(), true, 'Escape closes topmost open modal');
+  assert.equal(modalEl.classList.contains('leaving'), true, 'Escape triggers closeModal leaving transition');
+
+  // Location todo travel picker search filters by name, year, or purpose
+  const pickerTravels = [
+    { id: 1, name: 'Sycylia', start_date: '2025-07-10', end_date: '2025-07-18', purpose: 'Wakacje' },
+    { id: 2, name: 'Berlin', start_date: '2024-11-02', end_date: '2024-11-04', purpose: 'Służbowo' },
+  ];
+  const filteredByYear = uiCtx.buildLocationTodoTravelPickerList(pickerTravels, '2024');
+  assert.match(filteredByYear, /Berlin/, 'travel picker search matches year');
+  assert.doesNotMatch(filteredByYear, /Sycylia/, 'travel picker search excludes non-matching trips');
+  const emptySearch = uiCtx.buildLocationTodoTravelPickerList(pickerTravels, 'Antarktyda');
+  assert.match(emptySearch, /Brak pasujących podróży/, 'travel picker shows explicit empty search result');
 }
 
 console.log('JS smoke tests passed');

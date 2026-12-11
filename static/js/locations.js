@@ -446,8 +446,8 @@ function renderLocationInspirationPanel(loc) {
     return `<div class="location-inspiration-panel empty">
       <div class="location-inspiration-main">
         <div class="location-passport-label">Inspiracje</div>
-        <div class="location-inspiration-title">Nie ma go jeszcze na liscie marzen</div>
-        <div class="location-inspiration-sub">Dodaj miejsce jako pomysl na przyszla podroz albo przypnij je do kolekcji.</div>
+        <div class="location-inspiration-title">Nie ma go jeszcze na liście marzeń</div>
+        <div class="location-inspiration-sub">Dodaj miejsce jako pomysł na przyszłą podróż albo przypnij je do kolekcji.</div>
         ${collectionChips}
       </div>
       <div class="location-inspiration-actions">
@@ -459,8 +459,8 @@ function renderLocationInspirationPanel(loc) {
 
   const statusButtons = [
     ['planning', 'W planie'],
-    ['want', 'Chce odwiedzic'],
-    ['paused', 'Odloz'],
+    ['want', 'Chcę odwiedzić'],
+    ['paused', 'Odłóż'],
   ].filter(([status]) => status !== item.status);
   const summary = [
     locationInspirationStatusLabel(item.status),
@@ -479,7 +479,7 @@ function renderLocationInspirationPanel(loc) {
       ${statusButtons.map(([status, label]) => `<button type="button" class="location-quick-action" onclick="updateLocationInspiration(${loc.id}, '${jsStringArg(status)}')">${escapeHtml(label)}</button>`).join('')}
       <button type="button" class="location-quick-action" onclick="openEditLocationInspirationModal(${loc.id})">Edytuj</button>
       ${collectionAction}
-      <button type="button" class="location-quick-action danger-text" onclick="removeLocationInspiration(${loc.id})">Usun</button>
+      <button type="button" class="location-quick-action danger-text" onclick="removeLocationInspiration(${loc.id})">Usuń</button>
     </div>
   </div>`;
 }
@@ -960,6 +960,31 @@ function openLocationTodoAction(id, missingKey) {
   return openEditLocationModal(id, { focus: action.focus, returnToLocationTodo: true });
 }
 
+function buildLocationTodoTravelPickerList(travels, query = '') {
+  const normalized = String(query || '').trim().toLocaleLowerCase('pl');
+  const filtered = normalized
+    ? (travels || []).filter(travel =>
+      String(travel.name || '').toLocaleLowerCase('pl').includes(normalized)
+      || String(travel.start_date || '').includes(normalized)
+      || String(travel.purpose || '').toLocaleLowerCase('pl').includes(normalized))
+    : (travels || []);
+  if (!filtered.length) return '<div class="modal-list-empty">Brak pasujących podróży</div>';
+  return filtered.map(travel => renderPickerRow({
+    onclick: `selectLocationTodoTravel(${travel.id})`,
+    iconHtml: purposeIcon(travel.purpose),
+    iconClass: 'picker-row-icon',
+    title: travel.name,
+    subtitle: `${fmtDate(travel.start_date)} – ${fmtDate(travel.end_date)}`,
+  })).join('');
+}
+
+function filterLocationTodoTravelPicker(query) {
+  const overlay = document.getElementById('location-todo-travel-picker-overlay');
+  const list = document.getElementById('location-todo-travel-picker-list');
+  if (!overlay || !list) return;
+  list.innerHTML = buildLocationTodoTravelPickerList(overlay._travels || [], query);
+}
+
 async function openLocationTodoTravelPicker(locationId) {
   if (!beginOverlayOpen('location-todo-travel-picker-overlay')) return;
   try {
@@ -981,14 +1006,11 @@ async function openLocationTodoTravelPicker(locationId) {
         <button class="modal-save" onclick="closeModal(document.getElementById('location-todo-travel-picker-overlay'))">Anuluj</button></div>
       <div class="form-section">
         <div class="form-hint">${escapeHtml(location.name)} · wybierz podróż</div>
-        <div class="modal-scroll-list">
-          ${travels.map(travel => renderPickerRow({
-            onclick: `selectLocationTodoTravel(${travel.id})`,
-            iconHtml: purposeIcon(travel.purpose),
-            iconClass: 'picker-row-icon',
-            title: travel.name,
-            subtitle: `${fmtDate(travel.start_date)} – ${fmtDate(travel.end_date)}`,
-          })).join('')}
+        <div class="search-box modal-search">
+          <input type="search" placeholder="Szukaj podróży lub roku..." oninput="filterLocationTodoTravelPicker(this.value)">
+        </div>
+        <div id="location-todo-travel-picker-list" class="modal-scroll-list">
+          ${buildLocationTodoTravelPickerList(travels)}
         </div>
       </div></div>`;
     overlay.addEventListener('click', event => {
@@ -1226,7 +1248,7 @@ async function openLocation(id, options = {}) {
   window._currentLocationDetail = loc;
   const backButton = hasTravelMapReturnContext()
     ? '<button class="back-btn" onclick="returnToTravelMap()">‹ Trasa na mapie</button>'
-    : '<button class="back-btn" onclick="showTab(\'locations\')">‹ Miejsca</button>';
+    : `<button class="back-btn" onclick="navigateBackOr('locations')">‹ ${escapeHtml(previousRouteBackLabel('locations'))}</button>`;
   view.innerHTML = `
     <div class="detail-header">
       ${backButton}

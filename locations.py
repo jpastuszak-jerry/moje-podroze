@@ -155,14 +155,14 @@ def _location_quality(loc):
 
 
 INSPIRATION_STATUS_LABELS = {
-    'want': 'Chce odwiedzic',
+    'want': 'Chcę odwiedzić',
     'planning': 'W planie',
-    'paused': 'Odlozone',
+    'paused': 'Odłożone',
 }
 
 INSPIRATION_PRIORITY_LABELS = {
     1: 'Wysoki',
-    2: 'Sredni',
+    2: 'Średni',
     3: 'Niski',
 }
 

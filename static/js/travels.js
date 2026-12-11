@@ -274,7 +274,7 @@ function renderTravelDetail(t) {
   return `
     <div class="detail-header-gradient travel-detail-hero" style="background:${purposeGradient(t.purpose)}">
       <div class="travel-detail-hero-inner">
-        <button class="back-btn" onclick="showTab('travels')">‹ Podróże</button>
+        <button class="back-btn" onclick="navigateBackOr('travels')">‹ ${escapeHtml(previousRouteBackLabel('travels'))}</button>
         <div class="travel-hero-top">
           <div class="travel-hero-kicker">
             <span>${purposeIcon(t.purpose)} ${escapeHtml(t.purpose || 'Podróż')}</span>
