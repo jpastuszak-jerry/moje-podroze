@@ -730,6 +730,35 @@ const mapPopupHtml = context.createMapPopup({
   travel_names: 'Podróż pierwsza, Podróż druga, Podróż trzecia',
 });
 assert.match(mapPopupHtml, /popup-description-text/, 'map popup marks descriptions for compact rendering');
+assert.match(mapPopupHtml, /popup-meta">🏛️ Polska · muzeum</, 'map popup displays location type icon');
+
+const routePopupHtml = context.createTravelRoutePopup(
+  { id: 816, name: 'Stacja metra Shaoyaoju', country_name: 'Chiny', location_type: 'stacja metra' },
+  { arrival_date: '2011-04-20' },
+  4,
+);
+assert.match(routePopupHtml, /popup-meta">🚇 Chiny · stacja metra</, 'travel route popup displays location type icon');
+
+// Location type icons: newly added types, revised icons, case-insensitivity, and fallback
+assert.equal(context.locationIcon('atrakcja turystyczna'), '⭐', 'atrakcja turystyczna uses star icon');
+assert.equal(context.locationIcon('jezioro'), '🏞️', 'jezioro uses lake landscape icon');
+assert.equal(context.locationIcon('plac'), '⛲', 'plac uses fountain icon');
+assert.equal(context.locationIcon('targ'), '🧺', 'targ uses market basket icon');
+assert.equal(context.locationIcon('sklep spożywczy'), '🛒', 'sklep spożywczy uses shopping cart icon');
+assert.equal(context.locationIcon('kawiarnia'), '☕', 'kawiarnia uses coffee icon');
+assert.equal(context.locationIcon('wieś'), '🏡', 'wieś uses village house icon');
+assert.equal(context.locationIcon('bistro'), '🥘', 'bistro uses bistro dish icon');
+assert.equal(context.locationIcon('lotnisko'), '✈️', 'lotnisko uses airplane icon');
+assert.equal(context.locationIcon('stacja metra'), '🚇', 'stacja metra uses metro icon');
+assert.equal(context.locationIcon('mauzoleum'), '⚱️', 'mauzoleum uses urn icon');
+assert.equal(context.locationIcon('zamek'), '🏰', 'zamek uses castle icon');
+assert.equal(context.locationIcon('park narodowy'), '🌲', 'park narodowy is distinct from rezerwat przyrody');
+assert.equal(context.locationIcon('rezerwat przyrody'), '🌿', 'rezerwat przyrody keeps leaf icon');
+assert.equal(context.locationIcon('cmentarz'), '🪦', 'cmentarz uses headstone icon');
+assert.equal(context.locationIcon('granica'), '🛂', 'granica uses passport control icon');
+assert.equal(context.locationIcon('  Kawiarnia '), '☕', 'locationIcon normalizes whitespace and letter case');
+assert.equal(context.locationIcon('nieznany-typ'), '📍', 'unknown location type falls back to pin');
+assert.equal(context.locationIcon(null), '📍', 'null location type falls back to pin');
 context.__mapRoute = {
   id: 7,
   name: 'Finlandia',

@@ -297,16 +297,52 @@ function purposeIconBg(p) {
   return 'var(--orange-light)';
 }
 
+const LOCATION_TYPE_ICONS = {
+  'miasto': '🏙️',
+  'dzielnica': '🏘️',
+  'wieś': '🏡',
+  'region': '🗺️',
+  'wyspa': '🏝️',
+  'półwysep': '🧭',
+  'hotel': '🏨',
+  'apartament': '🏠',
+  'restauracja': '🍽️',
+  'kawiarnia': '☕',
+  'bistro': '🥘',
+  'winnica': '🍇',
+  'atrakcja turystyczna': '⭐',
+  'muzeum': '🏛️',
+  'świątynia': '⛩️',
+  'zamek': '🏰',
+  'mauzoleum': '⚱️',
+  'pomnik': '🗿',
+  'teatr': '🎭',
+  'plac': '⛲',
+  'ulica': '🛣️',
+  'most': '🌉',
+  'targ': '🧺',
+  'sklep spożywczy': '🛒',
+  'park miejski': '🌳',
+  'park narodowy': '🌲',
+  'rezerwat przyrody': '🌿',
+  'plaża': '🏖️',
+  'jezioro': '🏞️',
+  'rzeka': '🌊',
+  'wodospad': '💦',
+  'góra': '⛰️',
+  'pasmo górskie': '🏔️',
+  'uzdrowisko': '♨️',
+  'lotnisko': '✈️',
+  'stacja metra': '🚇',
+  'stacja benzynowa': '⛽',
+  'granica': '🛂',
+  'trójstyk': '🚩',
+  'cmentarz': '🪦',
+};
+
 function locationIcon(t) {
-  const icons = {
-    'miasto':'🏙️','wyspa':'🏝️','hotel':'🏨','apartament':'🏠',
-    'restauracja':'🍽️','plaża':'🏖️','góra':'⛰️','muzeum':'🏛️',
-    'park narodowy':'🌿','rezerwat przyrody':'🌿','rzeka':'🌊',
-    'jezioro':'💧','świątynia':'⛩️','most':'🌉','granica':'🚧',
-    'atrakcja turystyczna':'📍','dzielnica':'🏘️','winnica':'🍇',
-    'park miejski':'🌳','plac':'🏟️','targ':'🛒','cmentarz':'⚰️',
-  };
-  return icons[t] || '📍';
+  const key = String(t || '').trim().toLowerCase();
+  return LOCATION_TYPE_ICONS[key] || '📍';
 }
 
 function stars(r) {

@@ -232,7 +232,7 @@ function createMapPopup(loc) {
   const visits = loc.visit_count || 0;
   const vw = visits === 1 ? 'wizyta' : (visits < 5 ? 'wizyty' : 'wizyt');
   let h = `<div class="map-popup"><h3>${escapeHtml(loc.name)}</h3>`;
-  h += `<div class="popup-meta">📍 ${escapeHtml(loc.country_name)} · ${escapeHtml(loc.location_type)}</div>`;
+  h += `<div class="popup-meta">${locationIcon(loc.location_type)} ${escapeHtml(loc.country_name)} · ${escapeHtml(loc.location_type)}</div>`;
   if (visits > 0) {
     h += `<div class="popup-visits">🧳 ${visits} ${vw}`;
     if (loc.first_visit) {
@@ -257,7 +257,7 @@ function createTravelRoutePopup(loc, stop, order) {
   return `<div class="map-popup travel-route-popup">
     <div class="popup-route-step">Etap ${order} · ${escapeHtml(dateLabel)}</div>
     <h3>${escapeHtml(loc.name)}</h3>
-    <div class="popup-meta">📍 ${escapeHtml(loc.country_name)} · ${escapeHtml(loc.location_type)}</div>
+    <div class="popup-meta">${locationIcon(loc.location_type)} ${escapeHtml(loc.country_name)} · ${escapeHtml(loc.location_type)}</div>
     ${loc.address ? `<div class="popup-description"><span aria-hidden="true">📫</span><span class="popup-description-text">${escapeHtml(loc.address)}</span></div>` : ''}
     <a class="popup-link" onclick="openLocation(${loc.id})">Szczegóły →</a>
   </div>`;
