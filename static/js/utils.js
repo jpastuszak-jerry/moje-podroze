@@ -333,6 +333,7 @@ const LOCATION_TYPE_ICONS = {
   'pasmo górskie': '🏔️',
   'uzdrowisko': '♨️',
   'lotnisko': '✈️',
+  'dworzec kolejowy': '🚉',
   'stacja metra': '🚇',
   'stacja benzynowa': '⛽',
   'granica': '🛂',

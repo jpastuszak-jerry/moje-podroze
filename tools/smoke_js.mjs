@@ -749,6 +749,7 @@ assert.equal(context.locationIcon('kawiarnia'), '☕', 'kawiarnia uses coffee ic
 assert.equal(context.locationIcon('wieś'), '🏡', 'wieś uses village house icon');
 assert.equal(context.locationIcon('bistro'), '🥘', 'bistro uses bistro dish icon');
 assert.equal(context.locationIcon('lotnisko'), '✈️', 'lotnisko uses airplane icon');
+assert.equal(context.locationIcon('dworzec kolejowy'), '🚉', 'dworzec kolejowy uses train station icon');
 assert.equal(context.locationIcon('stacja metra'), '🚇', 'stacja metra uses metro icon');
 assert.equal(context.locationIcon('mauzoleum'), '⚱️', 'mauzoleum uses urn icon');
 assert.equal(context.locationIcon('zamek'), '🏰', 'zamek uses castle icon');
