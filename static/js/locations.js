@@ -162,6 +162,14 @@ function openLocationAtlasCountry(countryName) {
   applyLocationFilters();
 }
 
+function openCountryInLocations(countryName) {
+  if (!countryName) return;
+  currentLocationCountry = countryName;
+  currentLocationSearch = '';
+  savePref('locCountry', countryName);
+  showTab('locations');
+}
+
 function clearLocationCountrySelection() {
   currentLocationCountry = '';
   savePref('locCountry', null);

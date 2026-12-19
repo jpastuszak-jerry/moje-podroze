@@ -2363,4 +2363,79 @@ function createIsolatedContext(scriptPaths) {
   assert.equal(count(detailView.innerHTML, 'Deyuelou Restaurant'), 1, 'location detail renders the place title once without duplication');
 }
 
+// Etap B: Overview trend chart, rating distribution, seasonality, scoped HoF, and Yearbook covers/details
+{
+  const bCtx = createIsolatedContext([utilsPath, componentsPath, statsYearbookPath, statsPath]);
+  const trendHtml = bCtx.renderYearsTrendCard([
+    { year: 2023, count: 4, days: 18 },
+    { year: 2024, count: 6, days: 32 },
+    { year: 2025, count: 5, days: 25 },
+  ], 2024);
+  assert.match(trendHtml, /Podróże w latach/, 'overview trend card renders heading');
+  assert.match(trendHtml, /year-trend-col peak active/, 'selected peak year gets both peak and active classes');
+  assert.match(trendHtml, /toggleStatsYearFilter\(2024\)/, 'trend bars toggle year filter on click');
+
+  const ratingsHtml = bCtx.renderRatingDistribution([
+    { rating: 5.0, count: 6 },
+    { rating: 4.5, count: 4 },
+  ], 12);
+  assert.match(ratingsHtml, /Rozkład ocen/, 'rating distribution renders heading');
+  assert.match(ratingsHtml, /Oceniono 10 z 12 podróży/, 'rating distribution shows rated coverage');
+
+  const heatmapHtml = bCtx.svgHeatmap([
+    { year: 2024, month: 7, days: 14 },
+    { year: 2025, month: 1, days: 5 },
+  ]);
+  assert.match(heatmapHtml, /selectHeatmapCell\(2024, 7, 14\)/, 'active heatmap cells support tap selection');
+  assert.match(heatmapHtml, /seasonality-block/, 'heatmap includes seasonality summary');
+  assert.match(heatmapHtml, /Lato/, 'seasonality renders season pills');
+
+  const scopedHofHtml = bCtx.renderHallOfFame({
+    longest: { id: 1, name: 'Sycylia', value: 12 },
+    longest_gap: { id: 2, name: 'Przerwa', value: 90 },
+  }, ['', 'Sty'], 2025);
+  assert.match(scopedHofHtml, /Rekordy 2025/, 'year-filtered Hall of Fame reflects selected year in heading');
+  assert.match(scopedHofHtml, /hof-more/, 'secondary continuity records fold into expandable section');
+
+  const yearbookHtml = bCtx.renderYearbook([
+    {
+      year: 2025,
+      trips: 7,
+      days: 30,
+      countries: 3,
+      locations_count: 24,
+      flights: 6,
+      amount_by_currency: { PLN: 8000 },
+      top_participants: [{ id: 2, name: 'Hania', trips: 5 }],
+      new_countries: [{ id: 1, name: 'Tajlandia', trips: 1 }],
+      new_countries_count: 1,
+      returning_countries: [],
+      returning_countries_count: 0,
+      months: [{ month: 7, days: 14 }],
+      story: { title: 'Rok odkryć', summary: '7 podróży.' },
+      trips_list: Array.from({ length: 7 }, (_, i) => ({
+        id: i + 1, name: `Podróż ${i + 1}`, start_date: '2025-07-01', end_date: '2025-07-04', days: 4,
+      })),
+    },
+    {
+      year: 2011,
+      trips: 1,
+      days: 15,
+      countries: 1,
+      new_countries: [{ id: 2, name: 'Chiny', trips: 1 }],
+      new_countries_count: 1,
+      returning_countries: [],
+      returning_countries_count: 0,
+      months: [{ month: 4, days: 15 }],
+      story: { title: 'Rok w drodze', summary: 'Chiny.' },
+      trips_list: [{ id: 32, name: 'Cesarskie Chiny', start_date: '2011-04-18', end_date: '2011-05-02', days: 15 }],
+    },
+  ], null);
+  assert.match(yearbookHtml, /yearbook-chapter-details" open/, 'latest yearbook chapter opens by default');
+  assert.match(yearbookHtml, /yearbook-chapter-details">/, 'older yearbook chapters start collapsed as covers');
+  assert.match(yearbookHtml, /openCountryInLocations\('Tajlandia'\)/, 'yearbook country chips link to Locations');
+  assert.match(yearbookHtml, /Towarzysze roku/, 'yearbook shows annual companions');
+  assert.match(yearbookHtml, /Pokaż pozostałe podróże \(\+1\)/, 'yearbook exposes overflow trips beyond initial 6');
+}
+
 console.log('JS smoke tests passed');

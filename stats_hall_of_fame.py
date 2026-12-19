@@ -3,6 +3,7 @@
 from datetime import date
 
 from core import query
+from stats_common import _travel_period_clause
 
 
 def _date_or_none(value):
@@ -106,8 +107,9 @@ def _best_month(months):
     return {'year': year, 'month': month, 'days': len(days)}
 
 
-def _location_aggregates(travels_by_id):
-    rows = [dict(r) for r in query("""
+def _location_aggregates(travels_by_id, year=None):
+    t_clause, t_params = _travel_period_clause(year, 't')
+    rows = [dict(r) for r in query(f"""
         SELECT t.id AS travel_id,
                COUNT(DISTINCT tl.location_id) AS loc_count,
                COUNT(DISTINCT c.id) AS country_count
@@ -115,9 +117,9 @@ def _location_aggregates(travels_by_id):
         JOIN travel_locations tl ON tl.travel_id = t.id
         JOIN locations l ON l.id = tl.location_id
         JOIN countries c ON c.id = l.country_id
-        WHERE t.deleted_at IS NULL AND l.deleted_at IS NULL
+        WHERE {t_clause} AND l.deleted_at IS NULL
         GROUP BY t.id
-    """)]
+    """, t_params)]
     aggregates = {}
     for row in rows:
         travel = travels_by_id.get(row['travel_id'])
@@ -131,8 +133,9 @@ def _location_aggregates(travels_by_id):
     return aggregates
 
 
-def _top_country():
-    rows = [dict(r) for r in query("""
+def _top_country(year=None):
+    t_clause, t_params = _travel_period_clause(year, 't')
+    rows = [dict(r) for r in query(f"""
         SELECT c.name,
                tl.travel_id,
                tl.arrival_date,
@@ -141,8 +144,8 @@ def _top_country():
         JOIN locations l ON l.id = tl.location_id
         JOIN countries c ON c.id = l.country_id
         JOIN travels t ON t.id = tl.travel_id
-        WHERE t.deleted_at IS NULL AND l.deleted_at IS NULL
-    """)]
+        WHERE {t_clause} AND l.deleted_at IS NULL
+    """, t_params)]
     countries = {}
     for row in rows:
         item = countries.setdefault(row['name'], {'name': row['name'], 'visits': set(), 'days': set()})
@@ -175,16 +178,19 @@ def _dominant_currency(paid_travels):
     )[0][0]
 
 
-def _hall_of_fame():
-    travels = [_travel_item(r) for r in query("""
+def _hall_of_fame(year=None):
+    t_clause, t_params = _travel_period_clause(year)
+    travels = [_travel_item(r) for r in query(f"""
         SELECT id, name, start_date, end_date, amount, currency, rating, number_of_flights
         FROM travels
-        WHERE deleted_at IS NULL
-    """)]
+        WHERE {t_clause}
+    """, t_params)]
     travels_by_id = {travel['id']: travel for travel in travels}
-    location_aggregates = _location_aggregates(travels_by_id)
-    top_country = _top_country()
+    location_aggregates = _location_aggregates(travels_by_id, year)
+    top_country = _top_country(year)
     travel_days, month_days = _day_sets(travels)
+    if year:
+        month_days = {key: val for key, val in month_days.items() if key[0] == year}
 
     paid_travels = [t for t in travels if t['amount'] > 0]
     dominant_currency = _dominant_currency(paid_travels)

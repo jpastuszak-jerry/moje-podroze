@@ -42,6 +42,70 @@ function svgDonut(data, { nameKey = 'name', valueKey = 'count' } = {}) {
   </div>`;
 }
 
+const STATS_MONTH_FULL = ['', 'Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'];
+let currentStatsTrendMetric = 'days';
+let _lastStatsByYear = [];
+
+function selectHeatmapCell(year, month, days) {
+  const el = document.getElementById('heatmap-selection');
+  if (!el) return;
+  const label = `${STATS_MONTH_FULL[month] || month} ${year}`;
+  const daysText = `${days} ${polishPlural(days, 'dzień', 'dni', 'dni')} w trasie`;
+  el.innerHTML = `<span class="heatmap-selection-text"><strong>${escapeHtml(label)}</strong> · ${escapeHtml(daysText)}</span>
+    <button type="button" class="heatmap-selection-btn" onclick="setStatsYear(${Number(year)})">Pokaż ${Number(year)} ›</button>`;
+}
+
+function renderSeasonalityStrip(data) {
+  if (!data || !data.length) return '';
+  const monthTotals = Array(12).fill(0);
+  data.forEach(d => {
+    const idx = Number(d.month) - 1;
+    if (idx >= 0 && idx < 12) monthTotals[idx] += Number(d.days || 0);
+  });
+  const totalDays = monthTotals.reduce((a, b) => a + b, 0);
+  if (!totalDays) return '';
+  const maxMonth = Math.max(...monthTotals, 1);
+  const monthLabels = ['Sty', 'Lut', 'Mar', 'Kwi', 'Maj', 'Cze', 'Lip', 'Sie', 'Wrz', 'Paź', 'Lis', 'Gru'];
+  const peakIdx = monthTotals.indexOf(maxMonth);
+
+  const bars = monthTotals.map((days, idx) => {
+    const share = days > 0 ? Math.max(10, Math.round((days / maxMonth) * 100)) : 0;
+    const isPeak = idx === peakIdx && days > 0;
+    return `<div class="season-month${isPeak ? ' peak' : ''}" title="${STATS_MONTH_FULL[idx + 1]}: ${days} dni">
+      <div class="season-month-val">${days || ''}</div>
+      <div class="season-month-track"><span style="height:${share}%"></span></div>
+      <div class="season-month-lbl">${monthLabels[idx]}</div>
+    </div>`;
+  }).join('');
+
+  const seasons = [
+    { icon: '🌸', name: 'Wiosna', days: monthTotals[2] + monthTotals[3] + monthTotals[4] },
+    { icon: '☀️', name: 'Lato', days: monthTotals[5] + monthTotals[6] + monthTotals[7] },
+    { icon: '🍂', name: 'Jesień', days: monthTotals[8] + monthTotals[9] + monthTotals[10] },
+    { icon: '❄️', name: 'Zima', days: monthTotals[11] + monthTotals[0] + monthTotals[1] },
+  ];
+  const bestSeasonDays = Math.max(...seasons.map(s => s.days), 0);
+
+  return `<div class="seasonality-block">
+    <div class="seasonality-head">
+      <div class="yearbook-mini-label">Ulubione miesiące i pory roku (łącznie dni)</div>
+      <span class="seasonality-peak">Szczyt: <strong>${escapeHtml(STATS_MONTH_FULL[peakIdx + 1])}</strong> (${maxMonth} dni)</span>
+    </div>
+    <div class="season-month-grid">${bars}</div>
+    <div class="season-pills">
+      ${seasons.map(s => {
+        const pct = Math.round((s.days / totalDays) * 100);
+        const topCls = s.days === bestSeasonDays && s.days > 0 ? ' top' : '';
+        return `<div class="season-pill${topCls}">
+          <span class="season-pill-name">${s.icon} ${escapeHtml(s.name)}</span>
+          <strong>${pct}%</strong>
+          <span class="season-pill-days">${s.days} d</span>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
 function svgHeatmap(data) {
   if (!data || !data.length) return '';
   const map = {};
@@ -78,7 +142,8 @@ function svgHeatmap(data) {
       }
       const x = padL + i * (cellW + gap);
       const yPos = padT + ri * (cellH + gap);
-      return `<rect x="${x}" y="${yPos}" width="${cellW}" height="${cellH}" rx="3" fill="${colors[level]}"><title>${y}-${String(mo).padStart(2, '0')}: ${days} dni</title></rect>`;
+      const clickAttr = days > 0 ? ` class="heatmap-cell-active" onclick="selectHeatmapCell(${y}, ${mo}, ${days})"` : '';
+      return `<rect x="${x}" y="${yPos}" width="${cellW}" height="${cellH}" rx="3" fill="${colors[level]}"${clickAttr}><title>${y}-${String(mo).padStart(2, '0')}: ${days} dni</title></rect>`;
     }).join('')
   ).join('');
   const legendY = H + 18;
@@ -88,7 +153,11 @@ function svgHeatmap(data) {
     `<text x="${legendX + 32 + colors.length * 12 + 4}" y="${legendY}" font-size="9" fill="var(--text3)">więcej</text>`;
   return `<svg viewBox="0 0 ${W} ${H + 28}" class="chart-svg heatmap-svg" style="width:100%;height:auto">
     ${headerLabels}${yearLabels}${cells}${legend}
-  </svg>`;
+  </svg>
+  <div class="heatmap-selection" id="heatmap-selection">
+    <span class="heatmap-selection-hint">Dotknij zaznaczonego miesiąca, aby zobaczyć liczbę dni i przejść do roku.</span>
+  </div>
+  ${renderSeasonalityStrip(data)}`;
 }
 
 let currentStatsYear = null;
@@ -611,12 +680,106 @@ function renderHallOfFameCard(record) {
   return `<div class="${escapeAttr(classes.join(' '))}" style="${escapeAttr(style)}">${body}</div>`;
 }
 
-function renderHallOfFame(hof, monthLabels = []) {
+function toggleStatsYearFilter(year) {
+  setStatsYear(currentStatsYear === year ? null : year);
+}
+
+function setStatsTrendMetric(metric) {
+  currentStatsTrendMetric = metric === 'count' ? 'count' : 'days';
+  const host = document.getElementById('years-trend-card-host');
+  if (host) host.outerHTML = renderYearsTrendCard(_lastStatsByYear, currentStatsYear);
+}
+
+function renderYearsTrendCard(byYear, selectedYear) {
+  const rows = [...(byYear || [])].sort((a, b) => Number(a.year) - Number(b.year));
+  if (rows.length < 2) return '';
+  const metric = currentStatsTrendMetric === 'count' ? 'count' : 'days';
+  const values = rows.map(r => Number(r[metric] || 0));
+  const maxVal = Math.max(...values, 1);
+  const totalVal = values.reduce((a, b) => a + b, 0);
+  const avgVal = (totalVal / rows.length).toLocaleString('pl-PL', { maximumFractionDigits: 1 });
+  const peakRow = rows.reduce((best, cur) => (Number(cur[metric] || 0) >= Number(best[metric] || 0) ? cur : best), rows[0]);
+  const unitLabel = metric === 'count' ? 'podróży' : 'dni';
+
+  const bars = rows.map(row => {
+    const val = Number(row[metric] || 0);
+    const share = val > 0 ? Math.max(8, Math.round((val / maxVal) * 100)) : 0;
+    const isPeak = Number(row.year) === Number(peakRow.year) && val > 0;
+    const isActive = Number(selectedYear) === Number(row.year);
+    const classes = ['year-trend-col'];
+    if (isPeak) classes.push('peak');
+    if (isActive) classes.push('active');
+    return `<button type="button" class="${classes.join(' ')}" onclick="toggleStatsYearFilter(${Number(row.year)})" title="${row.year}: ${row.days} dni · ${row.count} ${pluralTrips(row.count)}">
+      <span class="year-trend-val">${val}</span>
+      <span class="year-trend-track"><span style="height:${share}%"></span></span>
+      <span class="year-trend-lbl">${row.year}</span>
+    </button>`;
+  }).join('');
+
+  const actionsHtml = `<div class="loc-group-toggle" role="group" aria-label="Metryka trendu">
+    <button type="button" class="loc-group-toggle-btn${metric === 'days' ? ' active' : ''}" onclick="setStatsTrendMetric('days')">Dni</button>
+    <button type="button" class="loc-group-toggle-btn${metric === 'count' ? ' active' : ''}" onclick="setStatsTrendMetric('count')">Podróże</button>
+  </div>`;
+
+  return `<div id="years-trend-card-host" class="chart-card years-trend-card">
+    <div class="section-header stats-card-header">
+      <div class="section-title">📈 Podróże w latach</div>
+      ${actionsHtml}
+    </div>
+    <div class="years-trend-summary">
+      <span>Rekord: <strong>${peakRow.year} (${peakRow[metric]} ${unitLabel})</strong></span>
+      <span>Średnio: <strong>${avgVal} ${unitLabel}/rok</strong></span>
+      <span class="years-trend-hint">Kliknij słupek, aby filtrować rok</span>
+    </div>
+    <div class="years-trend-scroll">
+      <div class="years-trend-grid" style="--years-count:${rows.length}">${bars}</div>
+    </div>
+  </div>`;
+}
+
+function renderRatingDistribution(distribution, totalTrips) {
+  const rows = Array.isArray(distribution) ? distribution.filter(r => Number(r.count) > 0) : [];
+  if (!rows.length) return '';
+  const ratedTotal = rows.reduce((sum, r) => sum + Number(r.count || 0), 0);
+  const maxCount = Math.max(...rows.map(r => Number(r.count || 0)), 1);
+  const bars = rows.map(row => {
+    const val = Number(row.rating);
+    const count = Number(row.count || 0);
+    const pct = Math.round((count / ratedTotal) * 100);
+    const width = Math.max(8, Math.round((count / maxCount) * 100));
+    const label = val.toLocaleString('pl-PL', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return `<div class="rating-dist-row">
+      <div class="rating-dist-label"><span class="rating-dist-star">★</span> ${escapeHtml(label)}</div>
+      <div class="gbar-track"><div class="gbar-fill" style="width:${width}%;background:var(--orange)"></div></div>
+      <div class="rating-dist-val">${count} <span>· ${pct}%</span></div>
+    </div>`;
+  }).join('');
+
+  return renderSectionCard({
+    title: '⭐ Rozkład ocen',
+    subtitle: `Oceniono ${ratedTotal} z ${totalTrips || ratedTotal} ${pluralTrips(totalTrips || ratedTotal)}`,
+    subtitleClass: 'rating-dist-sub',
+    body: `<div class="rating-dist-list">${bars}</div>`,
+  });
+}
+
+function renderHallOfFame(hof, monthLabels = [], selectedYear = null) {
   const records = hallOfFameRecords(hof, monthLabels);
   if (!records.length) return '';
+  const secondaryKeys = new Set(['longest_streak', 'longest_gap']);
+  const primary = records.filter(r => !secondaryKeys.has(r.key));
+  const secondary = records.filter(r => secondaryKeys.has(r.key));
+  const title = selectedYear ? `🏆 Rekordy ${selectedYear}` : '🏆 Hall of Fame';
+  const moreHtml = secondary.length
+    ? `<details class="hof-more">
+        <summary class="hof-more-toggle">Pokaż rekordy ciągłości i przerw (+${secondary.length})</summary>
+        <div class="hof-grid hof-grid-secondary">${secondary.map(renderHallOfFameCard).join('')}</div>
+      </details>`
+    : '';
   return `<div class="hof-section">
-    <div class="section-title hof-title-row">🏆 Hall of Fame <span class="hof-hint">${records.length} rekordów</span></div>
-    <div class="hof-grid">${records.map(renderHallOfFameCard).join('')}</div>
+    <div class="section-title hof-title-row">${escapeHtml(title)} <span class="hof-hint">${records.length} rekordów</span></div>
+    <div class="hof-grid">${primary.map(renderHallOfFameCard).join('')}</div>
+    ${moreHtml}
   </div>`;
 }
 
@@ -653,11 +816,15 @@ function renderOverviewContext(s, currentYear) {
     }));
   }
   if (s.progress) {
+    const total = Number(s.progress.total || 0);
+    const described = Number(s.progress.described || 0);
+    const pct = total > 0 ? Math.round((described / total) * 100) : 0;
     cards.push(renderContextCard({
       icon: '✍️',
       label: 'Kompletność opisów',
-      value: `${s.progress.described}/${s.progress.total}`,
-      sub: 'podróży opisanych',
+      value: `${described}/${total} (${pct}%)`,
+      subHtml: `<div class="context-progress-track"><span style="width:${pct}%"></span></div><span>podróży opisanych · otwórz braki ›</span>`,
+      onclick: `setStatsSection('quality')`,
     }));
   }
   if (!cards.length) return '';
@@ -701,11 +868,14 @@ function renderOverviewMetrics(s, prev, currentYear, currencies) {
     }),
   ];
   if (!currentYear && s.locations != null) {
+    const visitedPct = s.locations > 0 && s.visited_locations != null
+      ? Math.round((Number(s.visited_locations) / Number(s.locations)) * 100)
+      : null;
     cards.push(renderStatSummaryCard({
       tone: 'purple',
       icon: '🗂',
       value: s.locations,
-      label: 'Miejsc w bazie',
+      label: visitedPct != null ? `Miejsc w bazie (${visitedPct}% odwiedz.)` : 'Miejsc w bazie',
     }));
   }
   return `<div class="stats-grid">${cards.join('')}</div>`;
@@ -727,7 +897,8 @@ async function renderStats(params = null) {
   }
 
   const months = ['','Sty','Lut','Mar','Kwi','Maj','Cze','Lip','Sie','Wrz','Paź','Lis','Gru'];
-  const yearsDesc = (s.by_year || []).map(y => y.year).sort((a, b) => b - a);
+  _lastStatsByYear = Array.isArray(s.by_year) ? s.by_year : [];
+  const yearsDesc = _lastStatsByYear.map(y => y.year).sort((a, b) => b - a);
   const filterBar = `<div class="sort-bar" style="margin-top:10px">
     <button class="sort-btn${!currentStatsYear ? ' active' : ''}" onclick="setStatsYear(null)">Wszystkie</button>
     ${yearsDesc.map(y => `<button class="sort-btn${currentStatsYear === y ? ' active' : ''}" onclick="setStatsYear(${y})">${y}</button>`).join('')}
@@ -756,11 +927,18 @@ async function renderStats(params = null) {
   </div>`;
   html += renderOverviewContext(s, currentStatsYear);
   html += renderOverviewMetrics(s, prev, currentStatsYear, heroCurrencies);
-  html += renderHallOfFame(s.hall_of_fame, months);
+  html += renderHallOfFame(s.hall_of_fame, months, currentStatsYear);
   }
 
   html += '<div class="stats-2col">';
   let sectionItems = 0;
+  if (currentStatsSection === 'overview') {
+    const yearsTrendHtml = renderYearsTrendCard(_lastStatsByYear, currentStatsYear);
+    if (yearsTrendHtml) {
+      html += yearsTrendHtml;
+      sectionItems++;
+    }
+  }
   if (currentStatsSection === 'yearbook') {
     const yearbookHtml = renderYearbook(s.yearbook, currentStatsYear);
     if (yearbookHtml) {
@@ -805,6 +983,13 @@ async function renderStats(params = null) {
       body: svgDonut(s.purposes.map(p => ({ name: p.name || 'Inne', count: p.count }))),
     });
     sectionItems++;
+  }
+  if (currentStatsSection === 'overview' && s.rating_distribution && s.rating_distribution.length) {
+    const ratingDistHtml = renderRatingDistribution(s.rating_distribution, s.total_trips);
+    if (ratingDistHtml) {
+      html += ratingDistHtml;
+      sectionItems++;
+    }
   }
   if (currentStatsSection === 'participants' && s.participants && s.participants.length) {
     html += renderSectionCard({

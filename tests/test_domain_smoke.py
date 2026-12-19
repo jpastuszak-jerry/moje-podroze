@@ -122,8 +122,8 @@ class DateLogicSmokeTests(unittest.TestCase):
 
     def test_yearbook_builds_year_chapters_and_highlights(self):
         summary_rows = [
-            {'year': 2025, 'trips': 2, 'days': 12, 'countries': 2},
-            {'year': 2024, 'trips': 1, 'days': 3, 'countries': 1},
+            {'year': 2025, 'trips': 2, 'days': 12, 'countries': 2, 'locations_count': 6},
+            {'year': 2024, 'trips': 1, 'days': 3, 'countries': 1, 'locations_count': 2},
         ]
         trip_rows = [
             {
@@ -136,6 +136,7 @@ class DateLogicSmokeTests(unittest.TestCase):
                 'rating': 4.5,
                 'amount': 1000,
                 'currency': 'EUR',
+                'number_of_flights': 2,
                 'days': 11,
             },
             {
@@ -148,6 +149,7 @@ class DateLogicSmokeTests(unittest.TestCase):
                 'rating': 5,
                 'amount': 200,
                 'currency': 'EUR',
+                'number_of_flights': 0,
                 'days': 1,
             },
             {
@@ -160,6 +162,7 @@ class DateLogicSmokeTests(unittest.TestCase):
                 'rating': None,
                 'amount': 0,
                 'currency': 'PLN',
+                'number_of_flights': 0,
                 'days': 3,
             },
         ]
@@ -173,13 +176,25 @@ class DateLogicSmokeTests(unittest.TestCase):
             {'year': 2025, 'id': 11, 'name': 'Estonia', 'first_visit': date(2023, 6, 1), 'trips': 2},
             {'year': 2024, 'id': 12, 'name': 'Czechy', 'first_visit': date(2024, 5, 1), 'trips': 1},
         ]
+        participant_rows = [
+            {'year': 2025, 'id': 1, 'name': 'Anna', 'trips': 2},
+            {'year': 2024, 'id': 1, 'name': 'Anna', 'trips': 1},
+        ]
 
-        with patch.object(stats_yearbook, 'query', side_effect=[summary_rows, trip_rows, month_rows, country_rows]):
+        with patch.object(
+            stats_yearbook,
+            'query',
+            side_effect=[summary_rows, trip_rows, month_rows, country_rows, participant_rows],
+        ):
             yearbook = stats_yearbook._yearbook()
 
         self.assertEqual([chapter['year'] for chapter in yearbook], [2025, 2024])
         chapter = yearbook[0]
         self.assertEqual(chapter['days'], 12)
+        self.assertEqual(chapter['locations_count'], 6)
+        self.assertEqual(chapter['flights'], 2)
+        self.assertEqual(chapter['amount_by_currency'], {'EUR': 1200.0})
+        self.assertEqual(chapter['top_participants'], [{'id': 1, 'name': 'Anna', 'trips': 2}])
         self.assertEqual(chapter['top_month'], {'month': 7, 'days': 11})
         self.assertEqual(chapter['highlights']['longest']['name'], 'Helsinki')
         self.assertEqual(chapter['highlights']['best_rated']['name'], 'Tallinn')

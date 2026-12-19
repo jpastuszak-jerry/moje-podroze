@@ -3301,3 +3301,452 @@ button.yearbook-highlight { cursor: pointer; }
     padding: 12px;
   }
 }
+
+/* ── Etap B: Podsumowanie (trend lat, oceny, sezonowość) i Rocznik 2.1 ── */
+.context-progress-track {
+  height: 4px;
+  margin: 5px 0 4px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.context-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--blue);
+}
+
+.hof-more {
+  margin-top: 10px;
+}
+.hof-more-toggle {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text2);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hof-more-toggle::-webkit-details-marker { display: none; }
+.hof-more-toggle:hover { color: var(--blue); border-color: var(--blue); }
+.hof-grid-secondary {
+  margin-top: 10px;
+}
+
+.years-trend-card { max-width: none; }
+.years-trend-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--text2);
+}
+.years-trend-summary strong { color: var(--text); font-weight: 800; }
+.years-trend-hint {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text3);
+}
+.years-trend-scroll {
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+.years-trend-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--years-count, 10), minmax(36px, 1fr));
+  gap: 6px;
+  min-width: max(100%, calc(var(--years-count, 10) * 40px));
+  align-items: end;
+  height: 152px;
+}
+.year-trend-col {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 4px;
+  padding: 4px 2px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  text-align: center;
+  font: inherit;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, transform .1s;
+}
+.year-trend-col:hover { background: var(--bg); }
+.year-trend-col:active { transform: scale(0.96); }
+.year-trend-col.active {
+  background: var(--blue-light);
+  border-color: var(--blue);
+}
+.year-trend-val {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text2);
+  line-height: 1.1;
+}
+.year-trend-col.peak .year-trend-val { color: var(--orange); }
+.year-trend-col.active .year-trend-val { color: var(--blue); }
+.year-trend-track {
+  position: relative;
+  width: 100%;
+  min-height: 82px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.year-trend-track span {
+  display: block;
+  width: 62%;
+  max-width: 28px;
+  border-radius: 5px 5px 0 0;
+  background: var(--blue);
+  opacity: 0.78;
+  transition: opacity .15s, background .15s;
+}
+.year-trend-col.peak .year-trend-track span {
+  background: var(--orange);
+  opacity: 0.95;
+}
+.year-trend-col.active .year-trend-track span {
+  background: var(--blue);
+  opacity: 1;
+}
+.year-trend-lbl {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text3);
+  line-height: 1.1;
+}
+.year-trend-col.active .year-trend-lbl { color: var(--blue); font-weight: 850; }
+
+.rating-dist-sub {
+  margin-top: -6px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--text2);
+}
+.rating-dist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rating-dist-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.rating-dist-label {
+  flex: 0 0 46px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+.rating-dist-star { color: var(--orange); }
+.rating-dist-val {
+  flex: 0 0 64px;
+  text-align: right;
+  font-weight: 750;
+  color: var(--text);
+  white-space: nowrap;
+}
+.rating-dist-val span {
+  font-weight: 500;
+  color: var(--text3);
+}
+
+.heatmap-cell-active {
+  cursor: pointer;
+  transition: opacity .12s;
+}
+.heatmap-cell-active:hover { opacity: 0.82; }
+.heatmap-selection {
+  margin-top: 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+}
+.heatmap-selection-hint {
+  font-size: 11px;
+  color: var(--text3);
+}
+.heatmap-selection-text {
+  font-size: 12px;
+  color: var(--text2);
+}
+.heatmap-selection-text strong { color: var(--text); font-weight: 800; }
+.heatmap-selection-btn {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 14px;
+  border: none;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.seasonality-block {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.seasonality-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.seasonality-peak {
+  font-size: 11px;
+  color: var(--text2);
+}
+.seasonality-peak strong { color: var(--text); }
+.season-month-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 5px;
+  align-items: end;
+}
+.season-month {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+.season-month-val {
+  min-height: 12px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text3);
+}
+.season-month.peak .season-month-val { color: var(--orange); font-weight: 850; }
+.season-month-track {
+  width: 100%;
+  height: 44px;
+  border-radius: 5px;
+  background: var(--bg);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.season-month-track span {
+  display: block;
+  width: 100%;
+  border-radius: 5px 5px 0 0;
+  background: var(--blue);
+  opacity: 0.72;
+}
+.season-month.peak .season-month-track span {
+  background: var(--orange);
+  opacity: 0.95;
+}
+.season-month-lbl {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--text3);
+}
+.season-pills {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.season-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 11px;
+}
+.season-pill.top {
+  background: var(--blue-light);
+  border-color: rgba(26,111,219,0.35);
+}
+.season-pill-name {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+.season-pill strong {
+  font-size: 12px;
+  font-weight: 850;
+  color: var(--text);
+}
+.season-pill-days {
+  font-size: 10px;
+  color: var(--text3);
+  white-space: nowrap;
+}
+
+/* Rocznik 2.1: okładki, towarzysze, klikalne kraje, pełna lista */
+.yearbook-bulk-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.yearbook-chapter-details {
+  padding: 0;
+}
+.yearbook-cover {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 4px;
+  cursor: pointer;
+  user-select: none;
+}
+.yearbook-cover::-webkit-details-marker { display: none; }
+.yearbook-cover:hover { background: var(--bg); border-radius: 10px; }
+.yearbook-cover-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+.yearbook-cover-copy { min-width: 0; }
+.yearbook-cover-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.2;
+}
+.yearbook-cover-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  max-width: 42%;
+}
+.yearbook-cover-featured {
+  padding: 4px 9px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.yearbook-cover-chevron {
+  font-size: 16px;
+  color: var(--text3);
+  transition: transform .18s;
+  flex-shrink: 0;
+}
+.yearbook-chapter-details[open] .yearbook-cover-chevron {
+  transform: rotate(180deg);
+}
+.yearbook-chapter-body {
+  padding-bottom: 14px;
+}
+.yearbook-story-metrics {
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+}
+.yearbook-spend-line {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text2);
+}
+.yearbook-spend-line strong { color: var(--text); font-weight: 800; }
+.yearbook-month-days {
+  min-height: 12px;
+  font-size: 9px;
+  font-weight: 750;
+  color: var(--text3);
+}
+.yearbook-month.has-days .yearbook-month-days { color: var(--blue); }
+.yearbook-participants {
+  margin-bottom: 12px;
+}
+.yearbook-person-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 26px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+}
+.yearbook-person-chip strong { color: var(--blue); }
+.yearbook-chip-btn {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform .1s, opacity .15s;
+}
+.yearbook-chip-btn:hover { opacity: 0.85; }
+.yearbook-chip-btn:active { transform: scale(0.96); }
+.yearbook-chip.new {
+  background: var(--green-light);
+  color: var(--green);
+}
+.yearbook-more-trips {
+  margin-top: 6px;
+}
+.yearbook-more-trips summary {
+  list-style: none;
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.yearbook-more-trips summary::-webkit-details-marker { display: none; }
+.yearbook-chapter-foot {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 620px) {
+  .years-trend-hint { margin-left: 0; width: 100%; }
+  .season-month-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 10px; }
+  .season-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .yearbook-cover { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .yearbook-cover-right { max-width: 100%; width: 100%; justify-content: space-between; }
+}
+@media (min-width: 900px) {
+  .stats-2col > .years-trend-card { grid-column: 1 / -1; }
+}

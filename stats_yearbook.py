@@ -25,6 +25,7 @@ def _travel_item(row):
         'rating': _number_or_none(row.get('rating')),
         'amount': _number_or_none(row.get('amount')),
         'currency': row.get('currency') or 'PLN',
+        'flights': int(row.get('number_of_flights') or 0),
         'days': int(row.get('days') or 0),
     }
 
@@ -113,8 +114,10 @@ def _yearbook_story(chapter):
     return {'title': title, 'summary': ' '.join(parts)}
 
 
-def _yearbook(limit_years=12, trips_per_year=6):
-    summary_rows = [dict(r) for r in query("""
+def _yearbook(limit_years=None, trips_per_year=None):
+    limit_sql = "LIMIT %s" if limit_years is not None else ""
+    limit_params = (limit_years,) if limit_years is not None else ()
+    summary_rows = [dict(r) for r in query(f"""
         WITH year_trips AS (
             SELECT EXTRACT(YEAR FROM d)::int AS year,
                    t.id AS travel_id,
@@ -133,7 +136,8 @@ def _yearbook(limit_years=12, trips_per_year=6):
         ),
         year_countries AS (
             SELECT yt.year,
-                   COUNT(DISTINCT c.id) AS countries
+                   COUNT(DISTINCT c.id) AS countries,
+                   COUNT(DISTINCT l.id) AS locations_count
             FROM year_trips yt
             JOIN travels t ON t.id = yt.travel_id
             LEFT JOIN travel_locations tl ON tl.travel_id = t.id
@@ -146,12 +150,13 @@ def _yearbook(limit_years=12, trips_per_year=6):
         SELECT ys.year,
                ys.trips,
                ys.days,
-               COALESCE(yc.countries, 0) AS countries
+               COALESCE(yc.countries, 0) AS countries,
+               COALESCE(yc.locations_count, 0) AS locations_count
         FROM year_summary ys
         LEFT JOIN year_countries yc ON yc.year = ys.year
         ORDER BY ys.year DESC
-        LIMIT %s
-    """, (limit_years,))]
+        {limit_sql}
+    """, limit_params)]
 
     chapters = {}
     for row in summary_rows:
@@ -161,6 +166,10 @@ def _yearbook(limit_years=12, trips_per_year=6):
             'trips': int(row['trips'] or 0),
             'days': int(row['days'] or 0),
             'countries': int(row['countries'] or 0),
+            'locations_count': int(row.get('locations_count') or 0),
+            'flights': 0,
+            'amount_by_currency': {},
+            'top_participants': [],
             'top_month': None,
             'new_countries': [],
             'new_countries_count': 0,
@@ -196,6 +205,7 @@ def _yearbook(limit_years=12, trips_per_year=6):
                t.rating,
                t.amount,
                t.currency,
+               t.number_of_flights,
                yt.days
         FROM year_trips yt
         JOIN travels t ON t.id = yt.travel_id
@@ -284,6 +294,37 @@ def _yearbook(limit_years=12, trips_per_year=6):
         else:
             chapters[year]['returning_countries'].append(item)
 
+    participant_rows = [dict(r) for r in query("""
+        WITH year_trips AS (
+            SELECT DISTINCT EXTRACT(YEAR FROM d)::int AS year,
+                            t.id AS travel_id
+            FROM travels t
+            CROSS JOIN LATERAL generate_series(t.start_date::timestamp, t.end_date::timestamp, interval '1 day') d
+            WHERE t.deleted_at IS NULL
+        )
+        SELECT yt.year,
+               p.id,
+               p.name,
+               COUNT(DISTINCT yt.travel_id) AS trips
+        FROM year_trips yt
+        JOIN travel_participants tp ON tp.travel_id = yt.travel_id
+        JOIN persons p ON p.id = tp.person_id
+        WHERE yt.year = ANY(%s)
+        GROUP BY yt.year, p.id, p.name
+        ORDER BY yt.year DESC, trips DESC, p.name
+    """, (list(allowed_years),))]
+
+    for row in participant_rows:
+        year = int(row['year'])
+        if year not in chapters:
+            continue
+        if len(chapters[year]['top_participants']) < 5:
+            chapters[year]['top_participants'].append({
+                'id': row['id'],
+                'name': row['name'],
+                'trips': int(row['trips'] or 0),
+            })
+
     for year, trips in trips_by_year.items():
         if not trips:
             continue
@@ -299,20 +340,34 @@ def _yearbook(limit_years=12, trips_per_year=6):
         if paid:
             highlights['priciest'] = max(paid, key=lambda t: (t['amount'] or 0, t['days'], t['name']))
 
+        amount_by_currency = {}
+        for trip in trips:
+            amt = float(trip.get('amount') or 0)
+            if amt > 0:
+                cur = (trip.get('currency') or 'PLN').upper()
+                amount_by_currency[cur] = round(amount_by_currency.get(cur, 0.0) + amt, 2)
+
+        chapters[year]['flights'] = sum(int(trip.get('flights') or 0) for trip in trips)
+        chapters[year]['amount_by_currency'] = dict(
+            sorted(amount_by_currency.items(), key=lambda item: -item[1])
+        )
         chapters[year]['highlights'] = highlights
-        chapters[year]['trips_list'] = sorted(
+        ordered_trips = sorted(
             trips,
             key=lambda t: (t['days'], t['rating'] or 0, t['amount'] or 0, t['start_date'] or ''),
             reverse=True,
-        )[:trips_per_year]
+        )
+        chapters[year]['trips_list'] = (
+            ordered_trips[:trips_per_year]
+            if trips_per_year is not None
+            else ordered_trips
+        )
 
     for year, chapter in chapters.items():
         trips = trips_by_year.get(year, [])
         chapter['months'].sort(key=lambda month: month['month'])
         chapter['new_countries_count'] = len(chapter['new_countries'])
         chapter['returning_countries_count'] = len(chapter['returning_countries'])
-        chapter['new_countries'] = chapter['new_countries'][:6]
-        chapter['returning_countries'] = chapter['returning_countries'][:6]
         chapter['featured_trip'] = _featured_trip(trips)
         chapter['story'] = _yearbook_story(chapter)
 

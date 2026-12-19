@@ -32,6 +32,7 @@ def _period_payload():
             'avg_per_day': 90.91,
         }],
         'purposes': [{'name': 'Vacation', 'count': 1}],
+        'rating_distribution': [{'rating': 4.5, 'count': 1}],
         'participants': [{'id': 1, 'name': 'Anna', 'relation_type': 'Family', 'trips': 1, 'days': 11}],
         'top_expensive': [{
             'name': 'Helsinki',
@@ -681,8 +682,8 @@ class ApiContractSmokeTests(unittest.TestCase):
         expected_keys = {
             'total_trips', 'total_days', 'countries', 'visited_locations', 'flights',
             'albums', 'avg_rating', 'avg_trip_days', 'amount_by_currency', 'purposes',
-            'progress', 'locations', 'by_year', 'hall_of_fame', 'year', 'prev_period',
-            'current_trip', 'streak_months', 'by_month',
+            'rating_distribution', 'progress', 'locations', 'by_year', 'hall_of_fame',
+            'year', 'prev_period', 'current_trip', 'streak_months', 'by_month',
         }
         self.assertEqual(expected_keys, set(data))
         self.assertEqual(data['year'], 2025)

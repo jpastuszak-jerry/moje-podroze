@@ -122,6 +122,7 @@ def _period_base(year=None):
     amount_by_currency = {}
     cost_buckets = {}
     ratings = []
+    rating_counts = {}
     flights = 0
     albums = 0
     purposes = {}
@@ -169,7 +170,9 @@ def _period_base(year=None):
                     '_sort_amount': amount,
                 })
         if t.get('rating'):
-            ratings.append(float(t['rating']))
+            rating_val = round(float(t['rating']) * 2) / 2
+            ratings.append(rating_val)
+            rating_counts[rating_val] = rating_counts.get(rating_val, 0) + 1
         flights += int(t.get('number_of_flights') or 0)
         if t.get('has_photo_album'):
             albums += 1
@@ -258,6 +261,10 @@ def _period_base(year=None):
             [{'name': k, 'count': v} for k, v in purposes.items()],
             key=lambda x: -x['count'],
         ),
+        'rating_distribution': [
+            {'rating': rating_val, 'count': count}
+            for rating_val, count in sorted(rating_counts.items(), reverse=True)
+        ],
         'top_expensive': top_expensive,
         'top_expensive_by_currency': top_expensive_by_currency,
         'cost_per_day': cost_per_day,
@@ -585,6 +592,7 @@ OVERVIEW_PERIOD_KEYS = (
     'avg_trip_days',
     'amount_by_currency',
     'purposes',
+    'rating_distribution',
     'progress',
 )
 
@@ -613,7 +621,7 @@ def get_stats_section(section):
 
 def _build_stats_overview_payload(year):
     period = _period_overview(year, include_months=bool(year))
-    payload = {key: period[key] for key in OVERVIEW_PERIOD_KEYS}
+    payload = {key: period.get(key, [] if key == 'rating_distribution' else None) for key in OVERVIEW_PERIOD_KEYS}
     if year:
         payload['by_month'] = period.get('by_month', [])
     else:
@@ -622,7 +630,7 @@ def _build_stats_overview_payload(year):
         **payload,
         'locations': _locations_count(),
         'by_year': _by_year(),
-        'hall_of_fame': _hall_of_fame(),
+        'hall_of_fame': _hall_of_fame(year),
         'year': year,
         'prev_period': _previous_period(year),
         'current_trip': None if year else _current_trip(),
