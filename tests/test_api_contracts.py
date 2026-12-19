@@ -701,11 +701,25 @@ class ApiContractSmokeTests(unittest.TestCase):
         with (
             patch.object(stats, '_period_overview', return_value=copy.deepcopy(period)),
             patch.object(stats, '_participants_stats', return_value=copy.deepcopy(period['participants'])),
+            patch.object(stats, '_participants_summary', return_value={
+                'trips_with_participants': 1,
+                'total_trips': 1,
+                'avg_group_size': 2.0,
+                'largest_group': {'id': 1, 'name': 'Helsinki', 'count': 2, 'start_date': '2025-07-18'},
+                'trip_styles': [{'name': 'We dwoje', 'count': 1}],
+                'by_relation': [{'name': 'Family', 'trips': 1, 'people': 1}],
+            }),
             patch.object(stats, '_geography_rankings', return_value={
                 'top_countries': copy.deepcopy(period['top_countries']),
                 'top_places': copy.deepcopy(period['top_places']),
             }),
             patch.object(stats, '_data_quality', return_value=copy.deepcopy(_data_quality_payload())),
+            patch.object(stats, '_location_data_quality', return_value={
+                'total': 4,
+                'complete': 3,
+                'counts': {'missing_gps': 1, 'missing_address': 0, 'missing_notes': 0, 'not_visited': 0},
+                'labels': {'missing_gps': 'Bez GPS'},
+            }),
             patch.object(stats, '_country_history', return_value=copy.deepcopy(_country_history_payload())),
             patch.object(stats, '_country_milestones', return_value={
                 'new': [{'id': 1, 'name': 'Finland', 'first_visit': '2025-07-18', 'trips': 1}],
@@ -728,6 +742,7 @@ class ApiContractSmokeTests(unittest.TestCase):
         self.assertEqual(
             {
                 'year', 'by_year', 'amount_by_currency', 'cost_summary',
+                'cost_by_purpose', 'cost_coverage',
                 'cost_timeline', 'top_expensive', 'top_expensive_by_currency',
                 'cost_per_day', 'cost_per_day_by_currency',
             },
@@ -740,7 +755,7 @@ class ApiContractSmokeTests(unittest.TestCase):
         self.assertNotIn('country_history', costs_data)
 
         participants_data = participants.get_json()
-        self.assertEqual({'year', 'by_year', 'participants'}, set(participants_data))
+        self.assertEqual({'year', 'by_year', 'participants', 'participant_summary'}, set(participants_data))
         self.assertEqual(participants_data['participants'][0]['name'], 'Anna')
 
         countries_data = countries.get_json()
@@ -751,8 +766,9 @@ class ApiContractSmokeTests(unittest.TestCase):
         self.assertEqual(countries_data['country_history']['summary']['returning_countries'], 1)
 
         quality_data = quality.get_json()
-        self.assertEqual({'year', 'by_year', 'data_quality'}, set(quality_data))
+        self.assertEqual({'year', 'by_year', 'data_quality', 'location_quality'}, set(quality_data))
         self.assertLessEqual({'total', 'counts', 'labels', 'needs_attention'}, set(quality_data['data_quality']))
+        self.assertEqual(quality_data['location_quality']['complete'], 3)
 
         yearbook_data = yearbook.get_json()
         self.assertEqual({'year', 'by_year', 'yearbook'}, set(yearbook_data))

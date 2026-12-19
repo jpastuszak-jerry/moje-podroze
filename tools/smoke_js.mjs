@@ -2438,4 +2438,63 @@ function createIsolatedContext(scriptPaths) {
   assert.match(yearbookHtml, /Pokaż pozostałe podróże \(\+1\)/, 'yearbook exposes overflow trips beyond initial 6');
 }
 
+// Etap C: Countries metric switch + collapsible trivia, Participants styles/relations, Quality dual health, Costs by purpose & compact labels
+{
+  const cCtx = createIsolatedContext([utilsPath, componentsPath, statsYearbookPath, statsPath]);
+
+  assert.equal(cCtx.formatCompactCost(12500), '12,5k', 'large costs format compactly for timeline axis');
+  assert.match(cCtx.formatCompactCost(950), /950/, 'small costs stay exact');
+
+  const costPurposeHtml = cCtx.renderCostByPurpose([{
+    currency: 'PLN',
+    items: [{ purpose: 'Wakacje', trip_count: 5, days: 40, total: 20000, avg_trip: 4000, avg_per_day: 500 }],
+  }]);
+  assert.match(costPurposeHtml, /Koszty według celu/, 'costs section renders cost-by-purpose card');
+  assert.match(costPurposeHtml, /Wakacje/, 'cost-by-purpose lists trip purposes');
+
+  const topCountriesHtml = cCtx.renderTopCountriesCard({
+    country_history: {
+      countries: [
+        { name: 'Włochy', days_spent: 40, trips: 6, location_count: 90 },
+        { name: 'Chiny', days_spent: 15, trips: 1, location_count: 76 },
+      ],
+    },
+  }, null);
+  assert.match(topCountriesHtml, /setTopCountriesMetric\('locations'\)/, 'top countries exposes metric switcher');
+  assert.match(topCountriesHtml, /openCountryInLocations\('Włochy'\)/, 'top countries rows link to Locations');
+
+  const locTypesHtml = cCtx.renderLocationTypesCard([
+    { location_type: 'restauracja', locations: 50 },
+    { location_type: 'plaża', locations: 20 },
+  ]);
+  assert.match(locTypesHtml, /Kategorie miejsc/, 'countries tab renders visual location type breakdown');
+  assert.match(locTypesHtml, /restauracja/, 'location types card lists types');
+
+  const partStyleHtml = cCtx.renderParticipantStyleCards({
+    avg_group_size: 2.3,
+    largest_group: { id: 9, name: 'Hiszpania', count: 6 },
+    trip_styles: [{ name: 'We dwoje', count: 10 }, { name: 'Grupowe (3+)', count: 4 }],
+    by_relation: [{ name: 'Rodzina', trips: 12, people: 3 }],
+  });
+  assert.match(partStyleHtml, /Styl podróżowania/, 'participants section renders travel style donut');
+  assert.match(partStyleHtml, /Według relacji/, 'participants section renders relation breakdown');
+  assert.match(partStyleHtml, /openTravel\(9\)/, 'largest group card opens the matching trip');
+
+  const partRankHtml = cCtx.renderParticipantsRankingCard([
+    { id: 2, name: 'Hania Pastuszak', relation_type: 'Rodzina', trips: 20, days: 110, avg_rating: 4.7, last_trip: '2025-07-28' },
+  ]);
+  assert.match(partRankHtml, /participant-rank-avatar">HP</, 'participant ranking renders initials avatar');
+  assert.match(partRankHtml, /★ 4,7/, 'participant ranking shows shared average rating');
+
+  const locQualityHtml = cCtx.renderLocationDataQuality({
+    total: 880,
+    complete: 579,
+    counts: { missing_gps: 72, missing_address: 208, missing_notes: 143, not_visited: 40 },
+  });
+  assert.match(locQualityHtml, /Jakość danych · Miejsca/, 'quality section includes locations health card');
+  assert.match(locQualityHtml, /66%/, 'locations health card computes completion percentage');
+  assert.match(locQualityHtml, /openLocationTodoView\(\)/, 'locations health card links to locations todo worklist');
+  assert.match(locQualityHtml, /navigateTo\('locationTodo', \{ missing: 'missing_gps' \}\)/, 'missing bar deep-links to filtered locations worklist');
+}
+
 console.log('JS smoke tests passed');

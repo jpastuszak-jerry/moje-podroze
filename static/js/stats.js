@@ -276,23 +276,50 @@ function costPeriodLabel(period, mode) {
   return String(period);
 }
 
-function renderCostTimeline(timeline) {
+let currentTopCountriesMetric = 'days';
+let _lastCountriesPayload = null;
+
+function formatCompactCost(value) {
+  const num = Number(value || 0);
+  if (!num) return '–';
+  if (Math.abs(num) >= 10000) {
+    return `${(num / 1000).toLocaleString('pl-PL', { maximumFractionDigits: 1 })}k`;
+  }
+  return Math.round(num).toLocaleString('pl-PL');
+}
+
+function selectCostTimelinePoint(seriesIdx, periodLabel, amountText, tripLabel) {
+  const el = document.getElementById(`cost-timeline-selection-${seriesIdx}`);
+  if (!el) return;
+  el.innerHTML = `<strong>${escapeHtml(periodLabel)}</strong> · ${escapeHtml(amountText)} · <span>${escapeHtml(tripLabel)}</span>`;
+}
+
+function renderCostTimeline(timeline, coverage = null) {
   const series = timeline?.series || [];
   if (!series.length) return '';
   const mode = timeline.mode === 'month' ? 'month' : 'year';
-  const body = series.map(item => {
+  const coverageHtml = coverage && coverage.total_trips > 0
+    ? `<div class="cost-coverage-banner">Koszt wpisany w <strong>${coverage.paid_trips} z ${coverage.total_trips}</strong> ${pluralTrips(coverage.total_trips)} (${coverage.pct}%)</div>`
+    : '';
+  const body = coverageHtml + series.map((item, seriesIdx) => {
     const points = item.points || [];
     const maxTotal = Math.max(...points.map(point => Number(point.total) || 0), 1);
     const bars = points.map(point => {
       const total = Number(point.total) || 0;
       const share = total > 0 ? Math.max(4, Math.round(total / maxTotal * 100)) : 0;
-      const amount = total > 0 ? formatCost(total, item.currency) : '–';
+      const periodLbl = costPeriodLabel(point.period, mode);
+      const fullAmount = total > 0 ? formatCost(total, item.currency) : '–';
+      const shortAmount = total > 0 ? formatCompactCost(total) : '–';
       const tripLabel = `${point.trip_count || 0} ${pluralTrips(point.trip_count || 0)}`;
-      return `<div class="cost-period" title="${escapeAttr(`${costPeriodLabel(point.period, mode)}: ${amount} · ${tripLabel}`)}">
+      const isPeak = item.peak && Number(item.peak.period) === Number(point.period) && total > 0;
+      const clickAttr = total > 0
+        ? ` onclick="selectCostTimelinePoint(${seriesIdx}, '${jsStringArg(periodLbl)}', '${jsStringArg(fullAmount)}', '${jsStringArg(tripLabel)}')"`
+        : '';
+      return `<button type="button" class="cost-period${isPeak ? ' peak' : ''}${total > 0 ? ' clickable' : ''}" title="${escapeAttr(`${periodLbl}: ${fullAmount} · ${tripLabel}`)}"${clickAttr}>
         <div class="cost-period-track"><span style="--cost-share:${share}%"></span></div>
-        <strong>${escapeHtml(costPeriodLabel(point.period, mode))}</strong>
-        <span>${amount}</span>
-      </div>`;
+        <strong>${escapeHtml(periodLbl)}</strong>
+        <span>${escapeHtml(shortAmount)}</span>
+      </button>`;
     }).join('');
     const peak = item.peak;
     const peakHtml = peak
@@ -321,11 +348,46 @@ function renderCostTimeline(timeline) {
       <div class="cost-timeline-scroll">
         <div class="cost-period-grid cost-period-grid-${mode}" style="--cost-period-count:${Math.max(points.length, 1)}">${bars}</div>
       </div>
+      <div class="cost-timeline-selection" id="cost-timeline-selection-${seriesIdx}">
+        <span class="heatmap-selection-hint">Dotknij słupka, aby zobaczyć pełną kwotę i liczbę podróży.</span>
+      </div>
     </section>`;
   }).join('');
   return renderSectionCard({
     title: 'Koszty w czasie',
     className: 'chart-card cost-timeline-card',
+    body,
+  });
+}
+
+function renderCostByPurpose(groups) {
+  const validGroups = Array.isArray(groups)
+    ? groups.filter(g => Array.isArray(g.items) && g.items.length)
+    : [];
+  if (!validGroups.length) return '';
+  const showCurrency = validGroups.length > 1;
+  const body = validGroups.map(group => {
+    const maxTotal = Math.max(...group.items.map(i => Number(i.total || 0)), 1);
+    const heading = showCurrency
+      ? `<div class="cost-ranking-currency">${escapeHtml(group.currency)}</div>`
+      : '';
+    const rows = group.items.map(item => {
+      const pct = Math.max(8, Math.round((Number(item.total || 0) / maxTotal) * 100));
+      const perDay = item.avg_per_day != null ? ` · śr. ${formatCost(item.avg_per_day, group.currency, 0)}/d` : '';
+      return `<div class="cost-purpose-row">
+        <div class="cost-purpose-head">
+          <span class="cost-purpose-name">${purposeIcon(item.purpose)} ${escapeHtml(item.purpose)}</span>
+          <strong class="cost-purpose-total">${formatCost(item.total, group.currency)}</strong>
+        </div>
+        <div class="gbar-track"><div class="gbar-fill" style="width:${pct}%;background:var(--blue)"></div></div>
+        <div class="cost-purpose-sub">${item.trip_count} ${pluralTrips(item.trip_count)} · śr. ${formatCost(item.avg_trip, group.currency)}${perDay}</div>
+      </div>`;
+    }).join('');
+    return `<div class="cost-ranking-group">${heading}${rows}</div>`;
+  }).join('');
+  return renderSectionCard({
+    title: '🎯 Koszty według celu',
+    className: 'chart-card cost-purpose-card',
     body,
   });
 }
@@ -357,6 +419,21 @@ function simpleBar(val, max, color) {
   return `<div class="purpose-track"><div class="purpose-fill" style="width:${pct}%;background:${color}"></div></div>`;
 }
 
+function renderQualityHealthHeader(complete, total, unitLabel) {
+  const pct = total > 0 ? Math.round((complete / total) * 100) : 100;
+  const tone = pct >= 85 ? 'var(--green)' : pct >= 55 ? 'var(--blue)' : 'var(--orange)';
+  return `<div class="quality-health-head">
+    <div class="quality-health-score" style="--quality-tone:${tone}">
+      <strong>${pct}%</strong>
+      <span>kompletnych</span>
+    </div>
+    <div class="quality-health-copy">
+      <div class="quality-health-count"><strong>${complete}</strong> z ${total} ${escapeHtml(unitLabel)} bez braków</div>
+      <div class="quality-health-bar"><span style="width:${pct}%;background:${tone}"></span></div>
+    </div>
+  </div>`;
+}
+
 function renderDataQuality(q) {
   if (!q || !q.total) return '';
   const labels = {
@@ -367,6 +444,9 @@ function renderDataQuality(q) {
     missing_album: 'Bez albumu',
     incomplete_description: 'Opis niekompletny',
   };
+  const completeCount = q.complete != null
+    ? Number(q.complete)
+    : Math.max(0, Number(q.total) - (q.needs_attention || []).length);
   const rows = Object.entries(labels)
     .map(([key, label]) => ({ key, label, value: q.counts?.[key] || 0 }))
     .filter(r => r.value > 0)
@@ -382,18 +462,46 @@ function renderDataQuality(q) {
   const attention = (q.needs_attention || []).length
     ? `<div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px">
         ${(q.needs_attention || []).slice(0, 5).map(t => `
-          <div class="purpose-row" onclick="openTravel(${t.id})" style="cursor:pointer">
+          <div class="purpose-row cost-ranking-clickable" onclick="openTravel(${t.id})" style="cursor:pointer">
             <div class="purpose-name" style="font-size:11px;line-height:1.35">${escapeHtml(t.name)}</div>
             <div style="font-size:11px;color:var(--text2);text-align:right;max-width:45%">${escapeHtml((t.missing || []).slice(0, 3).join(', '))}</div>
           </div>`).join('')}
       </div>`
     : '';
   return renderSectionCard({
-    title: '🧭 Jakość danych',
+    title: '🧭 Jakość danych · Podróże',
     className: 'purpose-bar',
     headerClass: 'section-header stats-card-header',
     actionsHtml: '<button class="btn-add-small" onclick="openTodoView(currentStatsYear)">Lista</button>',
-    body: `${bars}${attention}`,
+    body: `${renderQualityHealthHeader(completeCount, Number(q.total), pluralTrips(q.total))}${bars}${attention}`,
+  });
+}
+
+function renderLocationDataQuality(lq) {
+  if (!lq || !lq.total) return '';
+  const items = [
+    { key: 'missing_gps', label: 'Bez GPS', color: 'var(--orange)' },
+    { key: 'missing_address', label: 'Bez adresu/opisu', color: 'var(--purple)' },
+    { key: 'missing_notes', label: 'Bez notatek', color: 'var(--blue)' },
+    { key: 'not_visited', label: 'Bez wizyt', color: 'var(--green)' },
+  ].map(item => ({ ...item, value: Number(lq.counts?.[item.key] || 0) }))
+    .filter(item => item.value > 0)
+    .sort((a, b) => b.value - a.value);
+  const maxV = Math.max(...items.map(i => i.value), 1);
+  const bars = items.length
+    ? items.map(item => `<button type="button" class="purpose-row quality-loc-row" onclick="navigateTo('locationTodo', { missing: '${jsStringArg(item.key)}' })">
+        <div class="purpose-name">${escapeHtml(item.label)}</div>
+        ${simpleBar(item.value, maxV, item.color)}
+        <div class="purpose-count">${item.value}</div>
+      </button>`).join('')
+    : '<div style="color:var(--text2);font-size:13px">Wszystkie miejsca w bazie wyglądają kompletnie.</div>';
+
+  return renderSectionCard({
+    title: '📍 Jakość danych · Miejsca',
+    className: 'purpose-bar',
+    headerClass: 'section-header stats-card-header',
+    actionsHtml: '<button class="btn-add-small" onclick="openLocationTodoView()">Lista miejsc</button>',
+    body: `${renderQualityHealthHeader(Number(lq.complete || 0), Number(lq.total), polishPlural(lq.total, 'miejsca', 'miejsc', 'miejsc'))}${bars}`,
   });
 }
 
@@ -403,25 +511,24 @@ function renderCountryMilestones(milestones, year) {
   const returning = milestones.returning || [];
   if (!newCountries.length && !returning.length) return '';
   const newHtml = newCountries.length
-    ? newCountries.slice(0, 8).map(c => `<div class="chart-legend-row">
-        <div class="chart-legend-dot" style="background:var(--green)"></div>
-        <div class="chart-legend-name">${escapeHtml(c.name)}</div>
-        <div class="chart-legend-val">${fmtDate(c.first_visit)}</div>
-      </div>`).join('')
-    : `<div style="color:var(--text2);font-size:13px">Brak nowych krajów w tym roku.</div>`;
+    ? `<div class="yearbook-chip-row">${newCountries.map(c => `<button type="button" class="yearbook-chip yearbook-chip-btn new" onclick="openCountryInLocations('${jsStringArg(c.name || '')}')">${escapeHtml(c.name)}${c.first_visit ? ` · ${fmtDate(c.first_visit)}` : ''}</button>`).join('')}</div>`
+    : `<div class="yearbook-muted">Brak nowych krajów w tym roku.</div>`;
   const returningHtml = returning.length
-    ? returning.slice(0, 8).map(c => `<div class="chart-legend-row">
-        <div class="chart-legend-dot" style="background:var(--blue)"></div>
-        <div class="chart-legend-name">${escapeHtml(c.name)}</div>
-        <div class="chart-legend-val">${c.trips}×</div>
-      </div>`).join('')
-    : `<div style="color:var(--text2);font-size:13px">Brak powrotów do wcześniej odwiedzonych krajów.</div>`;
+    ? `<div class="yearbook-chip-row">${returning.map(c => `<button type="button" class="yearbook-chip yearbook-chip-btn" onclick="openCountryInLocations('${jsStringArg(c.name || '')}')">${escapeHtml(c.name)}${c.trips > 1 ? ` · ${c.trips}×` : ''}</button>`).join('')}</div>`
+    : `<div class="yearbook-muted">Brak powrotów do wcześniej odwiedzonych krajów.</div>`;
   return renderSectionCard({
     title: `🌱 Kraje w ${year}`,
-    body: `<div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px">Nowe kraje (${newCountries.length})</div>
-      <div class="chart-legend" style="margin-bottom:12px">${newHtml}</div>
-      <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px">Powroty (${returning.length})</div>
-      <div class="chart-legend">${returningHtml}</div>`,
+    className: 'chart-card stats-full-card',
+    body: `<div class="yearbook-countries" style="margin-bottom:0">
+      <div>
+        <div class="yearbook-mini-label">Nowe kraje (${newCountries.length})</div>
+        ${newHtml}
+      </div>
+      <div>
+        <div class="yearbook-mini-label">Powroty (${returning.length})</div>
+        ${returningHtml}
+      </div>
+    </div>`,
   });
 }
 
@@ -445,6 +552,125 @@ function locationTypeSummary(types) {
   return types.slice(0, 3)
     .map(type => `${type.location_type || 'Inne'}: ${type.locations || 0}`)
     .join(' · ');
+}
+
+function setTopCountriesMetric(metric) {
+  currentTopCountriesMetric = ['days', 'trips', 'locations'].includes(metric) ? metric : 'days';
+  const host = document.getElementById('top-countries-card-host');
+  if (host && _lastCountriesPayload) {
+    host.outerHTML = renderTopCountriesCard(_lastCountriesPayload, currentStatsYear);
+  }
+}
+
+function renderTopCountriesCard(s, year) {
+  const historyCountries = Array.isArray(s.country_history?.countries) ? s.country_history.countries : [];
+  const fallbackTop = Array.isArray(s.top_countries) ? s.top_countries : [];
+  if (!historyCountries.length && !fallbackTop.length) return '';
+
+  const rows = historyCountries.length
+    ? historyCountries.map(c => ({
+      name: c.name,
+      days: countryActiveDays(c, year),
+      trips: year ? Number(c.period_trips || 0) : Number(c.trips || 0),
+      locations: countryActiveLocationCount(c, year),
+    }))
+    : fallbackTop.map(c => ({
+      name: c.country,
+      days: Number(c.days_spent || 0),
+      trips: Number(c.visits || 0),
+      locations: 0,
+    }));
+
+  const metric = historyCountries.length ? currentTopCountriesMetric : 'trips';
+  const sorted = [...rows]
+    .filter(r => Number(r[metric] || 0) > 0 || metric === 'trips')
+    .sort((a, b) => (b[metric] - a[metric]) || (b.days - a.days) || (b.trips - a.trips))
+    .slice(0, 8);
+  if (!sorted.length) return '';
+
+  const maxV = Math.max(...sorted.map(r => Number(r[metric] || 0)), 1);
+  const colorMap = { days: 'var(--blue)', trips: 'var(--green)', locations: 'var(--purple)' };
+  const barColor = colorMap[metric] || 'var(--green)';
+
+  const barsHtml = sorted.map(r => {
+    const val = Number(r[metric] || 0);
+    const pct = Math.max(8, Math.round((val / maxV) * 100));
+    const rightLabel = metric === 'days'
+      ? `${r.days} dni · ${r.trips}×`
+      : metric === 'locations'
+        ? `${r.locations} miejsc · ${r.days} dni`
+        : `${r.trips}× · ${r.days} dni`;
+    return `<button type="button" class="gbar-row gbar-clickable" onclick="openCountryInLocations('${jsStringArg(r.name || '')}')">
+      <div class="gbar-name">${escapeHtml(r.name || '-')}</div>
+      <div class="gbar-track"><div class="gbar-fill" style="width:${pct}%;background:${barColor}"></div></div>
+      <div class="gbar-val">${escapeHtml(rightLabel)}</div>
+    </button>`;
+  }).join('');
+
+  const actionsHtml = historyCountries.length
+    ? `<div class="loc-group-toggle" role="group" aria-label="Sortowanie krajów">
+        <button type="button" class="loc-group-toggle-btn${metric === 'days' ? ' active' : ''}" onclick="setTopCountriesMetric('days')">Dni</button>
+        <button type="button" class="loc-group-toggle-btn${metric === 'trips' ? ' active' : ''}" onclick="setTopCountriesMetric('trips')">Podróże</button>
+        <button type="button" class="loc-group-toggle-btn${metric === 'locations' ? ' active' : ''}" onclick="setTopCountriesMetric('locations')">Miejsca</button>
+      </div>`
+    : '';
+
+  return `<div id="top-countries-card-host" class="chart-card stats-full-card">
+    <div class="section-header stats-card-header">
+      <div class="section-title">🌍 Top krajów</div>
+      ${actionsHtml}
+    </div>
+    ${barsHtml}
+  </div>`;
+}
+
+function renderTopPlacesCard(topPlaces) {
+  if (!topPlaces || !topPlaces.length) return '';
+  const items = topPlaces.slice(0, 6);
+  const maxV = Math.max(...items.map(p => Number(p.visit_count || 0)), 1);
+  const rows = items.map(p => {
+    const pct = Math.max(8, Math.round((Number(p.visit_count || 0) / maxV) * 100));
+    const clickAttr = p.id ? ` onclick="openLocation(${Number(p.id)})"` : '';
+    const icon = typeof locationIcon === 'function' ? locationIcon(p.location_type) : '📍';
+    return `<button type="button" class="gbar-row gbar-clickable"${clickAttr}>
+      <div class="gbar-name">${icon} ${escapeHtml(p.location_name || '-')}</div>
+      <div class="gbar-track"><div class="gbar-fill" style="width:${pct}%;background:var(--purple)"></div></div>
+      <div class="gbar-val">${p.visit_count}× · ${p.days_spent || 0} dni</div>
+    </button>`;
+  }).join('');
+  return renderSectionCard({
+    title: '📍 Top miast i wysp',
+    body: rows,
+  });
+}
+
+function renderLocationTypesCard(types) {
+  if (!types || !types.length) return '';
+  const items = types.slice(0, 8);
+  const maxLocs = Math.max(...items.map(t => Number(t.locations || 0)), 1);
+  const catColors = {
+    place: 'var(--blue)',
+    nature: 'var(--teal, #0d9488)',
+    food: 'var(--orange)',
+    culture: 'var(--purple)',
+    transit: 'var(--slate, #475569)',
+  };
+  const rows = items.map(t => {
+    const name = t.location_type || 'Inne';
+    const icon = typeof locationIcon === 'function' ? locationIcon(name) : '📍';
+    const cat = typeof locationCategory === 'function' ? locationCategory(name) : 'place';
+    const color = catColors[cat] || 'var(--blue)';
+    const pct = Math.max(8, Math.round((Number(t.locations || 0) / maxLocs) * 100));
+    return `<div class="gbar-row">
+      <div class="gbar-name">${icon} ${escapeHtml(name)}</div>
+      <div class="gbar-track"><div class="gbar-fill" style="width:${pct}%;background:${color}"></div></div>
+      <div class="gbar-val">${t.locations || 0} miejsc</div>
+    </div>`;
+  }).join('');
+  return renderSectionCard({
+    title: '🏷️ Kategorie miejsc',
+    body: rows,
+  });
 }
 
 function countryHistoryRows(rows, { title, name, value, sub, empty, onclick }) {
@@ -489,19 +715,7 @@ function renderCountryHistory(history, year) {
         <div><strong>${avgDays}</strong><span>śr. dni/kraj</span></div>
       </div>
       <div class="country-history-grid">
-        ${countryHistoryRows(history.top_time_countries || [], {
-        title: 'Najwięcej czasu w krajach',
-        value: c => countryDurationLabel(countryActiveDays(c, year)),
-        sub: c => `${countryActiveLocationCount(c, year)} miejsc · ${locationTypeSummary(c.location_types)}`,
-        empty: 'Brak policzalnych dni pobytu w krajach.',
-      })}
-      ${countryHistoryRows(history.top_location_countries || [], {
-        title: 'Najwięcej różnych miejsc',
-        value: c => `${countryActiveLocationCount(c, year)} miejsc`,
-        sub: c => `${countryDurationLabel(countryActiveDays(c, year))} · ${locationTypeSummary(c.location_types)}`,
-        empty: 'Brak miejsc przypisanych do krajów.',
-      })}
-      ${countryHistoryRows(history.longest_places || [], {
+        ${countryHistoryRows(history.longest_places || [], {
         title: 'Najdłużej w konkretnych miejscach',
         name: p => p.name,
         value: p => countryDurationLabel(p.days_spent),
@@ -509,44 +723,107 @@ function renderCountryHistory(history, year) {
         empty: 'Brak miejsc z policzalnymi datami pobytu.',
         onclick: p => p.id ? `openLocation(${p.id})` : '',
       })}
-      ${countryHistoryRows(history.top_location_types || [], {
-        title: 'Typy odwiedzonych miejsc',
-        name: t => t.location_type || 'Inne',
-        value: t => `${t.locations || 0} miejsc`,
-        sub: t => `${t.countries || 0} krajów · ${t.visits || 0} wizyt · ${t.days_spent || 0} dni`,
-        empty: 'Brak rozbicia miejsc po typach.',
-      })}
-        ${countryHistoryRows(history.top_returns || [], {
-        title: 'Najczęstsze powroty',
-        value: c => `${c.trips}×`,
-        sub: c => `${c.days_spent || 0} dni · ${c.years_visited || 0} ${pluralYears(c.years_visited || 0)} · ostatnio ${fmtDate(c.last_visit)}`,
-        empty: 'Brak krajów z więcej niż jedną podróżą.',
-      })}
-      ${countryHistoryRows(history.most_regular || [], {
+        ${countryHistoryRows(history.most_regular || [], {
         title: 'Najregularniej odwiedzane',
         value: c => `${c.years_visited || 0} ${pluralYears(c.years_visited || 0)}`,
         sub: c => `${c.trips || 0} ${pluralTrips(c.trips || 0)} · ${c.days_spent || 0} dni`,
         empty: 'Jeszcze brak krajów odwiedzanych w wielu latach.',
+        onclick: c => c.name ? `openCountryInLocations('${jsStringArg(c.name)}')` : '',
       })}
-      ${countryHistoryRows(history.longest_absences || [], {
-        title: 'Najdłużej niewidziane',
-        value: c => countryDurationLabel(c.days_since_last_visit),
-        sub: c => `ostatnia wizyta ${fmtDate(c.last_visit)} · ${c.trips || 0}×`,
-        empty: 'Brak zakończonych wizyt do policzenia przerwy.',
-      })}
-      ${countryHistoryRows(history.longest_gaps || [], {
-        title: 'Najdłuższe przerwy między wizytami',
-        value: c => countryDurationLabel(c.longest_gap_days),
-        sub: c => `${fmtDate(c.longest_gap_from)} → ${fmtDate(c.longest_gap_to)}`,
-        empty: 'Brak powrotów z policzalną przerwą.',
-      })}
-      ${countryHistoryRows(history.only_once || [], {
-        title: 'Kraje odwiedzone tylko raz',
-        value: c => fmtDate(c.first_visit),
-        sub: c => `${c.days_spent || 0} dni · ostatnio ${fmtDate(c.last_visit)}`,
-        empty: 'Każdy kraj z tego zakresu ma już powrót.',
-      })}
-      </div>`,
+      </div>
+      <details class="country-history-more">
+        <summary class="hof-more-toggle">Ciekawostki krajowe (przerwy, powroty, pojedyncze wizyty)</summary>
+        <div class="country-history-grid country-history-grid-extra">
+          ${countryHistoryRows(history.longest_absences || [], {
+          title: 'Najdłużej niewidziane',
+          value: c => countryDurationLabel(c.days_since_last_visit),
+          sub: c => `ostatnia wizyta ${fmtDate(c.last_visit)} · ${c.trips || 0}×`,
+          empty: 'Brak zakończonych wizyt do policzenia przerwy.',
+          onclick: c => c.name ? `openCountryInLocations('${jsStringArg(c.name)}')` : '',
+        })}
+          ${countryHistoryRows(history.longest_gaps || [], {
+          title: 'Najdłuższe przerwy między wizytami',
+          value: c => countryDurationLabel(c.longest_gap_days),
+          sub: c => `${fmtDate(c.longest_gap_from)} → ${fmtDate(c.longest_gap_to)}`,
+          empty: 'Brak powrotów z policzalną przerwą.',
+          onclick: c => c.name ? `openCountryInLocations('${jsStringArg(c.name)}')` : '',
+        })}
+          ${countryHistoryRows(history.only_once || [], {
+          title: 'Kraje odwiedzone tylko raz',
+          value: c => fmtDate(c.first_visit),
+          sub: c => `${c.days_spent || 0} dni · ostatnio ${fmtDate(c.last_visit)}`,
+          empty: 'Każdy kraj z tego zakresu ma już powrót.',
+          onclick: c => c.name ? `openCountryInLocations('${jsStringArg(c.name)}')` : '',
+        })}
+        </div>
+      </details>`,
+  });
+}
+
+function renderParticipantStyleCards(summary) {
+  if (!summary) return '';
+  let html = '';
+  if (Array.isArray(summary.trip_styles) && summary.trip_styles.length) {
+    const largest = summary.largest_group;
+    const avgSize = summary.avg_group_size
+      ? Number(summary.avg_group_size).toLocaleString('pl-PL', { maximumFractionDigits: 1 })
+      : '–';
+    const extras = `<div class="participant-mini-grid">
+      <div class="participant-mini-box">
+        <span>Średnia ekipa</span>
+        <strong>${escapeHtml(avgSize)} os.</strong>
+      </div>
+      ${largest ? `<button type="button" class="participant-mini-box clickable" onclick="openTravel(${Number(largest.id)})">
+        <span>Największa ekipa</span>
+        <strong>${largest.count} os. · ${escapeHtml(largest.name)}</strong>
+      </button>` : ''}
+    </div>`;
+    html += renderSectionCard({
+      title: '🧭 Styl podróżowania',
+      body: `${svgDonut(summary.trip_styles)}${extras}`,
+    });
+  }
+  if (Array.isArray(summary.by_relation) && summary.by_relation.length) {
+    html += renderSectionCard({
+      title: '🤝 Według relacji',
+      body: renderRankingBars(summary.by_relation, {
+        nameKey: 'name',
+        valueKey: 'trips',
+        color: 'var(--teal, #0d9488)',
+        valueLabel: r => `${r.trips} ${pluralTrips(r.trips)} · ${r.people} os.`,
+      }),
+    });
+  }
+  return html;
+}
+
+function renderParticipantsRankingCard(participants) {
+  if (!participants || !participants.length) return '';
+  const maxTrips = Math.max(...participants.map(p => Number(p.trips || 0)), 1);
+  const rows = participants.map(p => {
+    const pct = Math.max(8, Math.round((Number(p.trips || 0) / maxTrips) * 100));
+    const extras = [
+      p.relation_type ? escapeHtml(p.relation_type) : '',
+      p.avg_rating != null ? `★ ${Number(p.avg_rating).toLocaleString('pl-PL', { maximumFractionDigits: 1 })}` : '',
+      p.last_trip ? `ostatnio ${fmtDate(p.last_trip)}` : '',
+    ].filter(Boolean).join(' · ');
+    return `<div class="participant-rank-row">
+      <div class="avatar participant-rank-avatar">${escapeHtml(initials(p.name || '?'))}</div>
+      <div class="participant-rank-main">
+        <div class="participant-rank-head">
+          <span class="participant-rank-name">${escapeHtml(p.name || '-')}</span>
+          <span class="participant-rank-val">${p.trips} ${pluralTrips(p.trips)} · ${p.days || 0} dni</span>
+        </div>
+        <div class="gbar-track"><div class="gbar-fill" style="width:${pct}%;background:var(--blue)"></div></div>
+        ${extras ? `<div class="participant-rank-sub">${extras}</div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+
+  return renderSectionCard({
+    title: '👥 Uczestnicy',
+    className: 'chart-card stats-full-card',
+    body: `<div class="participant-rank-list">${rows}</div>`,
   });
 }
 
@@ -947,7 +1224,7 @@ async function renderStats(params = null) {
     }
   }
   if (currentStatsSection === 'costs') {
-    const costTimelineHtml = renderCostTimeline(s.cost_timeline);
+    const costTimelineHtml = renderCostTimeline(s.cost_timeline, s.cost_coverage);
     if (costTimelineHtml) {
       html += costTimelineHtml;
       sectionItems++;
@@ -957,6 +1234,11 @@ async function renderStats(params = null) {
       html += costSummaryHtml;
       sectionItems++;
     }
+    const costPurposeHtml = renderCostByPurpose(s.cost_by_purpose);
+    if (costPurposeHtml) {
+      html += costPurposeHtml;
+      sectionItems++;
+    }
   }
   if (currentStatsSection === 'quality') {
     const dataQualityHtml = renderDataQuality(s.data_quality);
@@ -964,14 +1246,44 @@ async function renderStats(params = null) {
       html += dataQualityHtml;
       sectionItems++;
     }
+    const locationQualityHtml = renderLocationDataQuality(s.location_quality);
+    if (locationQualityHtml) {
+      html += locationQualityHtml;
+      sectionItems++;
+    }
   }
   if (currentStatsSection === 'countries') {
+    _lastCountriesPayload = s;
     const countryMilestonesHtml = renderCountryMilestones(s.country_milestones, currentStatsYear);
-    const countryHistoryHtml = renderCountryHistory(s.country_history, currentStatsYear);
     if (countryMilestonesHtml) {
       html += countryMilestonesHtml;
       sectionItems++;
     }
+    const topCountriesHtml = renderTopCountriesCard(s, currentStatsYear);
+    if (topCountriesHtml) {
+      html += topCountriesHtml;
+      sectionItems++;
+    }
+    const topPlacesHtml = renderTopPlacesCard(s.top_places);
+    if (topPlacesHtml) {
+      html += topPlacesHtml;
+      sectionItems++;
+    }
+    const locTypesHtml = renderLocationTypesCard(s.country_history?.top_location_types);
+    if (locTypesHtml) {
+      html += locTypesHtml;
+      sectionItems++;
+    }
+    const mapped = (s.top_places || []).filter(p => p.lat != null && p.lon != null);
+    if (mapped.length) {
+      html += renderSectionCard({
+        title: '🗺 Top miejsca na mapie',
+        className: 'chart-card stats-map-card',
+        body: '<div id="stats-mini-map" class="stats-mini-map"></div>',
+      });
+      sectionItems++;
+    }
+    const countryHistoryHtml = renderCountryHistory(s.country_history, currentStatsYear);
     if (countryHistoryHtml) {
       html += countryHistoryHtml;
       sectionItems++;
@@ -991,48 +1303,15 @@ async function renderStats(params = null) {
       sectionItems++;
     }
   }
-  if (currentStatsSection === 'participants' && s.participants && s.participants.length) {
-    html += renderSectionCard({
-      title: '👥 Uczestnicy',
-      body: renderRankingBars(s.participants, {
-          nameKey: 'name',
-          valueKey: 'trips',
-          color: 'var(--blue)',
-          valueLabel: p => `${p.trips} ${pluralTrips(p.trips)} · ${p.days || 0} dni`,
-        }),
-    });
-    sectionItems++;
-  }
-  if (currentStatsSection === 'countries' && s.top_countries && s.top_countries.length) {
-    html += renderSectionCard({
-      title: '🌍 Top krajów',
-      body: renderRankingBars(s.top_countries, {
-          nameKey: 'country',
-          valueKey: 'visits',
-          color: 'var(--green)',
-          valueLabel: c => `${c.visits}× · ${c.days_spent || 0} dni`,
-        }),
-    });
-    sectionItems++;
-  }
-  if (currentStatsSection === 'countries' && s.top_places && s.top_places.length) {
-    html += renderSectionCard({
-      title: '📍 Top miast i wysp',
-      body: renderRankingBars(s.top_places.slice(0, 5), {
-          nameKey: 'location_name',
-          valueKey: 'visit_count',
-          color: 'var(--purple)',
-          valueLabel: p => `${p.visit_count}× · ${p.days_spent || 0} dni`,
-        }),
-    });
-    sectionItems++;
-    const mapped = s.top_places.filter(p => p.lat != null && p.lon != null);
-    if (mapped.length) {
-      html += renderSectionCard({
-        title: '🗺 Top miejsca na mapie',
-        className: 'chart-card stats-map-card',
-        body: '<div id="stats-mini-map" class="stats-mini-map"></div>',
-      });
+  if (currentStatsSection === 'participants') {
+    const styleCardsHtml = renderParticipantStyleCards(s.participant_summary);
+    if (styleCardsHtml) {
+      html += styleCardsHtml;
+      sectionItems++;
+    }
+    const participantsCardHtml = renderParticipantsRankingCard(s.participants);
+    if (participantsCardHtml) {
+      html += participantsCardHtml;
       sectionItems++;
     }
   }

@@ -13,7 +13,7 @@ from core import etag_json, get_db_write_version, query
 from stats_common import _day_series, _period_bounds, _series_params, _travel_period_clause
 from stats_countries import _country_history, _country_milestones
 from stats_hall_of_fame import _hall_of_fame
-from stats_quality import _data_quality
+from stats_quality import _data_quality, _location_data_quality
 from stats_yearbook import _yearbook
 
 
@@ -121,6 +121,7 @@ def _period_base(year=None):
     trip_days = []
     amount_by_currency = {}
     cost_buckets = {}
+    cost_purpose_buckets = {}
     ratings = []
     rating_counts = {}
     flights = 0
@@ -128,6 +129,7 @@ def _period_base(year=None):
     purposes = {}
     described = 0
     paid_trips = []
+    paid_trip_count = 0
 
     for t in travels:
         days = 0
@@ -151,12 +153,21 @@ def _period_base(year=None):
             pass
 
         amount = float(t.get('amount') or 0)
+        purpose = t.get('purpose') or 'Inne'
         if amount > 0:
+            paid_trip_count += 1
             cur = (t.get('currency') or 'PLN').upper()
             amount_by_currency[cur] = amount_by_currency.get(cur, 0) + amount
             bucket = cost_buckets.setdefault(cur, {'amounts': [], 'days': 0})
             bucket['amounts'].append(amount)
             bucket['days'] += days
+            purpose_bucket = cost_purpose_buckets.setdefault(cur, {}).setdefault(
+                purpose,
+                {'total': 0.0, 'trip_count': 0, 'days': 0},
+            )
+            purpose_bucket['total'] += amount
+            purpose_bucket['trip_count'] += 1
+            purpose_bucket['days'] += days
             if start and end and full_days > 0:
                 paid_trips.append({
                     'id': t.get('id'),
@@ -178,7 +189,6 @@ def _period_base(year=None):
             albums += 1
         if t.get('is_description_complete'):
             described += 1
-        purpose = t.get('purpose') or 'Inne'
         purposes[purpose] = purposes.get(purpose, 0) + 1
 
     avg_trip_days = round(sum(trip_days) / len(trip_days), 1) if trip_days else 0
@@ -232,6 +242,33 @@ def _period_base(year=None):
             ],
         })
 
+    cost_by_purpose = []
+    for cur in currency_order:
+        p_map = cost_purpose_buckets.get(cur, {})
+        if not p_map:
+            continue
+        p_items = []
+        for purpose_name, pb in p_map.items():
+            p_total = pb['total']
+            p_count = pb['trip_count']
+            p_days = pb['days']
+            p_items.append({
+                'purpose': purpose_name,
+                'trip_count': p_count,
+                'days': p_days,
+                'total': round(p_total, 2),
+                'avg_trip': round(p_total / p_count, 2) if p_count else 0,
+                'avg_per_day': round(p_total / p_days, 2) if p_days else None,
+            })
+        p_items.sort(key=lambda item: (-item['total'], -item['trip_count'], item['purpose']))
+        cost_by_purpose.append({'currency': cur, 'items': p_items})
+
+    cost_coverage = {
+        'total_trips': len(travels),
+        'paid_trips': paid_trip_count,
+        'pct': round((paid_trip_count / len(travels)) * 100) if travels else 0,
+    }
+
     top_expensive = (
         top_expensive_by_currency[0]['items']
         if top_expensive_by_currency
@@ -257,6 +294,8 @@ def _period_base(year=None):
             for cur, amt in sorted(amount_by_currency.items(), key=lambda x: -x[1])
         },
         'cost_summary': cost_summary,
+        'cost_by_purpose': cost_by_purpose,
+        'cost_coverage': cost_coverage,
         'purposes': sorted(
             [{'name': k, 'count': v} for k, v in purposes.items()],
             key=lambda x: -x['count'],
@@ -460,25 +499,120 @@ def _period_stats(year=None):
 def _participants_stats(year=None):
     t_clause, t_params = _travel_period_clause(year, 't')
     participant_day_series = _day_series('t.start_date', 't.end_date', year)
-    participant_params = _series_params(year) + t_params
+    participant_params = t_params + _series_params(year) + t_params
     participants = [dict(r) for r in query(f"""
-        SELECT p.id, p.name, rt.name AS relation_type,
-               COUNT(DISTINCT t.id) AS trips,
-               COUNT(DISTINCT d::date) AS days
-        FROM persons p
-        JOIN travel_participants tp ON tp.person_id = p.id
-        JOIN travels t ON t.id = tp.travel_id
-        LEFT JOIN relation_types rt ON p.relation_type_id = rt.id
-        CROSS JOIN LATERAL {participant_day_series} d
-        WHERE {t_clause}
-        GROUP BY p.id, p.name, rt.name
-        ORDER BY trips DESC, days DESC, p.name
+        WITH person_trips AS (
+            SELECT p.id, p.name, rt.name AS relation_type,
+                   COUNT(DISTINCT t.id) AS trips,
+                   ROUND(AVG(t.rating)::numeric, 1) AS avg_rating,
+                   MAX(t.end_date) AS last_trip
+            FROM persons p
+            JOIN travel_participants tp ON tp.person_id = p.id
+            JOIN travels t ON t.id = tp.travel_id
+            LEFT JOIN relation_types rt ON p.relation_type_id = rt.id
+            WHERE {t_clause}
+            GROUP BY p.id, p.name, rt.name
+        ),
+        person_days AS (
+            SELECT tp.person_id,
+                   COUNT(DISTINCT d::date) AS days
+            FROM travel_participants tp
+            JOIN travels t ON t.id = tp.travel_id
+            CROSS JOIN LATERAL {participant_day_series} d
+            WHERE {t_clause}
+            GROUP BY tp.person_id
+        )
+        SELECT pt.id, pt.name, pt.relation_type,
+               pt.trips,
+               COALESCE(pd.days, 0) AS days,
+               pt.avg_rating,
+               pt.last_trip
+        FROM person_trips pt
+        LEFT JOIN person_days pd ON pd.person_id = pt.id
+        ORDER BY pt.trips DESC, days DESC, pt.name
         LIMIT 10
     """, participant_params)]
     for p in participants:
         p['trips'] = int(p['trips'])
         p['days'] = int(p['days'])
+        p['avg_rating'] = float(p['avg_rating']) if p.get('avg_rating') is not None else None
+        p['last_trip'] = str(p['last_trip']) if p.get('last_trip') else None
     return participants
+
+
+def _participants_summary(year=None):
+    t_clause, t_params = _travel_period_clause(year, 't')
+    trip_rows = [dict(r) for r in query(f"""
+        SELECT t.id, t.name, t.start_date,
+               COUNT(DISTINCT tp.person_id)::int AS group_size
+        FROM travels t
+        LEFT JOIN travel_participants tp ON tp.travel_id = t.id
+        WHERE {t_clause}
+        GROUP BY t.id, t.name, t.start_date
+    """, t_params)]
+
+    solo = 0
+    duo = 0
+    group = 0
+    non_empty_sizes = []
+    largest_group = None
+    for row in trip_rows:
+        size = int(row.get('group_size') or 0)
+        if size <= 0:
+            continue
+        non_empty_sizes.append(size)
+        if size == 1:
+            solo += 1
+        elif size == 2:
+            duo += 1
+        else:
+            group += 1
+        if largest_group is None or (size, str(row.get('start_date') or '')) > (
+            largest_group['count'],
+            largest_group['start_date'] or '',
+        ):
+            largest_group = {
+                'id': row['id'],
+                'name': row.get('name') or '(bez nazwy)',
+                'count': size,
+                'start_date': str(row['start_date']) if row.get('start_date') else None,
+            }
+
+    relation_rows = [dict(r) for r in query(f"""
+        SELECT COALESCE(rt.name, 'Inne') AS relation_type,
+               COUNT(DISTINCT t.id)::int AS trips,
+               COUNT(DISTINCT p.id)::int AS people
+        FROM travel_participants tp
+        JOIN persons p ON p.id = tp.person_id
+        JOIN travels t ON t.id = tp.travel_id
+        LEFT JOIN relation_types rt ON p.relation_type_id = rt.id
+        WHERE {t_clause}
+        GROUP BY relation_type
+        ORDER BY trips DESC, people DESC, relation_type
+    """, t_params)]
+
+    trip_styles = [
+        {'name': 'Solo', 'count': solo},
+        {'name': 'We dwoje', 'count': duo},
+        {'name': 'Grupowe (3+)', 'count': group},
+    ]
+    trip_styles = [item for item in trip_styles if item['count'] > 0]
+
+    return {
+        'trips_with_participants': len(non_empty_sizes),
+        'total_trips': len(trip_rows),
+        'avg_group_size': round(sum(non_empty_sizes) / len(non_empty_sizes), 1) if non_empty_sizes else 0,
+        'largest_group': largest_group,
+        'trip_styles': trip_styles,
+        'by_relation': [
+            {
+                'name': r['relation_type'],
+                'trips': int(r['trips'] or 0),
+                'people': int(r['people'] or 0),
+            }
+            for r in relation_rows
+        ],
+    }
 
 
 def _current_trip():
@@ -660,6 +794,8 @@ def _build_stats_section_payload(section, year):
             **payload,
             'amount_by_currency': period['amount_by_currency'],
             'cost_summary': period['cost_summary'],
+            'cost_by_purpose': period.get('cost_by_purpose', []),
+            'cost_coverage': period.get('cost_coverage'),
             'cost_timeline': _cost_timeline(year),
             'top_expensive': period['top_expensive'],
             'top_expensive_by_currency': period.get('top_expensive_by_currency', []),
@@ -671,6 +807,7 @@ def _build_stats_section_payload(section, year):
         return {
             **payload,
             'participants': _participants_stats(year),
+            'participant_summary': _participants_summary(year),
         }
 
     if section == 'countries':
@@ -686,6 +823,7 @@ def _build_stats_section_payload(section, year):
         return {
             **payload,
             'data_quality': _data_quality(year),
+            'location_quality': _location_data_quality(),
         }
 
     raise ValueError(f'Unknown stats section: {section}')
