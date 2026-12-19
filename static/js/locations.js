@@ -3,6 +3,10 @@ let currentLocationSort = getPref('locSort', 'country_name');
 let currentLocationSearch = '';
 let currentLocationCountry = getPref('locCountry', '');
 let currentLocationType = getPref('locType', '');
+let currentLocationViewMode = getPref('locViewMode', 'atlas');
+let currentLocationAtlasSort = getPref('locAtlasSort', 'count');
+let currentLocationCountryGrouped = getPref('locCountryGrouped', '1') !== '0';
+let locationFiltersExpanded = false;
 let locationScreenRenderGeneration = 0;
 let locationListRenderGeneration = 0;
 let locationDetailRenderGeneration = 0;
@@ -31,35 +35,69 @@ async function renderLocations(q) {
   const view = document.getElementById('view');
   if (!document.getElementById('loc-list')) {
     view.innerHTML = `
-      <div class="page-header">
+      <div class="page-header locations-page-header">
         <div class="locations-title-row">
-          <div class="page-title">Miejsca</div>
+          <div class="locations-title-group">
+            <div class="page-title">Miejsca</div>
+            <span class="page-count-pill hidden" id="loc-count-pill"></span>
+          </div>
           <button class="location-tools-button" type="button" onclick="openLocationToolsModal()" title="Narzędzia miejsc" aria-label="Narzędzia miejsc">
             <span class="action-button-icon">⚙️</span><span>Narzędzia</span>
           </button>
         </div>
-        <div class="search-box"><input type="search" placeholder="Szukaj miejsca lub kraju..." id="loc-search" value="${escapeAttr(currentLocationSearch || '')}" oninput="onLocSearch(this.value)"></div>
-        <div class="filter-grid">
-          <select class="filter-select" id="loc-country-filter" onchange="applyLocationFilters()">
-            <option value="">Wszystkie kraje</option>
-          </select>
-          <select class="filter-select" id="loc-type-filter" onchange="applyLocationFilters()">
-            <option value="">Wszystkie typy</option>
-          </select>
-          <select class="filter-select filter-wide" id="loc-sort" onchange="setLocSort(this.value)">
-            <option value="country_name">Kraj i nazwa</option>
-            <option value="name_asc">Nazwa A-Z</option>
-            <option value="visit_count_desc">Najwięcej wizyt</option>
-            <option value="last_visit_desc">Ostatnio odwiedzone</option>
-          </select>
+        <div class="locations-search-row">
+          <div class="search-box"><input type="search" placeholder="Szukaj miejsca, miasta lub kraju..." id="loc-search" value="${escapeAttr(currentLocationSearch || '')}" oninput="onLocSearch(this.value)"></div>
+          <button class="loc-filter-toggle" id="loc-filter-toggle" type="button" onclick="toggleLocationFiltersPanel()" aria-expanded="${locationFiltersExpanded ? 'true' : 'false'}" aria-controls="loc-filter-drawer">
+            <span class="loc-filter-toggle-icon" aria-hidden="true">☰</span>
+            <span>Filtry</span>
+            <span class="loc-filter-count hidden" id="loc-filter-count">0</span>
+          </button>
         </div>
-        <div class="sort-bar loc-quality-bar">
-          <button class="sort-btn active" data-loc-quality="all" onclick="setLocQualityFilter('all')">Wszystkie</button>
-          <button class="sort-btn" data-loc-quality="visited" onclick="setLocQualityFilter('visited')">Odwiedzone</button>
-          <button class="sort-btn" data-loc-quality="not_visited" onclick="setLocQualityFilter('not_visited')">Nieodwiedzone</button>
-          <button class="sort-btn" data-loc-quality="missing_gps" onclick="setLocQualityFilter('missing_gps')">Bez GPS</button>
+        <div class="locations-mode-row">
+          <div class="loc-mode-switch" role="tablist" aria-label="Tryb przeglądania miejsc">
+            <button class="loc-mode-btn" type="button" role="tab" data-loc-mode="atlas" onclick="setLocationViewMode('atlas')">Kraje</button>
+            <button class="loc-mode-btn" type="button" role="tab" data-loc-mode="list" onclick="setLocationViewMode('list')">Lista</button>
+          </div>
+          <div class="locations-mode-meta" id="loc-mode-meta"></div>
         </div>
-        <div class="filter-summary hidden" id="loc-filter-summary"></div></div>
+      </div>
+      <div class="loc-filter-drawer${locationFiltersExpanded ? '' : ' hidden'}" id="loc-filter-drawer">
+        <div class="loc-filter-drawer-inner">
+          <div class="filter-grid">
+            <label class="aux-control">
+              <span>Kraj</span>
+              <select class="filter-select" id="loc-country-filter" onchange="applyLocationFilters()">
+                <option value="">Wszystkie kraje</option>
+              </select>
+            </label>
+            <label class="aux-control">
+              <span>Typ miejsca</span>
+              <select class="filter-select" id="loc-type-filter" onchange="applyLocationFilters()">
+                <option value="">Wszystkie typy</option>
+              </select>
+            </label>
+            <label class="aux-control filter-wide">
+              <span>Sortowanie</span>
+              <select class="filter-select" id="loc-sort" onchange="setLocSort(this.value)">
+                <option value="country_name">Kraj i nazwa</option>
+                <option value="name_asc">Nazwa A-Z</option>
+                <option value="visit_count_desc">Najwięcej wizyt</option>
+                <option value="last_visit_desc">Ostatnio odwiedzone</option>
+              </select>
+            </label>
+          </div>
+          <div class="sort-bar loc-quality-bar">
+            <button class="sort-btn active" data-loc-quality="all" onclick="setLocQualityFilter('all')">Wszystkie</button>
+            <button class="sort-btn" data-loc-quality="visited" onclick="setLocQualityFilter('visited')">Odwiedzone</button>
+            <button class="sort-btn" data-loc-quality="not_visited" onclick="setLocQualityFilter('not_visited')">Nieodwiedzone</button>
+            <button class="sort-btn" data-loc-quality="missing_gps" onclick="setLocQualityFilter('missing_gps')">Bez GPS</button>
+          </div>
+        </div>
+      </div>
+      <div class="loc-filter-summary-wrap">
+        <div class="filter-summary hidden" id="loc-filter-summary"></div>
+      </div>
+      <div id="loc-country-banner"></div>
       <div id="loc-list">${skeletonCards(4)}</div>
       <button class="fab" onclick="openNewLocationModal()">＋</button>`;
   }
@@ -79,6 +117,57 @@ async function renderLocations(q) {
     return;
   }
   populateLocationFilters(allLocationsCache);
+  applyLocationFilters();
+}
+
+function toggleLocationFiltersPanel(force) {
+  locationFiltersExpanded = force === undefined ? !locationFiltersExpanded : Boolean(force);
+  const drawer = document.getElementById('loc-filter-drawer');
+  const toggle = document.getElementById('loc-filter-toggle');
+  if (drawer) drawer.classList.toggle('hidden', !locationFiltersExpanded);
+  if (toggle) {
+    toggle.classList.toggle('open', locationFiltersExpanded);
+    toggle.setAttribute('aria-expanded', locationFiltersExpanded ? 'true' : 'false');
+  }
+}
+
+function setLocationViewMode(mode) {
+  currentLocationViewMode = mode === 'list' ? 'list' : 'atlas';
+  savePref('locViewMode', currentLocationViewMode);
+  applyLocationFilters();
+}
+
+function setLocationAtlasSort(sort) {
+  currentLocationAtlasSort = sort === 'name' ? 'name' : 'count';
+  savePref('locAtlasSort', currentLocationAtlasSort);
+  applyLocationFilters();
+}
+
+function toggleLocationAtlasSort() {
+  setLocationAtlasSort(currentLocationAtlasSort === 'count' ? 'name' : 'count');
+}
+
+function setLocationCountryGrouped(grouped) {
+  currentLocationCountryGrouped = Boolean(grouped);
+  savePref('locCountryGrouped', currentLocationCountryGrouped ? '1' : '0');
+  applyLocationFilters();
+}
+
+function openLocationAtlasCountry(countryName) {
+  currentLocationCountry = countryName || '';
+  savePref('locCountry', currentLocationCountry || null);
+  const countryEl = document.getElementById('loc-country-filter');
+  if (countryEl) countryEl.value = currentLocationCountry;
+  resetViewScroll();
+  applyLocationFilters();
+}
+
+function clearLocationCountrySelection() {
+  currentLocationCountry = '';
+  savePref('locCountry', null);
+  const countryEl = document.getElementById('loc-country-filter');
+  if (countryEl) countryEl.value = '';
+  resetViewScroll();
   applyLocationFilters();
 }
 
@@ -186,10 +275,19 @@ function locationResultLabel(count) {
   return polishPlural(count, 'wynik', 'wyniki', 'wyników');
 }
 
+function locationActiveFilterCount() {
+  let count = 0;
+  if (document.getElementById('loc-country-filter')?.value || currentLocationCountry) count += 1;
+  if (document.getElementById('loc-type-filter')?.value || currentLocationType) count += 1;
+  if ((currentLocationQualityFilter || 'all') !== 'all') count += 1;
+  if (currentLocationSort !== 'country_name') count += 1;
+  return count;
+}
+
 function locationFilterActiveLabels() {
   const search = (document.getElementById('loc-search')?.value || currentLocationSearch || '').trim();
-  const country = document.getElementById('loc-country-filter')?.value || '';
-  const type = document.getElementById('loc-type-filter')?.value || '';
+  const country = document.getElementById('loc-country-filter')?.value || currentLocationCountry || '';
+  const type = document.getElementById('loc-type-filter')?.value || currentLocationType || '';
   const quality = currentLocationQualityFilter || 'all';
   const labels = [];
   if (search) labels.push(`Szukaj: ${search}`);
@@ -200,11 +298,58 @@ function locationFilterActiveLabels() {
   return labels;
 }
 
+function updateLocationFilterBadge() {
+  const count = locationActiveFilterCount();
+  const badge = document.getElementById('loc-filter-count');
+  const toggle = document.getElementById('loc-filter-toggle');
+  if (badge) {
+    badge.textContent = String(count);
+    badge.classList.toggle('hidden', count === 0);
+  }
+  if (toggle) {
+    toggle.classList.toggle('has-filters', count > 0);
+    toggle.classList.toggle('open', locationFiltersExpanded);
+  }
+}
+
+function updateLocationModeControls(locs, showingAtlas) {
+  document.querySelectorAll('[data-loc-mode]').forEach(btn => {
+    const active = btn.dataset.locMode === currentLocationViewMode;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  const countPill = document.getElementById('loc-count-pill');
+  const totalAll = Array.isArray(allLocationsCache) ? allLocationsCache.length : locs.length;
+  if (countPill) {
+    if (totalAll > 0) {
+      countPill.textContent = locs.length === totalAll ? String(totalAll) : `${locs.length} / ${totalAll}`;
+      countPill.classList.remove('hidden');
+    } else {
+      countPill.classList.add('hidden');
+    }
+  }
+  const meta = document.getElementById('loc-mode-meta');
+  if (!meta) return;
+  if (showingAtlas) {
+    const countryCount = new Set(locs.map(l => l.country_name).filter(Boolean)).size;
+    meta.innerHTML = `
+      <span class="loc-mode-count">${countryCount} ${polishPlural(countryCount, 'kraj', 'kraje', 'krajów')}</span>
+      <button type="button" class="loc-atlas-sort-btn" onclick="toggleLocationAtlasSort()" title="Zmień kolejność krajów">
+        ${currentLocationAtlasSort === 'count' ? 'Wg liczby ↓' : 'A–Z'}
+      </button>`;
+  } else {
+    meta.innerHTML = `<span class="loc-mode-count">${locs.length} ${polishPlural(locs.length, 'miejsce', 'miejsca', 'miejsc')}</span>`;
+  }
+}
+
 function updateLocationFilterSummary(resultCount) {
   const el = document.getElementById('loc-filter-summary');
   if (!el) return;
   const labels = locationFilterActiveLabels();
-  if (!labels.length) {
+  const isPureCountryBrowse = Boolean(currentLocationCountry)
+    && labels.length === 1
+    && labels[0] === currentLocationCountry;
+  if (!labels.length || isPureCountryBrowse) {
     el.classList.add('hidden');
     el.innerHTML = '';
     return;
@@ -277,13 +422,218 @@ function locationVisitCount(loc) {
   return Number(loc.visit_count || 0);
 }
 
+function shouldRenderLocationAtlas(search) {
+  return currentLocationViewMode === 'atlas'
+    && !currentLocationCountry
+    && !search
+    && currentLocationSort === 'country_name';
+}
+
+function buildLocationCountrySummaries(locs) {
+  const map = new Map();
+  (locs || []).forEach(loc => {
+    const country = loc.country_name || 'Bez kraju';
+    let entry = map.get(country);
+    if (!entry) {
+      entry = {
+        name: country,
+        total: 0,
+        visited: 0,
+        withGps: 0,
+        typeCounts: new Map(),
+        highlights: [],
+      };
+      map.set(country, entry);
+    }
+    entry.total += 1;
+    const visits = locationVisitCount(loc);
+    if (visits > 0) entry.visited += 1;
+    if (locationHasGps(loc)) entry.withGps += 1;
+    const typeKey = String(loc.location_type || '').trim().toLowerCase();
+    if (typeKey) entry.typeCounts.set(typeKey, (entry.typeCounts.get(typeKey) || 0) + 1);
+    if (!loc.parent_location_id && loc.name) {
+      entry.highlights.push({
+        name: loc.name,
+        visits,
+        isMajor: typeKey === 'miasto' || typeKey === 'wyspa' || typeKey === 'region',
+      });
+    }
+  });
+
+  const list = [...map.values()].map(entry => {
+    const topIcons = [...entry.typeCounts.entries()]
+      .sort((a, b) => (b[1] - a[1]) || compareLocationText(a[0], b[0]))
+      .slice(0, 4)
+      .map(([type]) => locationIcon(type));
+    const topPlaces = entry.highlights
+      .sort((a, b) => (Number(b.isMajor) - Number(a.isMajor)) || (b.visits - a.visits) || compareLocationText(a.name, b.name))
+      .slice(0, 2)
+      .map(item => item.name);
+    const visitedPct = entry.total ? Math.round((entry.visited / entry.total) * 100) : 0;
+    return {
+      name: entry.name,
+      total: entry.total,
+      visited: entry.visited,
+      withGps: entry.withGps,
+      visitedPct,
+      topIcons,
+      topPlaces,
+    };
+  });
+
+  if (currentLocationAtlasSort === 'name') {
+    list.sort((a, b) => compareLocationText(a.name, b.name));
+  } else {
+    list.sort((a, b) => (b.total - a.total) || (b.visited - a.visited) || compareLocationText(a.name, b.name));
+  }
+  return list;
+}
+
+function buildLocationAtlasHtml(locs) {
+  const countries = buildLocationCountrySummaries(locs);
+  if (!countries.length) return '';
+  return `<div class="atlas-country-grid">
+    ${countries.map(c => `<button type="button" class="atlas-country-card" onclick="openLocationAtlasCountry('${jsStringArg(c.name)}')">
+      <div class="atlas-card-head">
+        <div class="atlas-card-name">${escapeHtml(c.name)}</div>
+        <span class="atlas-card-count">${c.total}</span>
+      </div>
+      <div class="atlas-card-places">${c.topPlaces.length ? escapeHtml(c.topPlaces.join(' · ')) : '&nbsp;'}</div>
+      <div class="atlas-card-foot">
+        <div class="atlas-card-icons" aria-hidden="true">${c.topIcons.join('')}</div>
+        <div class="atlas-card-stats">${c.visited === c.total ? 'Wszystkie odwiedz.' : `${c.visited}/${c.total} odwiedz.`}</div>
+      </div>
+      <div class="atlas-card-bar"><span style="width:${c.visitedPct}%"></span></div>
+    </button>`).join('')}
+  </div>`;
+}
+
+function buildCountryHierarchyGroups(locs) {
+  const byId = new Map();
+  (locs || []).forEach(loc => byId.set(Number(loc.id), loc));
+
+  const rootFor = loc => {
+    let cur = loc;
+    const seen = new Set([Number(cur.id)]);
+    while (cur.parent_location_id && byId.has(Number(cur.parent_location_id))) {
+      const parentId = Number(cur.parent_location_id);
+      if (seen.has(parentId)) break;
+      seen.add(parentId);
+      cur = byId.get(parentId);
+    }
+    return cur;
+  };
+
+  const buckets = new Map();
+  const orphans = [];
+
+  (locs || []).forEach(loc => {
+    const root = rootFor(loc);
+    const rootId = Number(root.id);
+    if (!buckets.has(rootId)) {
+      buckets.set(rootId, { root, items: [] });
+    }
+    buckets.get(rootId).items.push(loc);
+  });
+
+  const groups = [];
+  buckets.forEach(bucket => {
+    if (bucket.items.length > 1) {
+      const rootId = Number(bucket.root.id);
+      const sortedItems = bucket.items.sort((a, b) => {
+        if (Number(a.id) === rootId) return -1;
+        if (Number(b.id) === rootId) return 1;
+        return compareLocName(a, b);
+      });
+      groups.push({
+        id: rootId,
+        title: bucket.root.name || '(bez nazwy)',
+        icon: locationIcon(bucket.root.location_type),
+        category: locationCategory(bucket.root.location_type),
+        items: sortedItems,
+      });
+    } else {
+      orphans.push(...bucket.items);
+    }
+  });
+
+  groups.sort((a, b) => compareLocationText(a.title, b.title));
+  if (orphans.length) {
+    orphans.sort(compareLocName);
+    groups.push({
+      id: null,
+      title: groups.length ? 'Pozostałe miejsca' : '',
+      icon: '📍',
+      category: 'place',
+      items: orphans,
+    });
+  }
+  return {
+    groups,
+    hasHierarchy: groups.some(group => group.id !== null),
+  };
+}
+
+function renderLocationCountryBanner(locs, hasHierarchy) {
+  const host = document.getElementById('loc-country-banner');
+  if (!host) return;
+  if (!currentLocationCountry) {
+    host.innerHTML = '';
+    return;
+  }
+  const visited = locs.filter(l => locationVisitCount(l) > 0).length;
+  const withGps = locs.filter(locationHasGps).length;
+  const gpsPct = locs.length ? Math.round((withGps / locs.length) * 100) : 0;
+  const canGroup = hasHierarchy && !String(currentLocationSearch || '').trim() && currentLocationSort === 'country_name';
+  host.innerHTML = `<div class="loc-country-banner">
+    <div class="loc-country-banner-top">
+      <button type="button" class="loc-country-back" onclick="clearLocationCountrySelection()">‹ Wszystkie kraje</button>
+      ${canGroup ? `<div class="loc-group-toggle" role="group" aria-label="Układ miejsc w kraju">
+        <button type="button" class="loc-group-toggle-btn${currentLocationCountryGrouped ? ' active' : ''}" onclick="setLocationCountryGrouped(true)">Wg miast</button>
+        <button type="button" class="loc-group-toggle-btn${!currentLocationCountryGrouped ? ' active' : ''}" onclick="setLocationCountryGrouped(false)">Lista A–Z</button>
+      </div>` : ''}
+    </div>
+    <div class="loc-country-banner-main">
+      <div class="loc-country-banner-title">${escapeHtml(currentLocationCountry)}</div>
+      <div class="loc-country-banner-sub">${locs.length} ${polishPlural(locs.length, 'miejsce', 'miejsca', 'miejsc')} · ${visited} odwiedz. · ${gpsPct}% GPS</div>
+    </div>
+  </div>`;
+}
+
+function renderCountryGroupedLocations(list, groups) {
+  locationListRenderGeneration += 1;
+  list.innerHTML = `<div class="loc-city-groups">
+    ${groups.map(group => {
+      const cardsHtml = renderCardList(group.items, l => locCardHtml(l, false), {
+        className: 'card-list loc-card-grid loc-group-cards',
+      });
+      if (!group.title) return cardsHtml;
+      const openLink = group.id
+        ? `<button type="button" class="loc-city-group-open" onclick="event.preventDefault(); event.stopPropagation(); openLocation(${group.id})">Profil ›</button>`
+        : '';
+      return `<details class="loc-city-group" open>
+        <summary class="loc-city-group-head">
+          <span class="loc-city-group-icon loc-cat-${escapeAttr(group.category)}">${group.icon}</span>
+          <span class="loc-city-group-title">${escapeHtml(group.title)}</span>
+          <span class="loc-city-group-count">${group.items.length}</span>
+          ${openLink}
+        </summary>
+        ${cardsHtml}
+      </details>`;
+    }).join('')}
+  </div>`;
+  applyRestoreScroll();
+}
+
 function applyLocationFilters() {
-  const type = document.getElementById('loc-type-filter')?.value || '';
-  const country = document.getElementById('loc-country-filter')?.value || '';
-  currentLocationType = type;
-  currentLocationCountry = country;
-  savePref('locType', type);
-  savePref('locCountry', country);
+  const typeEl = document.getElementById('loc-type-filter');
+  const countryEl = document.getElementById('loc-country-filter');
+  const type = typeEl ? typeEl.value : currentLocationType;
+  const country = countryEl ? countryEl.value : currentLocationCountry;
+  currentLocationType = type || '';
+  currentLocationCountry = country || '';
+  savePref('locType', currentLocationType);
+  savePref('locCountry', currentLocationCountry);
   const quality = currentLocationQualityFilter || 'all';
   let locs = Array.isArray(allLocationsCache) ? [...allLocationsCache] : [];
   const search = String(currentLocationSearch || '').trim().toLocaleLowerCase('pl');
@@ -291,6 +641,7 @@ function applyLocationFilters() {
     locs = locs.filter(l =>
       String(l.name || '').toLocaleLowerCase('pl').includes(search)
       || String(l.country_name || '').toLocaleLowerCase('pl').includes(search)
+      || String(l.parent_name || '').toLocaleLowerCase('pl').includes(search)
     );
   }
   if (type) locs = locs.filter(l => l.location_type === type);
@@ -308,8 +659,42 @@ function applyLocationFilters() {
   } else {
     locs.sort(compareLocCountryName);
   }
+
+  const showingAtlas = shouldRenderLocationAtlas(search);
   updateLocQualityButtons();
+  updateLocationFilterBadge();
+  updateLocationModeControls(locs, showingAtlas);
   updateLocationFilterSummary(locs.length);
+
+  const list = document.getElementById('loc-list');
+  if (!list) return;
+
+  if (!locs.length) {
+    renderLocationCountryBanner([], false);
+    renderLocList([]);
+    return;
+  }
+
+  if (showingAtlas) {
+    renderLocationCountryBanner([], false);
+    locationListRenderGeneration += 1;
+    list.innerHTML = buildLocationAtlasHtml(locs);
+    applyRestoreScroll();
+    return;
+  }
+
+  if (currentLocationCountry) {
+    const hierarchy = buildCountryHierarchyGroups(locs);
+    renderLocationCountryBanner(locs, hierarchy.hasHierarchy);
+    if (hierarchy.hasHierarchy && currentLocationCountryGrouped && !search && currentLocationSort === 'country_name') {
+      renderCountryGroupedLocations(list, hierarchy.groups);
+      return;
+    }
+    renderLocList(locs);
+    return;
+  }
+
+  renderLocationCountryBanner([], false);
   renderLocList(locs);
 }
 
@@ -439,19 +824,17 @@ function renderLocationInspirationPanel(loc) {
     ? `<div class="location-inspiration-chips">
         ${collections.map(collection => `<button type="button" class="location-inspiration-chip" onclick="openLocationCollectionModal(${collection.id})">${escapeHtml(collection.name || 'Kolekcja')}</button>`).join('')}
       </div>`
-    : '<div class="location-inspiration-empty">Brak kolekcji przy tym miejscu.</div>';
+    : '';
   const collectionAction = `<button type="button" class="location-quick-action" onclick="openAddInspirationToCollectionModal(${loc.id})">Dodaj do kolekcji</button>`;
 
   if (!item) {
-    return `<div class="location-inspiration-panel empty">
+    return `<div class="location-inspiration-panel empty compact">
       <div class="location-inspiration-main">
         <div class="location-passport-label">Inspiracje</div>
-        <div class="location-inspiration-title">Nie ma go jeszcze na liście marzeń</div>
-        <div class="location-inspiration-sub">Dodaj miejsce jako pomysł na przyszłą podróż albo przypnij je do kolekcji.</div>
-        ${collectionChips}
+        ${collectionChips || '<div class="location-inspiration-empty">Poza listą marzeń</div>'}
       </div>
       <div class="location-inspiration-actions">
-        <button type="button" class="location-quick-action" onclick="addExistingLocationInspiration(${loc.id})">Dodaj do inspiracji</button>
+        <button type="button" class="location-quick-action" onclick="addExistingLocationInspiration(${loc.id})">☆ Do inspiracji</button>
         ${collectionAction}
       </div>
     </div>`;
@@ -494,7 +877,7 @@ function renderLocationChildren(loc) {
     </div>
     <div class="location-child-list">
       ${children.map(child => `<button class="location-child-row" type="button" onclick="openLocation(${child.id})">
-        <span class="location-visit-icon">${locationIcon(child.location_type)}</span>
+        <span class="location-visit-icon loc-cat-${escapeAttr(locationCategory(child.location_type))}">${locationIcon(child.location_type)}</span>
         <span class="location-child-main">
           <span class="location-visit-name">${escapeHtml(child.name || '(bez nazwy)')}</span>
           <span class="location-visit-sub">${escapeHtml(child.location_type || 'typ nieznany')} · ${locVisitSummary(child)}</span>
@@ -532,38 +915,26 @@ function renderLocationDetailProfile(loc, directVisits, childVisits) {
   const directCount = Number(loc.direct_visit_count ?? directVisits.length);
   const childCount = Number(loc.child_visit_count ?? childVisits.length);
   const childLocationCount = Number(loc.child_location_count ?? (loc.children || []).length);
-  const inspirationItem = locationDetailInspirationItem(loc);
-  return `<div class="section location-detail-card">
-    <div class="location-profile-top">
-      <div class="location-profile-icon">${locationIcon(loc.location_type)}</div>
-      <div class="location-profile-main">
-        <div class="location-profile-title">${escapeHtml(loc.name || '(bez nazwy)')}</div>
-        <div class="location-profile-sub">${escapeHtml(loc.location_type || 'typ nieznany')} · ${escapeHtml(loc.country_name || 'kraj nieznany')}</div>
-        <div class="location-detail-badges">
-          <span class="location-detail-badge">${escapeHtml(locVisitSummary(loc))}</span>
-          <span class="location-detail-badge ${hasGps ? 'ok' : 'warn'}">${hasGps ? 'GPS zapisany' : 'Bez GPS'}</span>
-          <span class="location-detail-badge ${qualityTone}">${quality.complete ? 'Kompletne' : `${quality.score}% kompletności`}</span>
-          ${inspirationItem ? `<span class="location-detail-badge inspiration">${escapeHtml(locationInspirationStatusLabel(inspirationItem.status))}</span>` : ''}
-        </div>
-      </div>
-    </div>
-    <div class="location-passport">
-      <div>
-        <div class="location-passport-label">Paszport miejsca</div>
-        <div class="location-passport-text">${escapeHtml(locationPassportText(loc))}</div>
-      </div>
-      ${locationQuickActionsHtml(loc)}
-    </div>
-    ${renderLocationInspirationPanel(loc)}
-    ${renderMetricGrid([
-      { label: 'Pierwsza wizyta', value: loc.first_visit ? fmtDate(loc.first_visit) : '—' },
-      { label: 'Ostatnia wizyta', value: loc.last_visit ? fmtDate(loc.last_visit) : '—' },
-      { label: 'Podróże', value: totalVisits || 0 },
+  const hasChildrenMetrics = childLocationCount > 0 || childCount > 0;
+  const metrics = [
+    { label: 'Pierwsza wizyta', value: loc.first_visit ? fmtDate(loc.first_visit) : '—' },
+    { label: 'Ostatnia wizyta', value: loc.last_visit ? fmtDate(loc.last_visit) : '—' },
+    { label: 'Podróże', value: totalVisits || 0 },
+  ];
+  if (hasChildrenMetrics) {
+    metrics.push(
       { label: 'Bezpośrednie', value: directCount || 0 },
       { label: 'Przez podrzędne', value: childCount || 0 },
       { label: 'Miejsca podrzędne', value: childLocationCount || 0 },
-    ], {
-      className: 'location-metrics-grid',
+    );
+  }
+  return `<div class="section location-detail-card">
+    ${loc.address || loc.notes ? `<div class="location-story-block">
+      ${loc.address ? `<div class="location-meta-item wide location-meta-lead"><span>O miejscu</span>${renderLocationExpandableText(loc.address)}</div>` : ''}
+      ${loc.notes ? `<div class="location-meta-item wide"><span>Notatki</span>${renderLocationExpandableText(loc.notes, 'notes-text')}</div>` : ''}
+    </div>` : ''}
+    ${renderMetricGrid(metrics, {
+      className: `location-metrics-grid${hasChildrenMetrics ? '' : ' compact'}`,
       itemClass: 'location-metric',
       valueClass: 'location-metric-value',
       labelClass: 'location-metric-label',
@@ -574,13 +945,22 @@ function renderLocationDetailProfile(loc, directVisits, childVisits) {
         <span>Region / miasto</span>
         <button type="button" class="location-meta-link" onclick="openLocation(${loc.parent_location_id})">${escapeHtml(loc.parent_name)}</button>
       </div>` : ''}
-      ${loc.address ? `<div class="location-meta-item wide"><span>Opis / adres</span>${renderLocationExpandableText(loc.address)}</div>` : ''}
-      <div class="location-meta-item wide">
-        <span>Współrzędne GPS</span>
+      <div class="location-meta-item${loc.parent_name ? '' : ' wide'}">
+        <span>Współrzędne GPS · ${hasGps ? 'GPS zapisany' : 'Bez GPS'}</span>
         <strong class="mono-detail">${escapeHtml(gpsText)}${hasGps ? ` <a class="text-link" href="${mapsHref}" target="_blank" rel="noopener">Google Maps</a>` : ''}</strong>
       </div>
-      ${loc.notes ? `<div class="location-meta-item wide"><span>Notatki</span>${renderLocationExpandableText(loc.notes, 'notes-text')}</div>` : ''}
     </div>
+    <div class="location-passport">
+      <div>
+        <div class="location-passport-head">
+          <span class="location-passport-label">Paszport miejsca</span>
+          <span class="location-detail-badge ${qualityTone}">${quality.complete ? 'Kompletne' : `${quality.score}% kompletności`}</span>
+        </div>
+        <div class="location-passport-text">${escapeHtml(locationPassportText(loc))}</div>
+      </div>
+      ${locationQuickActionsHtml(loc)}
+    </div>
+    ${renderLocationInspirationPanel(loc)}
   </div>`;
 }
 
@@ -612,18 +992,28 @@ function renderLocationVisitSection(title, visits, icon, child = false) {
 }
 
 function locCardHtml(l, showCountry = false) {
-  const type = escapeHtml(l.location_type || '');
-  const parent = l.parent_name ? ` · ${escapeHtml(l.parent_name)}` : '';
-  const country = showCountry ? `${escapeHtml(l.country_name || '')} · ` : '';
+  const category = locationCategory(l.location_type);
+  const visits = locationVisitCount(l);
+  const metaParts = [
+    showCountry ? l.country_name : '',
+    l.location_type || '',
+    l.parent_name || '',
+    visits > 0 && l.last_visit ? fmtDate(l.last_visit) : '',
+  ].filter(Boolean);
+  const visitPill = visits > 0
+    ? `<span class="loc-visit-pill visited">${visits}×</span>`
+    : '<span class="loc-visit-pill unvisited">nowe</span>';
   const gpsBadge = locationHasGps(l) ? '' : renderBadge('bez GPS', { tone: 'orange' });
   return renderEntityCard({
+    className: `card loc-card${visits === 0 ? ' loc-card-unvisited' : ''}`,
     onclick: `openLocation(${l.id})`,
     iconHtml: locationIcon(l.location_type),
-    iconStyle: 'background:var(--blue-light)',
+    iconClass: `card-icon loc-cat-${category}`,
     title: l.name || '(bez nazwy)',
+    titleActionHtml: visitPill,
+    titleRowClass: 'loc-card-title-row',
     subtitles: [
-      { html: `${country}${type}${parent}` },
-      locVisitSummary(l),
+      metaParts.length ? { text: metaParts.join(' · '), className: 'card-subtitle loc-card-meta-line' } : '',
       l.address ? { text: l.address, className: 'card-subtitle location-card-description' } : '',
     ],
     metaHtml: gpsBadge ? `<div class="card-meta">${gpsBadge}</div>` : '',
@@ -632,14 +1022,14 @@ function locCardHtml(l, showCountry = false) {
 }
 
 function locationCardBatches(locs, batchSize = 60) {
-  if (currentLocationSort !== 'country_name') {
+  if (currentLocationSort !== 'country_name' || currentLocationCountry) {
     const batches = [];
     for (let i = 0; i < locs.length; i += batchSize) {
       batches.push(renderCardList(
         locs.slice(i, i + batchSize),
-        l => locCardHtml(l, true),
+        l => locCardHtml(l, !currentLocationCountry),
         {
-          className: `card-list progressive-card-list${batches.length === 0 ? ' animate-card-list' : ''}`,
+          className: `card-list loc-card-grid progressive-card-list${batches.length === 0 ? ' animate-card-list' : ''}`,
         },
       ));
     }
@@ -655,13 +1045,13 @@ function locationCardBatches(locs, batchSize = 60) {
   Object.entries(grouped).forEach(([country, items]) => {
     for (let i = 0; i < items.length; i += batchSize) {
       const header = i === 0
-        ? `<div class="country-header">${escapeHtml(country)}</div>`
+        ? `<button type="button" class="country-header country-header-btn" onclick="openLocationAtlasCountry('${jsStringArg(country)}')"><span>${escapeHtml(country)}</span><span class="country-header-count">${items.length}</span></button>`
         : '';
       batches.push(header + renderCardList(
         items.slice(i, i + batchSize),
         l => locCardHtml(l),
         {
-          className: `card-list compact-card-list progressive-card-list${batches.length === 0 ? ' animate-card-list' : ''}`,
+          className: `card-list loc-card-grid compact-card-list progressive-card-list${batches.length === 0 ? ' animate-card-list' : ''}`,
         },
       ));
     }
@@ -707,7 +1097,7 @@ function renderLocList(locs) {
     locationListRenderGeneration += 1;
     const hasFilter = locationFilterActiveLabels().length > 0;
     list.innerHTML = hasFilter
-      ? emptyState({ icon: '🔍', title: 'Brak wyników', message: 'Spróbuj innego zapytania albo wyczyść filtry.' })
+      ? emptyState({ icon: '🔍', title: 'Brak wyników', message: 'Spróbuj innego zapytania albo wyczyść filtry.', ctaLabel: 'Wyczyść filtry', ctaOnclick: 'resetLocationFilters()' })
       : emptyState({ icon: '📍', title: 'Brak miejsc', message: 'Dodaj pierwsze miejsce do swojej kolekcji podróży.', ctaLabel: '＋ Nowe miejsce', ctaOnclick: 'openNewLocationModal()' });
     applyRestoreScroll();
     return;
@@ -741,15 +1131,33 @@ async function openLocation(id, options = {}) {
   const directVisits = Array.isArray(loc.visits) ? loc.visits : [];
   const childVisits = Array.isArray(loc.child_visits) ? loc.child_visits : [];
   const historyVisits = locationHistoryVisits(directVisits, childVisits);
+  const hasGps = locationHasGps(loc);
+  const inspirationItem = locationDetailInspirationItem(loc);
   window._currentLocationDetail = loc;
   const backButton = hasTravelMapReturnContext()
     ? '<button class="back-btn" onclick="returnToTravelMap()">‹ Trasa na mapie</button>'
     : `<button class="back-btn" onclick="navigateBackOr('locations')">‹ ${escapeHtml(previousRouteBackLabel('locations'))}</button>`;
   view.innerHTML = `
-    <div class="detail-header">
-      ${backButton}
-      <div class="detail-title">${escapeHtml(loc.name)}</div>
-      <div class="detail-sub">${escapeHtml(loc.location_type)} · ${escapeHtml(loc.country_name)}</div>
+    <div class="detail-header-gradient location-detail-hero" style="background:${locationTypeGradient(loc.location_type)}">
+      <div class="travel-detail-hero-inner">
+        ${backButton}
+        <div class="travel-hero-top">
+          <div class="travel-hero-kicker">
+            <span>${locationIcon(loc.location_type)} ${escapeHtml(loc.location_type || 'miejsce')} · ${escapeHtml(loc.country_name || '')}</span>
+            ${loc.parent_name ? `<button type="button" class="location-hero-parent" onclick="openLocation(${loc.parent_location_id})">↳ ${escapeHtml(loc.parent_name)}</button>` : ''}
+          </div>
+          <div class="location-hero-actions">
+            ${hasGps ? `<button class="travel-hero-edit" type="button" onclick="showTravelOnMap([${loc.id}])" title="Pokaż na mapie">🗺 Mapa</button>` : ''}
+            <button class="travel-hero-edit" type="button" onclick="openEditLocationModal(${loc.id})" title="Edytuj miejsce">✎ Edytuj</button>
+          </div>
+        </div>
+        <div class="detail-title">${escapeHtml(loc.name)}</div>
+        <div class="location-hero-chips">
+          <span class="travel-status-chip">${escapeHtml(locVisitSummary(loc))}</span>
+          <span class="travel-status-chip ${hasGps ? 'done' : 'todo'}">${hasGps ? 'GPS zapisany' : 'Bez GPS'}</span>
+          ${inspirationItem ? `<span class="travel-status-chip">☆ ${escapeHtml(locationInspirationStatusLabel(inspirationItem.status))}</span>` : ''}
+        </div>
+      </div>
     </div>
     <div class="detail-body">
       ${renderLocationDetailProfile(loc, directVisits, childVisits)}
@@ -757,8 +1165,7 @@ async function openLocation(id, options = {}) {
       ${renderLocationVisitSection('Historia wizyt', historyVisits, '✈️')}
       <button class="delete-btn" onclick="confirmDeleteLocation(${loc.id})">🗑 Usuń miejsce</button>
       <div style="height:12px"></div>
-    </div>
-    <button class="fab" onclick="openEditLocationModal(${loc.id})">✎</button>`;
+    </div>`;
 }
 
 async function confirmDeleteLocation(id) {

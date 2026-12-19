@@ -346,6 +346,60 @@ function locationIcon(t) {
   return LOCATION_TYPE_ICONS[key] || '📍';
 }
 
+const LOCATION_TYPE_CATEGORIES = {
+  'wyspa': 'nature',
+  'półwysep': 'nature',
+  'plaża': 'nature',
+  'jezioro': 'nature',
+  'rzeka': 'nature',
+  'wodospad': 'nature',
+  'góra': 'nature',
+  'pasmo górskie': 'nature',
+  'park miejski': 'nature',
+  'park narodowy': 'nature',
+  'rezerwat przyrody': 'nature',
+  'uzdrowisko': 'nature',
+  'restauracja': 'food',
+  'kawiarnia': 'food',
+  'bistro': 'food',
+  'winnica': 'food',
+  'targ': 'food',
+  'sklep spożywczy': 'food',
+  'atrakcja turystyczna': 'culture',
+  'muzeum': 'culture',
+  'świątynia': 'culture',
+  'zamek': 'culture',
+  'mauzoleum': 'culture',
+  'pomnik': 'culture',
+  'teatr': 'culture',
+  'cmentarz': 'culture',
+  'hotel': 'transit',
+  'apartament': 'transit',
+  'lotnisko': 'transit',
+  'dworzec kolejowy': 'transit',
+  'stacja metra': 'transit',
+  'stacja benzynowa': 'transit',
+  'granica': 'transit',
+  'trójstyk': 'transit',
+};
+
+const LOCATION_CATEGORY_GRADIENTS = {
+  nature: 'linear-gradient(135deg,#0d9488,#065f46)',
+  food: 'linear-gradient(135deg,#ea580c,#9a3412)',
+  culture: 'linear-gradient(135deg,#7c3aed,#4c1d95)',
+  transit: 'linear-gradient(135deg,#475569,#1e293b)',
+  place: 'linear-gradient(135deg,#1a6fdb,#1e3a8a)',
+};
+
+function locationCategory(t) {
+  const key = String(t || '').trim().toLowerCase();
+  return LOCATION_TYPE_CATEGORIES[key] || 'place';
+}
+
+function locationTypeGradient(t) {
+  return LOCATION_CATEGORY_GRADIENTS[locationCategory(t)] || LOCATION_CATEGORY_GRADIENTS.place;
+}
+
 function stars(r) {
   if (!r) return '';
   const n = parseFloat(r);

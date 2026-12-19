@@ -2277,4 +2277,90 @@ function createIsolatedContext(scriptPaths) {
   assert.match(mounted.innerHTML, /Testowy arkusz/, 'mountSheetModal renders escaped title');
 }
 
+// Etap A: Locations Atlas, category styling, hierarchy grouping, parent search, and redesigned detail profile
+{
+  const locCtx = createIsolatedContext([utilsPath, componentsPath, mapPath, locationsPath, locationInspirationsPath]);
+  assert.equal(locCtx.locationCategory('plaża'), 'nature', 'beach maps to nature category');
+  assert.equal(locCtx.locationCategory('restauracja'), 'food', 'restaurant maps to food category');
+  assert.equal(locCtx.locationCategory('świątynia'), 'culture', 'temple maps to culture category');
+  assert.equal(locCtx.locationCategory('lotnisko'), 'transit', 'airport maps to transit category');
+  assert.equal(locCtx.locationCategory('miasto'), 'place', 'city maps to default place category');
+  assert.match(locCtx.locationTypeGradient('restauracja'), /linear-gradient/, 'category gradient returns valid CSS gradient');
+
+  const sampleLocs = [
+    { id: 1, name: 'Pekin', country_name: 'Chiny', location_type: 'miasto', parent_location_id: null, parent_name: null, visit_count: 1, last_visit: '2011-04-22', latitude: 39.9, longitude: 116.4 },
+    { id: 2, name: 'Letni Pałac', country_name: 'Chiny', location_type: 'atrakcja turystyczna', parent_location_id: 1, parent_name: 'Pekin', visit_count: 1, last_visit: '2011-04-22', latitude: 39.99, longitude: 116.27 },
+    { id: 3, name: 'Długa Galeria', country_name: 'Chiny', location_type: 'atrakcja turystyczna', parent_location_id: 2, parent_name: 'Letni Pałac', visit_count: 1, last_visit: '2011-04-22', latitude: 39.99, longitude: 116.27 },
+    { id: 4, name: 'Ao Nang', country_name: 'Tajlandia', location_type: 'miasto', parent_location_id: null, parent_name: null, visit_count: 0, last_visit: null, latitude: null, longitude: null },
+  ];
+
+  const atlasHtml = locCtx.buildLocationAtlasHtml(sampleLocs);
+  assert.match(atlasHtml, /atlas-country-grid/, 'Atlas renders country grid');
+  assert.match(atlasHtml, /Chiny/, 'Atlas lists country names');
+  assert.match(atlasHtml, /openLocationAtlasCountry\('Chiny'\)/, 'Atlas cards open selected country');
+  assert.ok(atlasHtml.indexOf('Chiny') < atlasHtml.indexOf('Tajlandia'), 'default Atlas order sorts by location count desc');
+
+  const grouped = locCtx.buildCountryHierarchyGroups(sampleLocs.filter(l => l.country_name === 'Chiny'));
+  assert.equal(grouped.hasHierarchy, true, 'country hierarchy detects nested parent-child places');
+  assert.equal(grouped.groups.length, 1, 'grandchild rolls up under its root city group');
+  assert.equal(grouped.groups[0].title, 'Pekin');
+  assert.equal(grouped.groups[0].items.length, 3);
+
+  const foodCard = locCtx.locCardHtml({
+    id: 5,
+    name: 'Deyuelou Restaurant',
+    country_name: 'Chiny',
+    location_type: 'restauracja',
+    parent_name: 'Suzhou',
+    visit_count: 2,
+    last_visit: '2011-04-29',
+    latitude: 31.3,
+    longitude: 120.6,
+  });
+  assert.match(foodCard, /loc-cat-food/, 'location card applies category color tone class');
+  assert.match(foodCard, /loc-visit-pill visited">2×/, 'location card displays visit count pill');
+
+  const leafProfileHtml = locCtx.renderLocationDetailProfile({
+    id: 5,
+    name: 'Deyuelou Restaurant',
+    country_name: 'Chiny',
+    location_type: 'restauracja',
+    visit_count: 1,
+    direct_visit_count: 1,
+    child_visit_count: 0,
+    child_location_count: 0,
+    first_visit: '2011-04-29',
+    last_visit: '2011-04-29',
+    latitude: 31.3,
+    longitude: 120.6,
+    address: 'Tradycyjna restauracja w Suzhou.',
+    quality: { complete: true, score: 100, missing: [], missing_keys: [] },
+  }, [{ id: 32 }], []);
+  assert.doesNotMatch(leafProfileHtml, /Przez podrzędne/, 'leaf location hides zero child-visit metrics');
+  assert.match(leafProfileHtml, /location-metrics-grid compact/, 'leaf location uses compact metric grid');
+
+  const detailView = elementStub();
+  locCtx.document.getElementById = id => (id === 'view' ? detailView : null);
+  locCtx.api = async () => ({
+    id: 5,
+    name: 'Deyuelou Restaurant',
+    country_name: 'Chiny',
+    location_type: 'restauracja',
+    parent_location_id: 1,
+    parent_name: 'Suzhou',
+    latitude: 31.3,
+    longitude: 120.6,
+    visit_count: 1,
+    visits: [],
+    child_visits: [],
+    children: [],
+    quality: { complete: true, score: 100, missing: [], missing_keys: [] },
+  });
+  vm.runInContext('currentTab = "locationDetail"', locCtx);
+  await locCtx.openLocation(5, { fromRouter: true });
+  assert.match(detailView.innerHTML, /location-detail-hero/, 'location detail uses category gradient hero');
+  assert.match(detailView.innerHTML, /showTravelOnMap\(\[5\]\)/, 'location detail with GPS exposes map shortcut');
+  assert.equal(count(detailView.innerHTML, 'Deyuelou Restaurant'), 1, 'location detail renders the place title once without duplication');
+}
+
 console.log('JS smoke tests passed');
