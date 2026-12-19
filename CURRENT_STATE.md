@@ -5,6 +5,395 @@ Krotki stan projektu dla nowych sesji. Szczegoly historyczne zostaja w
 
 ## Where We Are
 
+- 2026-09-14: na prosbe uzytkownika zapisano w BACKLOG.md potrzebe
+  uzupelniania dowolnych podrozy i miejsc offline (samolot/pociag).
+  Temat PARKING; zakres i technologia nie sa zatwierdzone. Nie rozpoczynac
+  realizacji do powrotu uzytkownika do tematu.
+
+- 2026-12-19: wdrożono na produkcję **Etap C** (domknięcie całego pakietu
+  przebudowy UI `Miejsca` + `Statystyki`) w commicie `d66b7b9` (`Redesign
+  Countries, Participants, Quality and Costs stats sections`):
+  - `Kraje i miejsca`: jeden interaktywny ranking `Top krajów` z przełącznikiem
+    `Dni` / `Podróże` / `Miejsca` i klikalnymi wierszami do `Miejsc`, klikalne
+    `Top miast i wysp`, nowa karta `Kategorie miejsc` z kolorowymi paskami
+    kategorii, klikalne chipsy w `Kraje w [rok]` oraz odchudzona `Historia
+    krajów` bez duplikatów (ciekawostki/przerwy zwinięte w `country-history-more`).
+  - `Uczestnicy`: nowe karty `Styl podróżowania` (donut Solo / We dwoje /
+    Grupowe + średnia i klikalna największa ekipa), `Według relacji` oraz
+    wzbogacony ranking osób z awatarem inicjałów, relacją, średnią oceną
+    wspólnych podróży i datą ostatniej wspólnej podróży.
+  - `Jakość danych`: dwuczęściowe „Zdrowie bazy” — obok `Podróży` dodano kartę
+    `Miejsca` (`_location_data_quality()` z % kompletności, kolorowymi paskami
+    braków linkującymi bezpośrednio do przefiltrowanego `#/locations/todo` i
+    przyciskiem `Lista miejsc`).
+  - `Koszty`: badge pokrycia kosztami (`X z Y podróży`), kompaktowe etykiety na
+    osi słupków (`12,5k`) z podglądem pełnej kwoty po dotknięciu słupka oraz
+    nowa karta `Koszty według celu` (per waluta, ze średnią i kosztem/dzień).
+  - Weryfikacja: `node --check`, `node tools/smoke_js.mjs` (z asercjami Etapu C),
+    `ruff check`, `unittest` 88/88 (11 skipów), `git diff --check`. GitHub
+    Actions zielone (`runs/50520628759`), `/healthz` potwierdziło build
+    `d66b7b9`, `smoke_prod.py` przeszedł 12/12 OK, a serwowane `stats.js` i
+    `app.css` zawierają nowy kod.
+
+- 2026-12-19: wdrożono na produkcję **Etap B** przebudowy Dashboardu
+  (`Statystyki -> Podsumowanie` i `Rocznik`) w commicie `e16601d` (`Enhance
+  stats overview and yearbook with trends, seasonality and covers`):
+  - `Podsumowanie`: nowy wykres słupkowy `Podróże w latach` (przełącznik `Dni`
+    / `Podróże`, wyróżnienie rekordu i klikalne słupki filtrujące rok),
+    histogram `Rozkład ocen`, interaktywna heatmapa (tapnięcie miesiąca
+    pokazuje szczegóły i skrót do roku) z panelem sezonowości (ulubione
+    miesiące + 4 pory roku), klikalna karta `Kompletność opisów` z paskiem %,
+    oraz filtrowanie `Hall of Fame` po wybranym roku ze zwinięciem 2 pobocznych
+    rekordów ciągłości (`hof-more`).
+  - `Rocznik`: zdjęty limit 12 lat (widoczne wszystkie lata historii, w tym
+    2011/2013), zwijane okładki starszych roczników (najnowszy otwarty) z
+    przyciskami `Rozwiń wszystkie`/`Zwiń starsze`, dodatkowe metryki (miejsca,
+    loty, wydatki roku), sekcja `Towarzysze roku`, klikalne chipsy krajów
+    otwierające dany kraj w `Miejscach` oraz rozwijana pełna lista podróży
+    powyżej 6.
+  - Weryfikacja: `node --check`, `node tools/smoke_js.mjs` (z asercjami Etapu B),
+    `ruff check`, `unittest` 88/88 (11 skipów), `git diff --check`. GitHub
+    Actions zielone (`runs/50519358788`), `/healthz` potwierdziło build
+    `e16601d`, `smoke_prod.py` przeszedł 12/12 OK, a serwowane `stats.js`,
+    `stats_yearbook.js` i `app.css` zawierają nowy kod. Kolejny zatwierdzony
+    etap: Etap C (`Kraje i miejsca`, `Uczestnicy`, `Jakość danych`, `Koszty`).
+
+- 2026-12-19: wdrożono na produkcję **Etap A** przebudowy wyglądu zakładki
+  `Miejsca` w commicie `af124b3` (`Redesign Locations tab with country Atlas,
+  grouping and category hero`): odchudzony sticky nagłówek z licznikiem miejsc
+  i rozwijanym panelem filtrów (`Filtry`), przełącznik trybu `Kraje` (Atlas
+  krajów z sortowaniem `Wg liczby`/`A–Z`, ikonami typów, głównymi miastami i
+  paskiem odwiedzeń) vs `Lista`, widok wybranego kraju z grupowaniem po
+  miastach/regionach nadrzędnych (`Wg miast`/`Lista A–Z`), wyszukiwanie także
+  po `parent_name`, kolorystyka ikon 5 rodzin kategorii (`locationCategory` /
+  `locationTypeGradient`), 2-kolumnowa siatka kart na desktopie oraz gradientowy
+  hero profilu miejsca z opisem na górze, przyciskiem `Mapa` (przy GPS) i bez
+  duplikowania nazwy oraz zerowych metryk podrzędnych. Weryfikacja: `node
+  --check`, `node tools/smoke_js.mjs` (z nowymi asercjami Etapu A), `ruff check`,
+  `unittest` 88/88 (11 skipów), `git diff --check`. GitHub Actions zielone
+  (`runs/50517536917`), produkcja `/healthz` potwierdziła build `af124b3`,
+  `smoke_prod.py` przeszedł 12/12 OK, a serwowane `locations.js`, `utils.js` i
+  `app.css` zawierają zmiany. Kolejne zatwierdzone etapy: Etap B (`Podsumowanie`
+  + `Rocznik` w Statystykach) i Etap C (pozostałe zakładki Statystyk).
+
+- 2026-12-19: utworzono roboczy backlog wycieczek w `TRAVELS_BACKLOG.md` do
+  sledzenia postepu uzupelniania podrozy w bazie Neon (29 niekompletnych
+  podrozy juz obecnych w bazie: 10 z 0 miejsc, 9 z 1-5 miejscami, 10 w trakcie
+  + 49 podrozy podyktowanych z pamieci spoza bazy, uporzadkowanych wg regionow
+  i delegacji). W bazie Neon odhaczono podroz `#9` (`Z Pudelkami u dziewczyn w
+  Hiszpanii i nie tylko`, `2013-07-20`–`2013-08-02`) jako niekompletna
+  (`is_description_complete = FALSE`; backup w katalogu scratch sesji). Brak
+  zmian kodu aplikacji; `TRAVELS_BACKLOG.md` i `CURRENT_STATE.md` lokalnie bez
+  commita.
+
+- 2026-12-18: wykonano druga runde poprawy jakosci danych miejsc w bazie Neon
+  (pula 50 miejsc o najwiekszej liczbie brakow — wszystkie 18 rekordow z 3
+  brakami w aplikacji + 32 z brakami `GPS + address`, z akceptacja kazdej z 5
+  paczek po 10 przez uzytkownika): zaktualizowano 44 rekordy (dwuakapitowe opisy
+  w `address`, ustrukturyzowane metryczki w `notes` z zachowaniem wpisow
+  Revolut/Booking, 36 nowych zweryfikowanych WGS-84 GPS) oraz dodano nowe miasto
+  `St. Julian's` (`906`, Malta):
+  - Porzadki hierarchii, scalenia, nazwy i typy: scalono duplikat `MEININGER
+    Hotel Berlin` (`518`, soft-delete) z `MEININGER Hotel Berlin Tiergarten`
+    (`686`, zachowana nazwa, scalone notatki Booking + Revolut, pelny opis i GPS
+    `52.52677, 13.34361`); przepieto `Gululu Restaurant` (`505`) pod nowe
+    `St. Julian's` (`906`), `Nostra Cucina` (`642`) pod `Marina Bay Sands`
+    (`643`), `Reval Café` (`595`) z `Tallin` pod `Tartu` (`241`) oraz `Laie
+    Llibreria (Museo Picasso Málaga)` (`571`, doprecyzowana nazwa) pod `Museo
+    Picasso Malaga` (`755`); skrocono nazwy `Vfi Goodcaf Oy Cafe Java` -> `Cafe
+    Java` (`590`) i `Budare Venezuelan Food .s` -> `Budare Venezuelan Food`
+    (`568`); zmieniono typy dla `Kanuti Ramen Bar` (`596`), `Bar Recreo` (`543`)
+    i `Agustín & Company Bar de Tapas` (`573`) na `restauracja` oraz `Heladería
+    Vitin` (`529`) na `kawiarnia`; `Kanto STHLM` (`624`) zapisano z GPS
+    festiwalu `Streetfoodfestivalen Stockholm` (`59.30920, 18.09901`).
+  - Swiadomie pominieto nietkniete 6 niejednoznacznych rekordow do pozniejszej
+    weryfikacji: `Cala Venezia` (`420`), `Portopizza` (`600`), `Wine Art
+    Gallery` (`548`), `Cafe Bar Madrid Barajas` (`546`), `Restaurante Madina`
+    (`566`) i `Alphabet City Food S.` (`580`).
+  - Stan aktywnych lokalizacji (880) po akcji: 579 w pelni kompletnych
+    merytorycznie (65,8%, wzrost z 534 / 60,7%), juz tylko 2 rekordy z 3 brakami
+    w aplikacji (`420`, `600`; spadek z 18), 1 z 3 brakami merytorycznymi
+    (`420`), 120 z 2 brakami, 180 z 1 brakiem; braki per pole: `GPS` 72 (spadek
+    ze 108), `address` 208 (z 252), `notes` 143 (ze 152). Backupy 5 paczek
+    zapisane jako JSON w katalogu scratch sesji; `CURRENT_STATE.md`
+    zaktualizowany lokalnie bez commita (brak zmian kodu aplikacji).
+
+- 2026-12-18: w bazie Neon domknieto weryfikacje i uzupelnianie calej podrozy
+  `Cesarskie Chiny z Eco Travel` (`#32`) — dni 27.04–02.05.2011 (Nankin, Wuxi,
+  Suzhou, Luzhi, Szanghaj; lacznie w `#32`: 76/76 miejsc z kompletnym WGS-84
+  GPS, `address` i `notes` — 0 brakow) wraz z identyfikacja hoteli, restauracji
+  i deptaku ze zdjec wyslanych na Gmail (3 wykorzystane maile przeniesiono do
+  Kosza na prosbe uzytkownika):
+  - 27.04 (Nankin): zaktualizowano 4 istniejace miejsca: `Nanjing` (`102`,
+    wzbogacony opis i pelne `notes` z `GPS`), `Most na rzece Jangcy` (`103`,
+    dwuakapitowy opis, pelne `notes` zamiast `NULL`, WGS-84 OSM `32.11561,
+    118.73852`), `Stare Miasto w Nankinie` (`105`, zmiana nazwy z `Stare Miasto`,
+    zmiana typu na `dzielnica` `13`, dwuakapitowy opis Fuzimiao–Qinhuai, pelne
+    `notes`, WGS-84 OSM `32.02164, 118.78378`) oraz `Swiatynia Konfucjusza`
+    (`104`, przepiecie hierarchii pod `105`, dwuakapitowy opis i pelne `notes`,
+    WGS-84 OSM `32.02282, 118.78354`). Dodano 3 nowe miejsca pod `Nanjing` (`102`)
+    i podpieto je do podrozy `#32` (`visit_order` 1–8): `Nanjing Railway Station`
+    (`897`, `南京站`, `dworzec kolejowy` `45`, WGS-84 `32.08906, 118.79141`,
+    `tl_id=820`, `2011-04-27`), `Jiangsu New Century Hotel` (`898`,
+    `江苏新世纪大酒店`, `hotel` `5`, Longpan Road 133, WGS-84 `32.085, 118.796`,
+    `tl_id=821`, `2011-04-27`–`2011-04-28`) oraz `Fuyixiang Restaurant` (`899`,
+    `香港福亿祥酒楼 · 风雅秦淮店`, `restauracja` `4`, Wudingmen Park North Park,
+    WGS-84 `32.01812, 118.7917`, `tl_id=822`, `2011-04-27`).
+  - 28.04 (Nankin -> Wuxi -> Suzhou): zaktualizowano 5 istniejacych miejsc:
+    `Mauzoleum Dr. Sun Jat-Sena` (`106`, korekta GPS ~620 m na WGS-84 OSM
+    `32.06018, 118.84854`, dwuakapitowy opis i pelne `notes` zamiast `NULL`),
+    `Wuxi` (`107`, wzbogacony opis i pelne `notes`, GPS bez zmian), `Jezioro Tai`
+    (`108`, dwuakapitowy opis i pelne `notes` zamiast `NULL`), `Ogrod Li` (`109`,
+    dwuakapitowy opis i pelne `notes` zamiast `NULL`, GPS OSM bez zmian) oraz
+    `Suzhou` (`110`, wzbogacony opis i pelne `notes`, GPS bez zmian). Ze zdjecia
+    z Gmaila zidentyfikowano i dodano `Suzhou Central Hotel` (`900`,
+    `苏州中心大酒店`, `hotel` `5`, pod `Suzhou` `110`, No. 100 Daoqian Street,
+    WGS-84 OSM `31.30433, 120.61394`, podpiety do `#32` `tl_id=823` na
+    `2011-04-28`–`2011-04-30`), a takze uporzadkowano `visit_order` 1–6 dnia
+    28.04 (`Mauzoleum -> Wuxi -> Jezioro Tai -> Ogrod Li -> Suzhou -> hotel`).
+  - 29.04 (Suzhou): zaktualizowano `Ogrod Mistrza Sieci` (`111`, wzbogacony opis
+    i pelne `notes`, GPS OSM bez zmian) oraz `Ogrod Pokornego Zarzadcy` (`112`,
+    dwuakapitowy opis i pelne `notes` zamiast `NULL`, GPS OSM bez zmian). Dodano
+    4 nowe miejsca pod `Suzhou` (`110`) i podpieto je do `#32` na `2011-04-29`
+    (`visit_order` 3–6): `Instytut Haftu w Suzhou` (`901`, `苏州刺绣研究所`,
+    `muzeum` `23`, Jingde Road 272 / Huanxiu Villa, WGS-84 `31.31312,
+    120.60901`, `tl_id=824`), `Suzhou No. 1 Silk Factory` (`902`, `苏州第一丝厂`,
+    `atrakcja turystyczna` `6`, Nanmen Road 94, WGS-84 `31.28831, 120.62511`,
+    `tl_id=825`), `Deyuelou Restaurant` (`903`, `得月楼`, `restauracja` `4`,
+    Taijian Lane 43 — urodzinowa kolacja Hani ze zdjec, WGS-84 `31.31257,
+    120.62084`, `tl_id=826`) oraz `Guanqian Street` (`904`, `观前街`, `ulica`
+    `41`, z Taijian Lane i Matro, WGS-84 `31.31322, 120.62054`, `tl_id=827`).
+  - 30.04 (Luzhi -> Szanghaj): zaktualizowano 6 istniejacych miejsc: `Luzhi`
+    (`113`, korekta GPS ~850 m na stare wodne miasteczko OSM `31.27078,
+    120.8671`, dwuakapitowy opis i pelne `notes` zamiast `NULL`), `Kanaly Luzhi`
+    (`114`, korekta GPS na serce kanalow/mostow OSM `31.27181, 120.87078`,
+    dwuakapitowy opis i pelne `notes` zamiast `NULL`), `Szanghaj` (`115`,
+    dwuakapitowy opis i uzupelnienie `Region:`/`GPS:` w `notes`, GPS OSM bez
+    zmian), `Plac Miejski` (`116`, korekta GCJ-02 -> WGS-84 OSM `31.23031,
+    121.47101`, dwuakapitowy opis z Muzeum Szanghajskim i Teatrem Wielkim oraz
+    pelne `notes`), `Bund` (`117`, dwuakapitowy opis i pelne `notes`, GPS OSM
+    bez zmian) oraz `Nanjing Road` (`118`, zmiana typu z `atrakcja turystyczna`
+    na `ulica` `41`, korekta blednego GPS znad rzeki Huangpu na deptak East
+    Nanjing Road OSM `31.23767, 121.47453`, dwuakapitowy opis i pelne `notes`).
+    Kolejnosc dnia 30.04 (`1–6`) byla juz poprawna chronologicznie.
+  - 01–02.05 (Szanghaj -> wylot): zaktualizowano `Perla Orientu` (`119`,
+    korekta GCJ-02 -> WGS-84 OSM `31.24195, 121.49526`, dwuakapitowy opis i
+    pelne `notes` zamiast pustego stringa), `Stare Miasto w Szanghaju` (`120`,
+    zmiana nazwy z `Stare Miasto`, dwuakapitowy opis i pelne `notes` zamiast
+    `NULL`, GPS OSM bez zmian) oraz `Maglev` (`121`, rozbudowany opis z
+    `431 km/h` i pelne `notes`). Dodano i podpieto do `#32` `Shanghai Pudong
+    International Airport` (`905`, `上海浦东国际机场`, IATA `PVG`, `lotnisko`
+    `39`, pod `Szanghaj` `115`, WGS-84 OSM `31.14274, 121.80411`, `tl_id=828`,
+    `2011-05-02`, `visit_order=2`). Tranzytowego Szeremietiewa (Moskwa/Rosja)
+    celowo nie dodawano, zeby nie znieksztalcac statystyk odwiedzonych krajow;
+    pomysl flagi `is_transit` dla przesiadek zapisano w `BACKLOG.md` (PARKING).
+    Backupy i raporty JSON w katalogu scratch sesji.
+
+- 2026-12-17: domknieto dodawanie brakujacych miejsc i utworzono szablon
+  podrozy `Wietnam, Kambodża i Tajlandia` (`#66`) w bazie Neon:
+  - Dodano 12 brakujacych miejsc (`#885`–`#896`) dla koncowych dni 24–26.01.2013:
+    24.01 (rejs Phi Phi + kolacja w Ao Nang): `Park Narodowy Hat Noppharat
+    Thara–Mu Ko Phi Phi` (`885`, pod `Krabi` `853`), `Wyspy Phi Phi (Koh Phi
+    Phi)` (`886`), `Koh Phai (Bamboo Island)` (`887`), `Koh Phi Phi Leh`
+    (`888`), `Zatoka Pileh (Pileh Lagoon)` (`889`), `Grota Wikinga (Viking
+    Cave)` (`890`), `Plaża Maya (Maya Bay)` (`891`, z wpisem o `Protection Unit
+    5 / PP.5`), `Koh Phi Phi Don` (`892`), `Zatoka Małp (Monkey Beach)` (`893`),
+    `Tandoori Nights Bar & Dining` (`894`, pod `Ao Nang` `854`); 25–26.01 (bez
+    tranzytowego Frankfurtu): `Ao Railay West (Railay West Beach)` (`895`, pod
+    `Półwysep Railay` `872`) oraz `Lotnisko Chopina w Warszawie` (`896`, pod
+    `Warszawa` `265`).
+  - Utworzono podroz `#66` (`Wietnam, Kambodża i Tajlandia`, `2013-01-10`–`2013-01-26`,
+    `purpose=Wakacje`, `rating=4.5`, `number_of_flights=8`, `has_photo_album=true`,
+    `is_description_complete=false`, `reflections=NULL`, spis dni w `notes`),
+    uczestnicy: `Jarek Pastuszak` (`#1`), `Hania Pastuszak` (`#2`), `102` wpisy
+    w `travel_locations` (`98` unikalnych miejsc, `17/17` dni, `0` brakow GPS,
+    puste `travel_locations.notes` do uzupelnienia przez uzytkownika, 4 kraje:
+    `Kambodża`, `Polska`, `Tajlandia`, `Wietnam`). Backupy i logi JSON w
+    katalogu scratch sesji.
+
+- 2026-12-15: w bazie Neon zweryfikowano i uzupelniono wpisy dla `Cesarskich
+  Chin` z dni 25–26.04.2011 (Luoyang, Shaolin, Zhengzhou):
+  - 25.04 (Luoyang): zaktualizowano `Groty Longmen` (`97`, korekta WGS-84 na
+    klify Zachodniego Wzgorza `34.55614, 112.47065`, dwuakapitowy opis i pelne
+    `notes` zamiast `NULL`) oraz `Swiatynia Bialego Konia` (`98`, WGS-84
+    `34.72433, 112.59814` bez zmian — zgodne z OSM, dwuakapitowy opis i pelne
+    `notes`); dodano 4 nowe niepodpiete miejsca: `Stare Miasto w Luoyang`
+    (`879`, typ `dzielnica` `13`, pod `Luoyang` `96`, WGS-84 `34.68256,
+    112.4684`), `Brama Lijingmen` (`881`, typ `atrakcja turystyczna` `6`, pod
+    `879`, WGS-84 `34.6821, 112.46523`), `Swiatynia Fengxian` (`882`, typ
+    `swiatynia` `17`, pod `97`, WGS-84 `34.55273, 112.47018`) oraz `Macau Food
+    Street` (`883`, `兴记·澳门食街`, typ `restauracja` `4`, pod `96`, Xiyuan
+    Road 6 / Jianxi, WGS-84 `34.65764, 112.39415`).
+  - 26.04 (Shaolin -> Zhengzhou): zaktualizowano `Swiatynia Shaolin` (`99`,
+    uzupelniono linie `GPS: 34.5084, 112.93521` w `notes`, opis i WGS-84 bez
+    zmian), `Las Pagod w swiatyni Shaolin` (`100`, korekta blednego GPS z
+    `34.51218, 112.93502` na WGS-84 OSM `34.50479, 112.93142`, dwuakapitowy
+    opis i pelne `notes` zamiast `NULL`) oraz `Zhengzhou` (`101`, rozbudowany
+    dwuakapitowy opis i pelne `notes`, WGS-84 `34.74725, 113.61932` bez zmian);
+    dodano nowe niepodpiete miejsce `Zhengzhou Railway Station` (`884`, `郑州站`,
+    typ `dworzec kolejowy` `45`, pod `Zhengzhou` `101`, WGS-84 `34.74751,
+    113.65367` — w 2011 r. glowny dworzec z nowym terminalem zachodnim z I 2010,
+    przed otwarciem `Zhengzhou East` we IX 2012). Backupy i logi JSON w scratch
+    sesji.
+
+- 2026-12-14: dodano w bazie Neon 11 nowych niepodpietych miejsc w Tajlandii
+  dla kolejnych dwoch dni wycieczki `Wietnam, Kambodza i Tajlandia`:
+  - Krabi Town: `Krabi Town` (`868`, typ `miasto`, pod `Krabi` `853`, WGS-84
+    `8.0630, 98.9155`) oraz pod `868`: `The Mud Crabs Sculpture` (`869`, typ
+    `pomnik`, WGS-84 `8.06725, 98.91712`), `Wat Kaew Korawaram` (`870`, typ
+    `swiatynia`, WGS-84 `8.06321, 98.91408`) i `Maharaj Market` (`871`, typ
+    `targ`, WGS-84 `8.06657, 98.91316`).
+  - Wybrzeze Krabi / rejs 4 Islands: `Polwysep Railay` (`872`, typ `polwysep`,
+    pod `Krabi` `853`, WGS-84 `8.01068, 98.83966`) oraz pod `872`: `Plaza Phra
+    Nang (Zatoka Ksiezniczki)` (`873`, typ `plaza`, WGS-84 `8.00594, 98.83766`)
+    i `Jaskinia Phra Nang (Jaskinia Ksiezniczki)` (`874`, typ `atrakcja
+    turystyczna`, WGS-84 `8.00366, 98.84017`); pod `Krabi` `853`: `Koh Kai
+    (Chicken Island)` (`875`, typ `wyspa`, WGS-84 `7.95348, 98.80632`), `Koh
+    Tup` (`876`, typ `wyspa`, WGS-84 `7.96096, 98.81003`) i `Koh Poda` (`877`,
+    typ `wyspa`, WGS-84 `7.97139, 98.80861`); pod `Ao Nang` `854`: `Nopparat
+    Thara Beach` (`878`, typ `plaza`, WGS-84 `8.04329, 98.80878`).
+  Wszystkie z dwuakapitowymi opisami, metryczkami `notes` i backupami JSON w
+  scratch sesji.
+
+- 2026-12-14: w bazie Neon zweryfikowano i uzupelniono wpisy dla `Cesarskich
+  Chin` z dnia 24.04.2011 (Xi'an -> Luoyang): `Wielka Pagoda Dzikiej Gesi`
+  (`93`, rozszerzony dwuakapitowy opis i pelne `notes`, WGS-84 `34.2198,
+  108.95943` bez zmian), `Wielki Meczet w Xi'an` (`94`, przepiecie hierarchii
+  pod `Dzielnica islamska` `95`, korekta WGS-84 na `34.26339, 108.93653`,
+  dwuakapitowy opis i pelne `notes`), `Dzielnica islamska` (`95`, dwuakapitowy
+  opis i pelne `notes`, WGS-84 bez zmian) oraz `Luoyang` (`96`, rozbudowany
+  dwuakapitowy opis i pelne `notes`, WGS-84 bez zmian). Dodano 4 nowe
+  niepodpiete miejsca: `Xi'an North Railway Station` (`864`, typ `dworzec
+  kolejowy` `45`, pod `Xi'an` `90`, WGS-84 `34.37756, 108.93393`), `Luoyang
+  Grand Hotel` (`865`, typ `hotel` `5`, pod `Luoyang` `96`, WGS-84 `34.63976,
+  112.40074`), `Klasztor Da Ci'en` (`866`, typ `swiatynia` `17`, pod `Xi'an`
+  `90`, WGS-84 `34.2194, 108.95944`, z przepieciem `Wielkiej Pagody Dzikiej
+  Gesi` `93` pod `866`) oraz `Luoyang Longmen Railway Station` (`867`, typ
+  `dworzec kolejowy` `45`, pod `Luoyang` `96`, WGS-84 `34.59428, 112.45269`).
+  Backupy zapisane w scratch sesji.
+
+- 2026-12-14: w bazie Neon zweryfikowano i uzupelniono wpisy dla `Cesarskich
+  Chin` z dnia 23.04.2011 (Xi'an): `Xi'an` (`90`, uzupelniono linie `GPS:` w
+  `notes`, opis i WGS-84 GPS juz kompletne), `Mury miejskie Xi’an` (`91`,
+  korekta WGS-84 na Brame Poludniowa Yongningmen `34.2531, 108.94232`,
+  dwuakapitowy opis i pelne `notes` zamiast `NULL`) oraz `Muzeum Armii
+  Terakotowej` (`92`, korekta GCJ-02 -> WGS-84 Hala nr 1 `34.3851, 109.27316`,
+  rozszerzony opis i pelne `notes`). Dodano 2 nowe niepodpiete miejsca pod
+  `Xi'an` (`90`): `Stare Miasto w Xi'an` (`862`, typ `dzielnica`, WGS-84
+  `34.2615, 108.9412`) i `Xi'an Daqin Terracotta and Lacquer Furniture Art
+  Factory` (`863`, typ `atrakcja turystyczna`, dystrykt Lintong / Qinling North
+  Road, WGS-84 `34.37458, 109.19577`). Backup zapisany w scratch sesji.
+
+- 2026-12-13: dodano w bazie Neon 16 nowych niepodpietych miejsc w Tajlandii:
+  pod `Park Narodowy Khao Sok` (`839`) zapisano `Win Elephant Tour Khao Sok`
+  (`846`), `Lokalny targ w Khlong Sok` (`847`), `Rzeka Sok (Khlong Sok)`
+  (`848`), `Wat Tham Phanthurat` (`849`), `Wat Tham Wararam` (`850`),
+  `Khlong Sok` (`851`) oraz `Jezioro Cheow Lan (Rajjaprabha)` (`852`), a dla
+  prowincji Krabi dodano `Krabi` (`853`), `Ao Nang` (`854`, pod `853`),
+  `Vogue Resort & Spa Krabi` (`855`, pod `854`), `Ao Nang Beach Road` (`856`,
+  pod `854`), `I'm Tak Krabi Beauty Center` (`857`, typ `uzdrowisko`, pod
+  `854`), `Ban Laem Pho` (`858`, pod `853`), `Susan Hoi (Plaza Skamienialych
+  Muszli)` (`859`, pod `858`), `Ao Nang Beach` (`860`, pod `854`) i `Ao Nang
+  Photo Travel` (`861`, pod `854`), z dwuakapitowymi opisami, metryczkami
+  `notes` i WGS-84 GPS (backupy w scratch sesji).
+
+- 2026-12-13: domknieto i wypchnieto na `main` commit `333a11e`
+  (`Add railway station icon for dworzec kolejowy`): dodano ikone `🚉` dla typu
+  `dworzec kolejowy` w `static/js/utils.js` oraz asercje w `tools/smoke_js.mjs`.
+  Lokalnie przeszly: `node --check`, `node tools/smoke_js.mjs`, Ruff,
+  `unittest` 88/88 (11 skipow) i `git diff --check`. GitHub Actions zielone
+  (`runs/49106051109`), produkcja `/healthz` potwierdzila build `333a11e`, a
+  `python tools/smoke_prod.py` przeszedl 12/12 OK (prywatny widok z nowa ikona
+  po zalogowaniu do krotkiej kontroli recznej przez uzytkownika).
+  W bazie Neon zweryfikowano i uzupelniono wpisy dla `Cesarskich Chin` z dnia
+  22.04.2011 (Pekin): zaktualizowano `Hutongi` (`87`, zmiana typu na
+  `dzielnica`, korekta GCJ-02 -> WGS-84 `39.93711, 116.3969`, pelny opis i
+  `notes`), `Letni Palac` (`88`, korekta GCJ-02 -> WGS-84 `39.99783, 116.26798`,
+  dwuakapitowy opis i pelne `notes`) oraz `Kunming Lake` (`89`, przepiecie
+  hierarchii pod `Letni Palac` `88`, rozszerzony opis i pelne `notes`, GPS
+  WGS-84 bez zmian). Dodano 5 nowych niepodpietych miejsc: `Dluga Galeria`
+  (`841`, pod `Letni Palac` `88`, WGS-84 `39.99702, 116.27006`), `Beijing West
+  Railway Station` (`842`, pod `Pekin` `77`, nowy typ `dworzec kolejowy` `45`,
+  WGS-84 `39.89367, 116.3151`), `Pagoda Buddyjskiego Kadzidla` (`843`, typ
+  `swiatynia`, pod `Letni Palac` `88`, WGS-84 `39.99806, 116.26794`),
+  `Marmurowa Lodz` (`844`, pod `Letni Palac` `88`, WGS-84 `39.99674, 116.26368`)
+  oraz `Silk Market` (`845`, typ `targ`, pod `Pekin` `77`, WGS-84
+  `39.90812, 116.4435`). Backupy przed zmianami zapisane w scratch sesji.
+
+- 2026-12-13: wykonano przeglad kompletnosci bazy Neon i uzupelniono 5 partii
+  losowo dobranych niekompletnych lokalizacji (z priorytetem na 3 braki, z
+  akceptacja kazdej dziesiatki przez uzytkownika): zapisano 48/50 rekordow
+  (dwuakapitowe opisy w `address`, ustrukturyzowane metadane w `notes` z
+  zachowaniem istniejacych wpisow, 31 nowych WGS-84 GPS oraz korekta blednego
+  GPS dla `Borgo Parrini` ID `443` z okolic Marsali na Partinico). Na prosbe
+  uzytkownika pominieto nietkniete 2 niejednoznaczne rekordy do pozniejszej
+  weryfikacji: `Cala Venezia` (`420`) i `Portopizza` (`600`). Stan aktywnych
+  lokalizacji (816) po zmianie: 455 w pelni kompletnych merytorycznie (55,8%,
+  wzrost z 407), tylko 1 z 3 brakami (`420`), 170 z 2 brakami, 190 z 1 brakiem;
+  braki per pole: `address` 258 (400 bogatych opisow >=400 zn.), `notes` 167,
+  GPS 108. Kazda partia zapisana z osobnym backupem JSON w katalogu scratch
+  sesji; `CURRENT_STATE.md` zaktualizowany lokalnie (bez commita ze wzgledu na
+  wczesniejszy dirty state pliku i brak zmian kodu aplikacji).
+
+- 2026-12-12: domknieto i wypchnieto na `main` commit `8532940`
+  (`Expand and refine location type icons and map popup icons`): pelna mapa 40
+  ikon typow miejsc w `static/js/utils.js` (`LOCATION_TYPE_ICONS` + normalizacja
+  wielkosci liter), uzycie `locationIcon()` w dymkach mapy w `static/js/map.js`
+  oraz testy w `tools/smoke_js.mjs`. Lokalnie przeszly: `node --check`,
+  `node tools/smoke_js.mjs`, Ruff, `unittest` 88/88 (11 skipow) i `git diff --check`.
+  GitHub Actions zielone (`runs/48970486265`), produkcja `/healthz` potwierdzila
+  build `8532940`, `python tools/smoke_prod.py` przeszedl 12/12 OK, a wdrozone
+  `utils.js` i `map.js` serwuja nowe ikony (prywatny widok po zalogowaniu do
+  krotkiej kontroli recznej przez uzytkownika). W bazie Neon uzupelniono tez
+  wpisy i WGS-84 GPS dla `Cesarskich Chin` (20-21.04.2011) oraz dodano nowe
+  miejsca (niepodpiete): `Wieza Bebnow` (`814`), `Park Jingshan` (`815`),
+  `Stacja metra Shaoyaoju` (`816`, nowy typ `stacja metra`) i
+  `Grobowce dynastii Ming` (`817`). Dodano takze 12 nowych niepodpietych miejsc
+  dla Kambodzy / Angkoru (`818`–`829`): `Park Archeologiczny Angkor` (`818`,
+  pod `Siem Reap` `809`), `Angkor Thom` (`819`, pod `818`) wraz z 5 zabytkami
+  w jego murach (`820`–`824`) oraz `Angkor Wat` (`825`), `Ta Prohm` (`826`),
+  `Khmer Family Restaurant` (`827`, strefa Srah Srang / Banteay Kdei),
+  `Swiatynia Ta Nei` (`828`) i `Prasat Banteay Kdei` (`829`, wszystkie pod `818`),
+  oraz 5 nowych niepodpietych miejsc w Tajlandii (`830`–`834`): `Phuket` (`830`),
+  `Phuket Town` (`831`, pod `830`), `Bangkok Don Mueang International Airport`
+  (`832`, pod `Bangkok` `192`), `Phuket International Airport` (`833`, pod `830`)
+  i `Phuket Merlin Hotel` (`834`, pod `831`), oraz 6 kolejnych miejsc w Tajlandii
+  (`835`–`840`): `Zatoka Phang Nga (Park Narodowy Ao Phang Nga)` (`835`),
+  `Khao Phing Kan (Wyspa Jamesa Bonda)` (`836`, pod `835`), `Koh Panyee` (`837`,
+  pod `835`), `Panyee Restaurant` (`838`, pod `837`), `Park Narodowy Khao Sok`
+  (`839`) i `Khao Sok River Lodge` (`840`, pod `839`).
+
+- 2026-12-11: domknieto i wypchnieto na `main` pakiet 5 atomowych, latwo
+  odwracalnych commitow (`0b96416`..`5c77ff0`, punkt powrotu `001cbb2`):
+  1. `0b96416` — TCP keepalives i bezpieczne odzyskiwanie polaczen puli DB w
+     `core.py` (brak wycieku slotow po `rollback()` + jednokrotny retry
+     `query()` na zerwanym polaczeniu z puli) oraz ukrycie szczegolow wyjatku
+     w publicznym `/healthz`.
+  2. `e2db4a1` — spojne obiekty bledow z `api()` przy `503`/bledzie sieci
+     (koniec falszywych ekranow "wszystko kompletne"), globalna obsluga
+     wygaslej sesji `401` oraz guardy bledow w modalach i widokach.
+  3. `2ae75f7` — rozdzielenie walut w rankingach `top_expensive`,
+     `cost_per_day`, Hall of Fame `priciest` i sortowaniu kosztow podrozy,
+     klikalne wiersze rankingow kosztow oraz wieloletni cache statystyk bez
+     `cache.clear()` przy przelaczaniu lat.
+  4. `6725126` — pelne polskie znaki w Inspiracjach i menu, kontekstowy
+     przycisk Wstecz (`navigateBackOr` + `previousRouteBackLabel`), zamykanie
+     gornego modala/confirm/kreatora klawiszem `Escape` oraz wyszukiwarka
+     podrozy w pickerze `Miejsca do uzupelnienia`.
+  5. `5c77ff0` — wydzielenie `static/js/location_todo.js` i
+     `static/js/trash.js` z `locations.js`, wspolne helpery
+     `createLocationWithDuplicateCheck` i `mountSheetModal`, odfiltrowanie
+     usunietych miejsc w `stats_quality.py` i `parent_name` w `locations.py`
+     oraz blokada cykli `parent_location_id`.
+  Weryfikacja: Ruff OK, `py_compile` OK, `unittest` 88/88 (11 skipow bez
+  `TEST_DATABASE_URL`), realny PostgreSQL fixture 11/11 OK, `node --check` na
+  wszystkich 14 plikach JS OK, `node tools/smoke_js.mjs` OK. GitHub Actions
+  dla `5c77ff0` zielone (`runs/48835381014`), produkcja `/healthz` potwierdzila
+  build `5c77ff0`, `python tools/smoke_prod.py` przeszedl 12/12 OK, nowe pliki
+  statyczne zwracaja HTTP 200, a browser smoke potwierdzil ekran logowania bez
+  bledow konsoli i bez overflow (prywatny flow po zalogowaniu do kontroli
+  recznej przez uzytkownika).
+
 - Projekt: prywatna PWA `Moje Podroze` do zarzadzania podrozami, miejscami,
   uczestnikami, mapa i statystykami.
 - Backend: Flask + PostgreSQL Neon, deploy na Render przez `gunicorn app:app`.

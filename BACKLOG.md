@@ -26,6 +26,45 @@ Kolejnosc zaakceptowana po przekrojowym przegladzie produktu:
    tekstowych, jawnego stanu synchronizacji i obslugi konfliktu; nie otwierac
    od razu pelnej kolejki wszystkich mutacji.
 
+## Uzupelnianie danych offline - PARKING (2026-09-14)
+
+- Potrzeba: podczas lotu lub jazdy pociagiem uzupelniac z pamieci dane
+  dowolnych podrozy i miejsc, takze historycznych, bez dostepu do internetu.
+- Wazna jest prostota dla jednego swiadomego uzytkownika; bez koniecznosci
+  wybierania i pobierania konkretnej wycieczki przed kazdym wyjazdem.
+- Pozadany kontekst offline: istniejace dane podrozy, nazwy miejsc/lokalizacji
+  i dostepne w bazie slowniki/listy wyboru pomocne przy uzupelnianiu.
+- Rozwazany kierunek (nie zatwierdzony projekt): lokalna kopia calej historii
+  odswiezana online, lokalne szkice zmian i wyslanie ich po odzyskaniu sieci.
+  Trzeba sprawdzic rozmiar danych i trwalosc zapisu na urzadzeniu/iPhonie.
+- Synchronizacja musi uwzgledniac zmiany na innym urzadzeniu: bez cichego
+  nadpisywania, z zachowaniem szkicu i prostym wyborem przy konflikcie pola.
+- Przyklady mozliwego pierwszego zakresu: wspomnienia, opisy, notatki, oceny.
+  Zakres pol, sposob wysylania zmian i rozwiazanie techniczne pozostaja otwarte.
+- Decyzja uzytkownika: tylko zapis do backlogu. Nie rozpoczynac wdrozenia;
+  wrocic do tematu na jego prosbe, bez wymagania decyzji teraz.
+
+## Etapy tranzytowe i przesiadki (`is_transit`) - PARKING (2026-12-18)
+
+- Potrzeba: mozliwosc zapisywania w trasie podrozy lotnisk i dworcow
+  przesiadkowych (np. Szeremietiewo w Moskwie przy `Cesarskich Chinach`,
+  Frankfurt przy `Wietnam, Kambodza i Tajlandia`) bez sztucznego doliczania
+  kraju lub miasta przesiadkowego do odwiedzonych panstw.
+- Rozwazany kierunek (do zatwierdzenia przy realizacji):
+  - Flaga `is_transit BOOLEAN NOT NULL DEFAULT FALSE` w `travel_locations`
+    (wersjonowana migracja w `schema_migrations.py`, walidacja w `schemas.py`
+    oraz uwzglednienie w `/api/export`).
+  - Frontend: przelacznik „Tranzyt / przesiadka” przy dodawaniu i edycji
+    przystanku podrozy oraz dyskretna etykieta `Tranzyt` w sekcji „Trasa i
+    miejsca” (i opcjonalnie w dymku mapy trasy).
+  - Statystyki i agregaty (`stats.py`, `stats_countries.py`, `stats_yearbook.py`,
+    `stats_hall_of_fame.py`, liczniki krajow na liscie podrozy): domyslnie
+    wykluczac wpisy `is_transit = TRUE` ze zliczania odwiedzonych krajow,
+    nowych krajow w roku i powrotow, a na glownej mapie opcjonalnie odrozniac
+    lub filtrowac punkty wylacznie tranzytowe.
+- Decyzja uzytkownika: zapis do backlogu do pozniejszego rozwazenia; nie
+  rozpoczynac wdrozenia bez wyraznego zlecenia.
+
 ## Aktualny audyt backlogu - 2026-06-17
 
 Ten plik jest juz bardziej mapa decyzji i historia roadmapy niz prosta lista
