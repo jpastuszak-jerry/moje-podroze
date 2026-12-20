@@ -10,6 +10,12 @@ Krotki stan projektu dla nowych sesji. Szczegoly historyczne zostaja w
   Temat PARKING; zakres i technologia nie sa zatwierdzone. Nie rozpoczynac
   realizacji do powrotu uzytkownika do tematu.
 
+- 2026-12-20: uzupelniono `TRAVELS_BACKLOG.md` (sekcja D1) o 4 dodatkowe
+  wycieczki spoza bazy (lacznie 53 w sekcji D): Malta — oboz jezykowy Hani
+  (ok. luty 2018), Malta i Gozo (ok. pazdziernik 2018), Perugia — oboz jogi
+  Hani (ok. pazdziernik 2025) oraz Grosseto #3 i Siena (listopad 2026). Brak
+  zmian kodu aplikacji.
+
 - 2026-12-19: wdrożono na produkcję **Etap C** (domknięcie całego pakietu
   przebudowy UI `Miejsca` + `Statystyki`) w commicie `d66b7b9` (`Redesign
   Countries, Participants, Quality and Costs stats sections`):

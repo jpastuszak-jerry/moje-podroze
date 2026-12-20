@@ -3,7 +3,7 @@
 Robocza lista kontrolna do śledzenia postępu uzupełniania i dopisywania podróży w bazie Neon.
 Plik aktualizowany na bieżąco (nie zastępuje roadmapy technicznej w `BACKLOG.md`).
 
-**Ostatni przegląd bazy:** 2026-12-19
+**Ostatni przegląd bazy:** 2026-12-19 *(aktualizacja listy spoza bazy: 2026-12-20)*
 
 ## Legenda statusów
 
@@ -21,7 +21,7 @@ Plik aktualizowany na bieżąco (nie zastępuje roadmapy technicznej w `BACKLOG.
 | — w tym: **A. Puste placeholdery (0 miejsc)** | 10 |
 | — w tym: **B. Lekkie placeholdery (1–5 miejsc)** | 9 |
 | — w tym: **C. Szablony i podróże w trakcie (7–102 wpisy miejsc)** | 10 |
-| **D. Wycieczki spoza bazy (do dopisania z pamięci)** | **49** |
+| **D. Wycieczki spoza bazy (do dopisania z pamięci)** | **53** |
 
 ---
 
@@ -144,20 +144,26 @@ Mają już rozbudowany szkielet albo sporo wpisów z importów, ale nadal czekaj
 
 ---
 
-## D. Wycieczki spoza bazy (do dopisania z pamięci) (49)
+## D. Wycieczki spoza bazy (do dopisania z pamięci) (53)
 
 Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do bazy.
 
 *(Potwierdzone duplikaty pominięte w sekcji D, bo już są w bazie: Gran Canaria z Romanem i Agnieszką → `#39` [B]; Sztokholm z Olgą 2024 → `#16` [C2]; Tropea → `#34` [kompletna]; Sewilla + Portugalia + UK + północne Włochy z Pudełkami → `#9` [przeniesiona do C3]; Pueblos Blancos + Sewilla z Beatą → `#40` [C2]; Madryt i Galicja z Olgą → `#38` [C2]; Kreta rodzinnie z Neckermannem → `#55` [kompletna]; Samos Hani z Gosią → `#12` [kompletna]; Niemcy / Arnsberg / wizyta u Cioci Steni i na grobie Wujka → `#13` [A2]; 1 z 3 wizyt w Berlinie → `#33` [kompletna].)*
 
-### D1. Wyjazdy wakacyjne i rodzinne — Europa (31)
+### D1. Wyjazdy wakacyjne i rodzinne — Europa (35)
 
-**Włochy (5)**
+**Włochy (7)**
+- [ ] **Grosseto #3 i Siena** · `listopad 2026` *(trzeci wyjazd do Grosseto, przy okazji zwiedzanie Sieny)*
+- [ ] **Perugia — obóz jogi (Hania)** · `ok. październik 2025` · uczestnicy: Hania
 - [ ] **Rzym z Hanią** · `2025` · uczestnicy: Hania, Jarek
 - [ ] **Trapani — pierwszy raz** · `ok. 2015` *(wg wspomnień z `#4` ok. 10 lat przed 2025)* · uczestnicy: Hania, Jarek
 - [ ] **Rzym — pierwszy raz z całą rodziną i małą Miedziówną** · `termin do ustalenia`
 - [ ] **Hania i Jarek — Neapol** · `termin do ustalenia` · uczestnicy: Hania, Jarek
 - [ ] **Bari — pierwszy raz** · `termin do ustalenia`
+
+**Malta (2)**
+- [ ] **Malta i Gozo** · `ok. październik 2018` · uczestnicy: Hania, Jarek
+- [ ] **Malta — obóz językowy Hani** · `ok. luty 2018` · uczestnicy: Hania
 
 **Hiszpania (5)**
 - [ ] **Pierwszy wyjazd do Sewilli i do dziewczyn (z zahaczeniem o Portugalię)** · `termin do ustalenia`
