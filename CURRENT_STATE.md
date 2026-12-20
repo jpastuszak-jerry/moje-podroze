@@ -10,11 +10,58 @@ Krotki stan projektu dla nowych sesji. Szczegoly historyczne zostaja w
   Temat PARKING; zakres i technologia nie sa zatwierdzone. Nie rozpoczynac
   realizacji do powrotu uzytkownika do tematu.
 
-- 2026-12-20: uzupelniono `TRAVELS_BACKLOG.md` (sekcja D1) o 4 dodatkowe
-  wycieczki spoza bazy (lacznie 53 w sekcji D): Malta — oboz jezykowy Hani
+- 2026-12-20: w bazie Neon uzupelniono dni `2016-10-28`–`2016-10-31` podrozy
+  `#67` (`Pastuszaki na Bali`, obecnie 34 wpisy / 30 unikalnych miejsc, 8/16
+  dni; 0 brakow GPS; w `travels.notes` dodano sekcje organizatora `Grażyna
+  Ograbek — Mesti Orienta Tours & Travel`):
+  - `2016-10-28`: dodano 4 kompletne lokalizacje z dwuakapitowymi opisami,
+    metryczkami `notes` i WGS-84 GPS — `Denpasar` (`914`, `miasto`, pod `Bali`
+    `907`, `-8.6563, 115.2221`), `Umah Pizza` (`915`, `restauracja`, pod `Ubud`
+    `909`, `-8.50696, 115.2592`), `Jalan Raya Ubud` (`916`, `ulica`, pod `Ubud`
+    `909`, `-8.5069, 115.2615`) oraz `Pałac Królewski w Ubud (Puri Saren Agung)`
+    (`917`, `atrakcja turystyczna`, pod `Ubud` `909`, `-8.50648, 115.26265`).
+    Przepieto `Ngurah Rai International Airport` (`908`) z `Bali` (`907`) pod
+    `Denpasar` (`914`), ustawiono kolejnosc dnia (`1. Bali -> 2. Denpasar ->
+    3. Ngurah Rai -> 4. Ubud -> 5. Villa Ubud Sunshine -> 6. Umah Pizza ->
+    7. Jalan Raya Ubud -> 8. Pałac Królewski w Ubud`).
+  - `2016-10-29`: dodano 3 kompletne lokalizacje pod `Ubud` (`909`) i podpieto
+    do `#67` (`visit_order` 1–3) — `Targ w Ubud (Pasar Ubud)` (`918`, `targ`,
+    Ubud Morning Market, `-8.50738, 115.26327`), `Paon Bali Cooking Class`
+    (`919`, `atrakcja turystyczna`, Laplapan / Puspa & Wayan Subawa, `-8.50402,
+    115.27864`) oraz `Sanktuarium Świętego Małpiego Lasu (Sacred Monkey Forest)`
+    (`920`, `rezerwat przyrody`, Mandala Suci Wenara Wana / Padangtegal,
+    `-8.5188, 115.2584`).
+  - `2016-10-30`: dodano 5 kompletnych lokalizacji i podpieto do `#67`
+    (`visit_order` 1–5) — `Lemukih` (`921`, `wieś`, pod `Bali` `907`, `-8.19054,
+    115.18734`), `Wodospady Sekumpul (Air Terjun Sekumpul)` (`922`, `wodospad`,
+    pod `Lemukih` `921`, `-8.1776, 115.18255`), `Labhagga Restaurant Pacung`
+    (`923`, `restauracja`, pod `Bali` `907`, tarasy ryzowe Pacung, `-8.3357,
+    115.1871`), `Pundi-Pundi Grill & Asian Cuisine` (`924`, `restauracja`, pod
+    `Ubud` `909`, `-8.518, 115.263`) oraz `Inggrith Spa` (`925`, `uzdrowisko`,
+    pod `Ubud` `909`, Jalan Raya Pengosekan, `-8.52316, 115.26345`).
+  - `2016-10-31`: dodano 8 kompletnych lokalizacji i podpieto do `#67`
+    (`visit_order` 1–8) — `Klungkung (Semarapura)` (`926`, `miasto`, pod `Bali`
+    `907`, `-8.5345, 115.4025`, w `travel_locations.notes` zapisano postoj w
+    przydroznym `Warung Sweden Nasi Jinggo`), `Pałac Królewski Taman Wisata
+    Kertha Gosa` (`927`, `atrakcja turystyczna`, pod `926`, `-8.53542,
+    115.40359`), `Pura Besakih` (`928`, `świątynia`, pod `Bali` `907`,
+    `-8.37536, 115.45071`), `Wulkan Agung (Gunung Agung)` (`929`, `góra`, pod
+    `Bali` `907`, `-8.3415, 115.5033`), `Restauracja Mahagiri` (`930`,
+    `restauracja`, pod `Bali` `907`, Rendang, `-8.42321, 115.42823`), `Ujung`
+    (`931`, `wieś`, pod `Bali` `907`, `-8.4628, 115.63`), `Pałac Królewski na
+    Wodzie w Ujung (Taman Ujung)` (`932`, `atrakcja turystyczna`, pod `931`,
+    `-8.46455, 115.6305`) oraz `Fair Warung Balé` (`933`, `restauracja`, pod
+    `Ubud` `909`, `-8.50737, 115.26516`).
+  Zaktualizowano spis dni w `travels.notes` (backupy JSON w katalogu scratch
+  sesji). Brak zmian kodu aplikacji.
+
+- 2026-12-20: uzupelniono `TRAVELS_BACKLOG.md` (sekcja D1) o 5 dodatkowych
+  wycieczek spoza bazy (lacznie 54 w sekcji D): Malta — oboz jezykowy Hani
   (ok. luty 2018), Malta i Gozo (ok. pazdziernik 2018), Perugia — oboz jogi
-  Hani (ok. pazdziernik 2025) oraz Grosseto #3 i Siena (listopad 2026). Brak
-  zmian kodu aplikacji.
+  Hani (ok. pazdziernik 2025), Grosseto #3 i Siena (listopad 2026) oraz Praga
+  Hani z Baska (ok. kwiecien 2026; pozostale 3 wskazane wyjazdy Hani z Baska
+  sa juz w bazie Neon: Ryga `#19`, Lizbona `#11`, Dublin `#60`). Brak zmian
+  kodu aplikacji.
 
 - 2026-12-19: wdrożono na produkcję **Etap C** (domknięcie całego pakietu
   przebudowy UI `Miejsca` + `Statystyki`) w commicie `d66b7b9` (`Redesign

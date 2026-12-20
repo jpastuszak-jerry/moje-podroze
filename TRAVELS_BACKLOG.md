@@ -21,7 +21,7 @@ Plik aktualizowany na bieżąco (nie zastępuje roadmapy technicznej w `BACKLOG.
 | — w tym: **A. Puste placeholdery (0 miejsc)** | 10 |
 | — w tym: **B. Lekkie placeholdery (1–5 miejsc)** | 9 |
 | — w tym: **C. Szablony i podróże w trakcie (7–102 wpisy miejsc)** | 10 |
-| **D. Wycieczki spoza bazy (do dopisania z pamięci)** | **53** |
+| **D. Wycieczki spoza bazy (do dopisania z pamięci)** | **54** |
 
 ---
 
@@ -106,8 +106,8 @@ Mają już rozbudowany szkielet albo sporo wpisów z importów, ale nadal czekaj
 ### C1. Świeże szablony (trasa w budowie / bez wspomnień i notatek przy miejscach)
 
 - [~] **#67** · `2016-10-27`–`2016-11-11` (16 dni) · **Pastuszaki na Bali** · `Wakacje` · 4 os.
-  - Jest: szkielet bazowy (**14 wpisów / 10 miejsc**, 5/16 dni — lotniska + Ubud / Gili Meno / Sanur i 3 hotele), plan ramowy w `notes`, ocena `5.0`.
-  - Brakuje: atrakcji i miejsc ze wszystkich 16 dni, notatek przy miejscach (0/14), wspomnień (`reflections`), kosztu.
+  - Jest: szkielet bazowy + uzupełnione dni `28–31.10` (**34 wpisy / 30 miejsc**, 8/16 dni, 0 braków GPS — lotniska, Denpasar, Ubud, Lemukih + Sekumpul, Labhagga Pacung, Klungkung + Kertha Gosa, Pura Besakih, Wulkan Agung, Mahagiri, Ujung + Taman Ujung, Gili Meno, Sanur i 3 hotele), sekcja organizatora `Mesti Orienta / Grażyna Ograbek` i plan ramowy w `notes`, ocena `5.0`.
+  - Brakuje: atrakcji i miejsc z pozostałych dni (`01.11`–`10.11`), ewentualnie `Denpasar` przy wylocie `11.11`, notatek przy miejscach (1/34), wspomnień (`reflections`), kosztu.
 - [~] **#66** · `2013-01-10`–`2013-01-26` (17 dni) · **Wietnam, Kambodża i Tajlandia** · `Wakacje` · 2 os.
   - Jest: pełna lista miejsc (**102 wpisy / 98 unikalnych miejsc**, 17/17 dni, 0 braków GPS), spis dni w `notes`, ocena `4.5`, album, 8 lotów.
   - Brakuje: notatek przy miejscach (0/102), wspomnień (`reflections`), ewentualnego kosztu i oznaczenia jako kompletnej.
@@ -144,13 +144,13 @@ Mają już rozbudowany szkielet albo sporo wpisów z importów, ale nadal czekaj
 
 ---
 
-## D. Wycieczki spoza bazy (do dopisania z pamięci) (53)
+## D. Wycieczki spoza bazy (do dopisania z pamięci) (54)
 
 Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do bazy.
 
-*(Potwierdzone duplikaty pominięte w sekcji D, bo już są w bazie: Gran Canaria z Romanem i Agnieszką → `#39` [B]; Sztokholm z Olgą 2024 → `#16` [C2]; Tropea → `#34` [kompletna]; Sewilla + Portugalia + UK + północne Włochy z Pudełkami → `#9` [przeniesiona do C3]; Pueblos Blancos + Sewilla z Beatą → `#40` [C2]; Madryt i Galicja z Olgą → `#38` [C2]; Kreta rodzinnie z Neckermannem → `#55` [kompletna]; Samos Hani z Gosią → `#12` [kompletna]; Niemcy / Arnsberg / wizyta u Cioci Steni i na grobie Wujka → `#13` [A2]; 1 z 3 wizyt w Berlinie → `#33` [kompletna].)*
+*(Potwierdzone duplikaty pominięte w sekcji D, bo już są w bazie: Gran Canaria z Romanem i Agnieszką → `#39` [B]; Sztokholm z Olgą 2024 → `#16` [C2]; Tropea → `#34` [kompletna]; Sewilla + Portugalia + UK + północne Włochy z Pudełkami → `#9` [przeniesiona do C3]; Pueblos Blancos + Sewilla z Beatą → `#40` [C2]; Madryt i Galicja z Olgą → `#38` [C2]; Kreta rodzinnie z Neckermannem → `#55` [kompletna]; Samos Hani z Gosią → `#12` [kompletna]; Niemcy / Arnsberg / wizyta u Cioci Steni i na grobie Wujka → `#13` [A2]; 1 z 3 wizyt w Berlinie → `#33` [kompletna]; Hania i Baśka w Rydze 2024 → `#19` [kompletna/E]; Hania z Baśką w Lizbonie 2025 → `#11` [kompletna]; Dublin i Klify Moheru Hani i Basi 2026 → `#60` [B].)*
 
-### D1. Wyjazdy wakacyjne i rodzinne — Europa (35)
+### D1. Wyjazdy wakacyjne i rodzinne — Europa (36)
 
 **Włochy (7)**
 - [ ] **Grosseto #3 i Siena** · `listopad 2026` *(trzeci wyjazd do Grosseto, przy okazji zwiedzanie Sieny)*
@@ -188,7 +188,8 @@ Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do b
 - [ ] **Bułgaria — tanie wakacje (Hania i Jarek)** · `termin do ustalenia` · uczestnicy: Hania, Jarek
 - [ ] **Bułgaria z rodzicami** · `1983`
 
-**Niemcy, Francja, Europa Środkowa i Wschodnia (7)**
+**Niemcy, Francja, Europa Środkowa i Wschodnia (8)**
+- [ ] **Praga (Hania z Baśką)** · `ok. kwiecień 2026` · uczestnicy: Hania, Basia
 - [ ] **Berlin — brakująca wizyta #1** *(poza `#33` z 2021)* · `termin do ustalenia`
 - [ ] **Berlin — brakująca wizyta #2** *(poza `#33` z 2021)* · `termin do ustalenia`
 - [ ] **Drezno — osobny wyjazd** · `termin do ustalenia`
