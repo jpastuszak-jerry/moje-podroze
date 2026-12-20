@@ -10,6 +10,28 @@ Krotki stan projektu dla nowych sesji. Szczegoly historyczne zostaja w
   Temat PARKING; zakres i technologia nie sa zatwierdzone. Nie rozpoczynac
   realizacji do powrotu uzytkownika do tematu.
 
+- 2026-12-20: przetestowano i wdrożono nowy, szybki przepływ uzupełniania bazy
+  z **Gmail + wizualny skan Google Photos (Udostępnianie partnerowi Hani) +
+  OpenStreetMap Nominatim** na dwóch wyjazdach Hani i Baśki:
+  - Domknięto `#60` (`Dublin i Klify Moheru`, `2026-01-12`–`2026-01-17`):
+    dodano 34 nowe kompletne lokalizacje z dwuakapitowymi opisami, metryczkami
+    `notes` i zweryfikowanymi WGS-84 GPS (w tym `Port Lotniczy Bydgoszcz`,
+    `Dublin Airport`, zabytki Dublina, Howth, Klify Moheru/Burren/Galway oraz
+    lokale gastronomiczne), podpięto 5 istniejących niepodpiętych miejsc z
+    Irlandii (`#324`–`#328`), wzbogacono `Motel One Dublin` (`#329`), zapisano
+    spis dni w `travels.notes` i oznaczono jako kompletną (**42 wpisy / 40
+    unikalnych miejsc, 6/6 dni, 0 braków GPS**; backup JSON w scratch).
+  - Utworzono nową podróż `#68` (`Hania i Baśka w Pradze`,
+    `2026-06-17`–`2026-06-20`, `Wakacje`, uczestnicy: Hania `#2`, Barbara
+    Szychulska `#5`, ocena `5.0`, loty `2` Ryanair GDN ↔ PRG / powrót `FR1921`,
+    nocleg `Prague Roof Apartments` Booking `6936520353`, `is_description_complete
+    = true`, koszt `NULL` i wspomnienia do dołożenia przez użytkownika): dodano
+    44 nowe kompletne lokalizacje w Pradze z WGS-84 GPS i podpięto istniejący
+    `Port Lotniczy Gdańsk im. Lecha Wałęsy` (`#776`) (**47 wpisów / 45
+    unikalnych miejsc, 4/4 dni, 0 braków GPS**).
+  - Zaktualizowano `TRAVELS_BACKLOG.md` (56 podróży w bazie, 28 kompletnych,
+    28 niekompletnych, 53 spoza bazy). Brak zmian kodu aplikacji.
+
 - 2026-12-20: w bazie Neon uzupelniono dni `2016-10-28`–`2016-10-31` podrozy
   `#67` (`Pastuszaki na Bali`, obecnie 34 wpisy / 30 unikalnych miejsc, 8/16
   dni; 0 brakow GPS; w `travels.notes` dodano sekcje organizatora `Grażyna

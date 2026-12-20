@@ -3,7 +3,7 @@
 Robocza lista kontrolna do śledzenia postępu uzupełniania i dopisywania podróży w bazie Neon.
 Plik aktualizowany na bieżąco (nie zastępuje roadmapy technicznej w `BACKLOG.md`).
 
-**Ostatni przegląd bazy:** 2026-12-19 *(aktualizacja listy spoza bazy: 2026-12-20)*
+**Ostatni przegląd bazy:** 2026-12-20
 
 ## Legenda statusów
 
@@ -11,17 +11,17 @@ Plik aktualizowany na bieżąco (nie zastępuje roadmapy technicznej w `BACKLOG.
 - `[~]` — w trakcie (jest już szkielet trasy / import części miejsc, ale opis niekompletny)
 - `[x]` — domknięte (`is_description_complete = true`)
 
-## Podsumowanie stanu bazy (2026-12-19)
+## Podsumowanie stanu bazy (2026-12-20)
 
 | Kategoria | Liczba |
 |---|---:|
-| Aktywne podróże w bazie ogółem | **55** |
-| Oznaczone jako kompletne (`is_description_complete = true`) | **26** |
-| Niekompletne w bazie (`is_description_complete = false`) | **29** |
+| Aktywne podróże w bazie ogółem | **56** |
+| Oznaczone jako kompletne (`is_description_complete = true`) | **28** |
+| Niekompletne w bazie (`is_description_complete = false`) | **28** |
 | — w tym: **A. Puste placeholdery (0 miejsc)** | 10 |
-| — w tym: **B. Lekkie placeholdery (1–5 miejsc)** | 9 |
+| — w tym: **B. Lekkie placeholdery (1–5 miejsc)** | 8 |
 | — w tym: **C. Szablony i podróże w trakcie (7–102 wpisy miejsc)** | 10 |
-| **D. Wycieczki spoza bazy (do dopisania z pamięci)** | **54** |
+| **D. Wycieczki spoza bazy (do dopisania z pamięci)** | **53** |
 
 ---
 
@@ -65,9 +65,11 @@ Plik aktualizowany na bieżąco (nie zastępuje roadmapy technicznej w `BACKLOG.
 
 ---
 
-## B. Lekkie placeholdery — szczątkowa trasa (1–5 miejsc) (9)
+## B. Lekkie placeholdery — szczątkowa trasa (1–5 miejsc) (8)
 
 Wycieczki, które w bazie mają zazwyczaj tylko 1–5 punktów (np. sam hotel z Bookingu albo pojedyncze wpisy z Revoluta) zamiast realnej trasy wyjazdu:
+
+*(Domknięte i przeniesione z sekcji B: `#60` Dublin i Klify Moheru → 2026-12-20, 42 wpisy / 40 miejsc, 6/6 dni, 0 braków GPS, kompletna.)*
 
 - [ ] **#61** · `2026-02-10`–`2026-02-14` (5 dni) · **Deszczowe i chłodne Brindisi** · `Wakacje` · 2 os.
   - Jest: **4 miejsca** (B&B + 3 lokale, 4/5 dni), wspomnienia, notatki, ocena `4.0`, koszt `4 276.68 PLN`.
@@ -75,9 +77,6 @@ Wycieczki, które w bazie mają zazwyczaj tylko 1–5 punktów (np. sam hotel z 
 - [ ] **#62** · `2026-01-31`–`2026-02-01` (2 dni) · **Hel oraz skuta lodem Zatoka Pucka i Motława w Gdańsku** · `Wakacje` · 2 os.
   - Jest: **2 miejsca** (`Hel`, `Hotel Hel`; 1/2 dni), wspomnienia, notatka, ocena `4.5`, koszt `1 337.97 PLN`.
   - Brakuje: reszty punktów (m.in. Gdańsk / Motława / lokale) i notatki przy jednym miejscu.
-- [ ] **#60** · `2026-01-12`–`2026-01-17` (6 dni) · **Dublin i Klify Moheru** · `Wakacje` · 2 os. (Hania, Basia)
-  - Jest: tylko **1 miejsce** (`Motel One Dublin`, 1/6 dni), wspomnienia, notatka, ocena `5.0`, koszt `4 746.48 PLN`.
-  - Brakuje: niemal całej trasy (Dublin, Howth, Galway, Klify Moheru itd.).
 - [ ] **#7** · `2024-09-19`–`2024-09-28` (10 dni) · **Czarnogóra z Gosią i Waldkiem** · `Wakacje` · 4 os.
   - Jest: tylko **3 miejsca** (3 noclegi, 2/10 dni), wspomnienia, ocena `3.5`, koszt `11 514.07 PLN`.
   - Brakuje: całej 10-dniowej trasy zwiedzania.
@@ -144,13 +143,13 @@ Mają już rozbudowany szkielet albo sporo wpisów z importów, ale nadal czekaj
 
 ---
 
-## D. Wycieczki spoza bazy (do dopisania z pamięci) (54)
+## D. Wycieczki spoza bazy (do dopisania z pamięci) (53)
 
 Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do bazy.
 
-*(Potwierdzone duplikaty pominięte w sekcji D, bo już są w bazie: Gran Canaria z Romanem i Agnieszką → `#39` [B]; Sztokholm z Olgą 2024 → `#16` [C2]; Tropea → `#34` [kompletna]; Sewilla + Portugalia + UK + północne Włochy z Pudełkami → `#9` [przeniesiona do C3]; Pueblos Blancos + Sewilla z Beatą → `#40` [C2]; Madryt i Galicja z Olgą → `#38` [C2]; Kreta rodzinnie z Neckermannem → `#55` [kompletna]; Samos Hani z Gosią → `#12` [kompletna]; Niemcy / Arnsberg / wizyta u Cioci Steni i na grobie Wujka → `#13` [A2]; 1 z 3 wizyt w Berlinie → `#33` [kompletna]; Hania i Baśka w Rydze 2024 → `#19` [kompletna/E]; Hania z Baśką w Lizbonie 2025 → `#11` [kompletna]; Dublin i Klify Moheru Hani i Basi 2026 → `#60` [B].)*
+*(Potwierdzone duplikaty / domknięte pominięte w sekcji D, bo już są w bazie: Gran Canaria z Romanem i Agnieszką → `#39` [B]; Sztokholm z Olgą 2024 → `#16` [C2]; Tropea → `#34` [kompletna]; Sewilla + Portugalia + UK + północne Włochy z Pudełkami → `#9` [przeniesiona do C3]; Pueblos Blancos + Sewilla z Beatą → `#40` [C2]; Madryt i Galicja z Olgą → `#38` [C2]; Kreta rodzinnie z Neckermannem → `#55` [kompletna]; Samos Hani z Gosią → `#12` [kompletna]; Niemcy / Arnsberg / wizyta u Cioci Steni i na grobie Wujka → `#13` [A2]; 1 z 3 wizyt w Berlinie → `#33` [kompletna]; Hania i Baśka w Rydze 2024 → `#19` [kompletna/E]; Hania z Baśką w Lizbonie 2025 → `#11` [kompletna]; Dublin i Klify Moheru Hani i Basi 2026 → `#60` [kompletna]; Hania i Baśka w Pradze 2026-06-17–20 → `#68` [kompletna, koszt/wspomnienia do dołożenia].)*
 
-### D1. Wyjazdy wakacyjne i rodzinne — Europa (36)
+### D1. Wyjazdy wakacyjne i rodzinne — Europa (35)
 
 **Włochy (7)**
 - [ ] **Grosseto #3 i Siena** · `listopad 2026` *(trzeci wyjazd do Grosseto, przy okazji zwiedzanie Sieny)*
@@ -188,8 +187,7 @@ Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do b
 - [ ] **Bułgaria — tanie wakacje (Hania i Jarek)** · `termin do ustalenia` · uczestnicy: Hania, Jarek
 - [ ] **Bułgaria z rodzicami** · `1983`
 
-**Niemcy, Francja, Europa Środkowa i Wschodnia (8)**
-- [ ] **Praga (Hania z Baśką)** · `ok. kwiecień 2026` · uczestnicy: Hania, Basia
+**Niemcy, Francja, Europa Środkowa i Wschodnia (7)**
 - [ ] **Berlin — brakująca wizyta #1** *(poza `#33` z 2021)* · `termin do ustalenia`
 - [ ] **Berlin — brakująca wizyta #2** *(poza `#33` z 2021)* · `termin do ustalenia`
 - [ ] **Drezno — osobny wyjazd** · `termin do ustalenia`
