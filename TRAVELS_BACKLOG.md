@@ -11,16 +11,16 @@ Plik aktualizowany na bieżąco (nie zastępuje roadmapy technicznej w `BACKLOG.
 - `[~]` — w trakcie (jest już szkielet trasy / import części miejsc, ale opis niekompletny)
 - `[x]` — domknięte (`is_description_complete = true`)
 
-## Podsumowanie stanu bazy (2026-12-20)
+## Podsumowanie stanu bazy (2026-12-21)
 
 | Kategoria | Liczba |
 |---|---:|
 | Aktywne podróże w bazie ogółem | **56** |
-| Oznaczone jako kompletne (`is_description_complete = true`) | **28** |
-| Niekompletne w bazie (`is_description_complete = false`) | **28** |
+| Oznaczone jako kompletne (`is_description_complete = true`) | **27** |
+| Niekompletne w bazie (`is_description_complete = false`) | **29** |
 | — w tym: **A. Puste placeholdery (0 miejsc)** | 10 |
 | — w tym: **B. Lekkie placeholdery (1–5 miejsc)** | 8 |
-| — w tym: **C. Szablony i podróże w trakcie (7–102 wpisy miejsc)** | 10 |
+| — w tym: **C. Szablony i podróże w trakcie (7–102 wpisy miejsc)** | 11 |
 | **D. Wycieczki spoza bazy (do dopisania z pamięci)** | **53** |
 
 ---
@@ -69,8 +69,6 @@ Plik aktualizowany na bieżąco (nie zastępuje roadmapy technicznej w `BACKLOG.
 
 Wycieczki, które w bazie mają zazwyczaj tylko 1–5 punktów (np. sam hotel z Bookingu albo pojedyncze wpisy z Revoluta) zamiast realnej trasy wyjazdu:
 
-*(Domknięte i przeniesione z sekcji B: `#60` Dublin i Klify Moheru → 2026-12-20, 42 wpisy / 40 miejsc, 6/6 dni, 0 braków GPS, kompletna.)*
-
 - [ ] **#61** · `2026-02-10`–`2026-02-14` (5 dni) · **Deszczowe i chłodne Brindisi** · `Wakacje` · 2 os.
   - Jest: **4 miejsca** (B&B + 3 lokale, 4/5 dni), wspomnienia, notatki, ocena `4.0`, koszt `4 276.68 PLN`.
   - Brakuje: miast/atrakcji z trasy po Apulii i domknięcia opisu.
@@ -98,7 +96,7 @@ Wycieczki, które w bazie mają zazwyczaj tylko 1–5 punktów (np. sam hotel z 
 
 ---
 
-## C. Szablony i podróże w trakcie uzupełniania (`is_description_complete = false`) (10)
+## C. Szablony i podróże w trakcie uzupełniania (`is_description_complete = false`) (11)
 
 Mają już rozbudowany szkielet albo sporo wpisów z importów, ale nadal czekają na domknięcie:
 
@@ -137,6 +135,9 @@ Mają już rozbudowany szkielet albo sporo wpisów z importów, ale nadal czekaj
 - [~] **#56** · `2026-05-10`–`2026-05-18` (9 dni) · **Sycylia 55** · `Wakacje` · 5 os.
   - Jest: **44 miejsca** (8/9 dni, 43/44 z notatkami), wspomnienia, ocena `4.5`, koszt `14 162.52 PLN`.
   - Brakuje: dopisania brakującego dnia / spisu dni w `notes` (obecnie tylko 10–11.05), 1 notatki przy miejscu i flagi kompletności.
+- [~] **#4** · `2025-05-08`–`2025-05-19` (12 dni) · **Workation w Trapani** · `Workation` · 2 os.
+  - Jest: bogata trasa (**74 miejsca**), wspomnienia, ocena `5.0`, koszt `11 894.61 PLN`, 2 loty.
+  - Status: oznaczona w bazie jako niekompletna (`is_description_complete = false`) — do przeglądu/uzupełnienia opisów i domknięcia.
 - [~] **#9** · `2013-07-20`–`2013-08-02` (14 dni) · **Z Pudełkami u dziewczyn w Hiszpanii i nie tylko** · `Wakacje` · 6 os.
   - Jest: **31 wpisów / 28 miejsc** (10/14 dni, 31/31 z notatkami; Hiszpania, Portugalia, Wielka Brytania, Włochy), wspomnienia, długie `notes` (2488 zn.), ocena `4.0`, album.
   - Status: 2026-12-19 odhaczona w bazie jako niekompletna (`is_description_complete = false`) do uzupełnienia/domknięcia (m.in. brakujące 4 dni, ewentualnie koszt).
@@ -147,7 +148,7 @@ Mają już rozbudowany szkielet albo sporo wpisów z importów, ale nadal czekaj
 
 Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do bazy.
 
-*(Potwierdzone duplikaty / domknięte pominięte w sekcji D, bo już są w bazie: Gran Canaria z Romanem i Agnieszką → `#39` [B]; Sztokholm z Olgą 2024 → `#16` [C2]; Tropea → `#34` [kompletna]; Sewilla + Portugalia + UK + północne Włochy z Pudełkami → `#9` [przeniesiona do C3]; Pueblos Blancos + Sewilla z Beatą → `#40` [C2]; Madryt i Galicja z Olgą → `#38` [C2]; Kreta rodzinnie z Neckermannem → `#55` [kompletna]; Samos Hani z Gosią → `#12` [kompletna]; Niemcy / Arnsberg / wizyta u Cioci Steni i na grobie Wujka → `#13` [A2]; 1 z 3 wizyt w Berlinie → `#33` [kompletna]; Hania i Baśka w Rydze 2024 → `#19` [kompletna, 41 wpisów / 37 miejsc]; Hania z Baśką w Lizbonie 2025 → `#11` [kompletna, 46 wpisów / 44 miejsca]; Dublin i Klify Moheru Hani i Basi 2026 → `#60` [kompletna]; Hania i Baśka w Pradze 2026-06-17–20 → `#68` [kompletna, koszt/wspomnienia do dołożenia].)*
+*(Potwierdzone duplikaty pominięte w sekcji D, bo już są w bazie: Gran Canaria z Romanem i Agnieszką → `#39` [B]; Sztokholm z Olgą 2024 → `#16` [C2]; Tropea → `#34` [kompletna]; Sewilla + Portugalia + UK + północne Włochy z Pudełkami → `#9` [C3]; Pueblos Blancos + Sewilla z Beatą → `#40` [C2]; Madryt i Galicja z Olgą → `#38` [C2]; Kreta rodzinnie z Neckermannem → `#55` [kompletna]; Samos Hani z Gosią → `#12` [kompletna]; Niemcy / Arnsberg / wizyta u Cioci Steni i na grobie Wujka → `#13` [A2]; 1 z 3 wizyt w Berlinie → `#33` [kompletna]; wszystkie 4 wyjazdy Hani i Baśki — Ryga `#19`, Lizbona `#11`, Dublin `#60`, Praga `#68` — przeniesione do sekcji F jako w pełni domknięte.)*
 
 ### D1. Wyjazdy wakacyjne i rodzinne — Europa (35)
 
@@ -234,3 +235,14 @@ Nie wchodzą w główną pulę braków (`is_description_complete = true`), ale w
 - `#31` · `2023-09-12`–`2023-09-14` (3 dni) · **OPER8IT w Gdyni** — 2 miejsca (`Gdynia`, `Gdańsk`), brak oceny.
 - `#35` · `2022-11-06`–`2022-11-08` (3 dni) · **Kolejne szkolenie w Krakowie** — 1 miejsce (`Kraków`), brak oceny.
 - `#37` · `2020-07-22`–`2020-07-29` (8 dni) · **Tydzień na Santorini Hani i Jarka** — 30 miejsc (bogata trasa), brakuje tylko oceny.
+
+---
+
+## F. Domknięte ostatnio (archiwum zamkniętych pozycji)
+
+Usunięte z otwartego backlogu po pełnej weryfikacji w Google Photos, Gmailu i OpenStreetMap (0 braków GPS/opisów):
+
+- [x] **#19** · `2024-05-28`–`2024-06-01` (5 dni) · **Hania i Baśka w Rydze** — 41 wpisów / 37 miejsc, 5/5 dni, Ryanair `SPHHWT`, `Apartament przy Laipu iela 5` (zamknięta 2026-12-21).
+- [x] **#11** · `2025-01-13`–`2025-01-17` (5 dni) · **Hania z Baśką w Lizbonie** — 46 wpisów / 44 miejsca, 5/5 dni, Ryanair `AMEL9M`, `Be Poet Baixa Hotel` (zamknięta 2026-12-21).
+- [x] **#60** · `2026-01-12`–`2026-01-17` (6 dni) · **Dublin i Klify Moheru** — 42 wpisy / 40 miejsc, 6/6 dni, Ryanair `NPPV9L`, `Motel One Dublin` (zamknięta 2026-12-20, doprecyzowana 2026-12-21).
+- [x] **#68** · `2026-06-16`–`2026-06-20` (5 dni, w tym nocleg przedwylotowy w Gdańsku) · **Hania i Baśka w Pradze** — 48 wpisów / 46 miejsc, 5/5 dni, `Hi Hotel Gdansk Airport` + `Prague Roof Apartments`, koszt `3 967,72 PLN` i wspomnienia uzupełnione (zamknięta 2026-12-20, doprecyzowana 2026-12-21).

@@ -10,6 +10,30 @@ Krotki stan projektu dla nowych sesji. Szczegoly historyczne zostaja w
   Temat PARKING; zakres i technologia nie sa zatwierdzone. Nie rozpoczynac
   realizacji do powrotu uzytkownika do tematu.
 
+- 2026-12-21: wykonano pełną weryfikację Gmail dla wszystkich 4 ostatnich
+  wyjazdów Hani i Baśki (`#19`, `#11`, `#60`, `#68`) oraz zsynchronizowano
+  `TRAVELS_BACKLOG.md` z żywą bazą Neon (56 aktywnych podróży: 27 kompletnych,
+  29 niekompletnych po odhaczeniu `#4 Workation w Trapani` w C3; wszystkie 4
+  wyjazdy Hani usunięte z otwartego backlogu i zebrane w archiwalnej sekcji F):
+  - `#19` (Ryga) i `#11` (Lizbona): 100% zgodne z Gmailem (`SPHHWT` 803,70 PLN,
+    `AMEL9M` 1 367,48 PLN, polisa PZU z 11.01.2025; noclegi poza skrzynką Jarka).
+  - `#60` (Dublin): dopisano w `travels.notes` numer rezerwacji Ryanair `NPPV9L`
+    i cenę lotów `1 177,27 PLN` (reszta 100% zgodna z aktualizacją `Motel One
+    Dublin` `5543946672`, `1 081 EUR`).
+  - `#68` (Praga): znaleziono w Gmailu nocleg przedwylotowy z 16 na 17.06.2026
+    w **Hi Hotel Gdansk Airport** (Booking `5350579422`, ul. Spadochroniarzy 32,
+    2 pokoje 1-os., `593,56 PLN`) — dodano pełną lokalizację `#1080` (GPS
+    `54.38970, 18.47398`), podpięto do `#68`, rozszerzono `start_date` na
+    `2026-06-16` (**48 wpisów / 46 miejsc, 5/5 dni, 0 braków GPS**), dopisano
+    `apt 44` i gospodarzy w `Prague Roof Apartments` (`#971`) oraz usunięto
+    nieaktualną uwagę o brakującym koszcie/wspomnieniach (Jarek już je wpisał:
+    `3 967,72 PLN`). Backup w `scratch/backup_dublin_prague_refine.json`.
+  - **Zasada pracy (ustalona przez użytkownika):** dla wyjazdów Hani bez udziału
+    Jarka powyższy poziom opisów z Gmail + Google Photos + OSM jest w pełni
+    wystarczający do zamknięcia podróży; natomiast w wyjazdach, w których brał
+    udział Jarek (jak `Cesarskie Chiny`), opisy pobytów/miejsc Jarek uzupełnia
+    osobno.
+
 - 2026-12-21: analogicznym przepływem (**Gmail + wizualny skan Google Photos z
   udostępniania partnerowi Hani + OpenStreetMap Nominatim**) w pełni
   uzupełniono i poprawiono w bazie Neon dwa wcześniejsze wyjazdy Hani i Baśki:
