@@ -31,8 +31,9 @@ Krotki stan projektu dla nowych sesji. Szczegoly historyczne zostaja w
     `Andechser am Dom`, `Stary Ratusz`, `Viktualienmarkt`).
   - Dodano 22 nowe kompletne lokalizacje ze zweryfikowanym WGS-84 GPS,
     wzbogacono istniejące `Poznań` (`#244`) i osierocony `Novotel München
-    Airport` (`#649`) — łącznie **35 wpisów / 27 unikalnych miejsc, 9/9 dni,
-    0 braków GPS** (backup w `scratch/backup_umbria_before.json`).
+    Airport` (`#649`) — łącznie **31 wpisów / 27 unikalnych miejsc, 0 braków
+    GPS** (model pojedynczego pobytu `19–25.10` w `Agriturismo Casa del Vento`,
+    bez powielania bazy w dniach stacjonarnych; backupy w `scratch/`).
   - Zaktualizowano `TRAVELS_BACKLOG.md` (57 podróży w bazie: 28 kompletnych, 29
     niekompletnych, 52 spoza bazy — usunięto `Perugia — obóz jogi (Hania)` z
     sekcji D1 i dodano `#69` do archiwum F). Brak zmian kodu aplikacji.
