@@ -10,6 +10,32 @@ Krotki stan projektu dla nowych sesji. Szczegoly historyczne zostaja w
   Temat PARKING; zakres i technologia nie sa zatwierdzone. Nie rozpoczynac
   realizacji do powrotu uzytkownika do tematu.
 
+- 2026-12-21: utworzono w bazie Neon i domknięto nową podróż `#69` (**Hania w
+  Umbrii: joga, konie i Monachium**, `2025-10-18`–`2025-10-26`, 9 dni,
+  `Wakacje`, uczestnicy: Hania `#2`, Mariolka `#25`, ocena `4.5`, loty `4`
+  Lufthansa / Air Dolomiti `ZYLH7J` POZ↔MUC↔AOI, `is_description_complete =
+  true`, koszt `NULL` i wspomnienia `NULL` do dopisania przez Jarka):
+  - Ustalono z Gmaila (rezerwacje Booking, karty pokładowe Lufthansa/Air
+    Dolomiti, bilet parkingowy Flowbird z Jeżyc / ul. Polna, paragon Ubera z
+    `3 Maja 47` pod `Bukowską 350`) oraz pełnego skanu Google Photos (18–26.10):
+    nocleg przedwylotowy w `Comm Hotel Poznań Airport` (`6804103408`,
+    `278,64 PLN`) po obiedzie na Jeżycach i koktajlach w `Iluzja Cocktail Bar`,
+    tygodniowy obóz „Joga i Konie w Umbrii” w `Agriturismo Casa del Vento`
+    (`Località Porziano 84`, koło Asyżu) z wycieczkami do `Spello` (`Torri di
+    Properzio`, `Bar Giardino Bonci`), `Asyżu` (`Il Baccanale Hosteria Nova`,
+    `Rocca Maggiore`, `Bazylika św. Franciszka`), na `Monte Subasio` (`Fossa
+    Cieca`, szlak `350 CAI`) i do `Eremo delle Carceri`, a na powrocie nocleg w
+    istniejącym `Novotel München Airport` (`#649`, `6955617681`, `158 EUR`) i
+    wieczorne centrum `Monachium` (`Marienplatz`, `Nowy Ratusz`, `Frauenkirche`,
+    `Andechser am Dom`, `Stary Ratusz`, `Viktualienmarkt`).
+  - Dodano 21 nowych kompletnych lokalizacji ze zweryfikowanym WGS-84 GPS,
+    wzbogacono istniejące `Poznań` (`#244`) i osierocony `Novotel München
+    Airport` (`#649`) — łącznie **34 wpisy / 26 unikalnych miejsc, 9/9 dni,
+    0 braków GPS** (backup w `scratch/backup_umbria_before.json`).
+  - Zaktualizowano `TRAVELS_BACKLOG.md` (57 podróży w bazie: 28 kompletnych, 29
+    niekompletnych, 52 spoza bazy — usunięto `Perugia — obóz jogi (Hania)` z
+    sekcji D1 i dodano `#69` do archiwum F). Brak zmian kodu aplikacji.
+
 - 2026-12-21: wykonano pełną weryfikację Gmail dla wszystkich 4 ostatnich
   wyjazdów Hani i Baśki (`#19`, `#11`, `#60`, `#68`) oraz zsynchronizowano
   `TRAVELS_BACKLOG.md` z żywą bazą Neon (56 aktywnych podróży: 27 kompletnych,

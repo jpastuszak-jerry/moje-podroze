@@ -15,13 +15,13 @@ Plik aktualizowany na bieżąco (nie zastępuje roadmapy technicznej w `BACKLOG.
 
 | Kategoria | Liczba |
 |---|---:|
-| Aktywne podróże w bazie ogółem | **56** |
-| Oznaczone jako kompletne (`is_description_complete = true`) | **27** |
+| Aktywne podróże w bazie ogółem | **57** |
+| Oznaczone jako kompletne (`is_description_complete = true`) | **28** |
 | Niekompletne w bazie (`is_description_complete = false`) | **29** |
 | — w tym: **A. Puste placeholdery (0 miejsc)** | 10 |
 | — w tym: **B. Lekkie placeholdery (1–5 miejsc)** | 8 |
 | — w tym: **C. Szablony i podróże w trakcie (7–102 wpisy miejsc)** | 11 |
-| **D. Wycieczki spoza bazy (do dopisania z pamięci)** | **53** |
+| **D. Wycieczki spoza bazy (do dopisania z pamięci)** | **52** |
 
 ---
 
@@ -144,17 +144,16 @@ Mają już rozbudowany szkielet albo sporo wpisów z importów, ale nadal czekaj
 
 ---
 
-## D. Wycieczki spoza bazy (do dopisania z pamięci) (53)
+## D. Wycieczki spoza bazy (do dopisania z pamięci) (52)
 
 Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do bazy.
 
 *(Potwierdzone duplikaty pominięte w sekcji D, bo już są w bazie: Gran Canaria z Romanem i Agnieszką → `#39` [B]; Sztokholm z Olgą 2024 → `#16` [C2]; Tropea → `#34` [kompletna]; Sewilla + Portugalia + UK + północne Włochy z Pudełkami → `#9` [C3]; Pueblos Blancos + Sewilla z Beatą → `#40` [C2]; Madryt i Galicja z Olgą → `#38` [C2]; Kreta rodzinnie z Neckermannem → `#55` [kompletna]; Samos Hani z Gosią → `#12` [kompletna]; Niemcy / Arnsberg / wizyta u Cioci Steni i na grobie Wujka → `#13` [A2]; 1 z 3 wizyt w Berlinie → `#33` [kompletna]; wszystkie 4 wyjazdy Hani i Baśki — Ryga `#19`, Lizbona `#11`, Dublin `#60`, Praga `#68` — przeniesione do sekcji F jako w pełni domknięte.)*
 
-### D1. Wyjazdy wakacyjne i rodzinne — Europa (35)
+### D1. Wyjazdy wakacyjne i rodzinne — Europa (34)
 
-**Włochy (7)**
+**Włochy (6)**
 - [ ] **Grosseto #3 i Siena** · `listopad 2026` *(trzeci wyjazd do Grosseto, przy okazji zwiedzanie Sieny)*
-- [ ] **Perugia — obóz jogi (Hania)** · `ok. październik 2025` · uczestnicy: Hania
 - [ ] **Rzym z Hanią** · `2025` · uczestnicy: Hania, Jarek
 - [ ] **Trapani — pierwszy raz** · `ok. 2015` *(wg wspomnień z `#4` ok. 10 lat przed 2025)* · uczestnicy: Hania, Jarek
 - [ ] **Rzym — pierwszy raz z całą rodziną i małą Miedziówną** · `termin do ustalenia`
@@ -246,3 +245,4 @@ Usunięte z otwartego backlogu po pełnej weryfikacji w Google Photos, Gmailu i 
 - [x] **#11** · `2025-01-13`–`2025-01-17` (5 dni) · **Hania z Baśką w Lizbonie** — 46 wpisów / 44 miejsca, 5/5 dni, Ryanair `AMEL9M`, `Be Poet Baixa Hotel` (zamknięta 2026-12-21).
 - [x] **#60** · `2026-01-12`–`2026-01-17` (6 dni) · **Dublin i Klify Moheru** — 42 wpisy / 40 miejsc, 6/6 dni, Ryanair `NPPV9L`, `Motel One Dublin` (zamknięta 2026-12-20, doprecyzowana 2026-12-21).
 - [x] **#68** · `2026-06-16`–`2026-06-20` (5 dni, w tym nocleg przedwylotowy w Gdańsku) · **Hania i Baśka w Pradze** — 48 wpisów / 46 miejsc, 5/5 dni, `Hi Hotel Gdansk Airport` + `Prague Roof Apartments`, koszt `3 967,72 PLN` i wspomnienia uzupełnione (zamknięta 2026-12-20, doprecyzowana 2026-12-21).
+- [x] **#69** · `2025-10-18`–`2025-10-26` (9 dni) · **Hania w Umbrii: joga, konie i Monachium** — uczestnicy: Hania, Mariolka (`#25`), 4 loty (`ZYLH7J` POZ↔MUC↔AOI), 34 wpisy / 26 miejsc, 9/9 dni, `Comm Hotel Poznań Airport` + `Agriturismo Casa del Vento` + `Novotel München Airport`, ocena `4.5`, koszt i wspomnienia do dopisania przez Jarka (utworzona i zamknięta 2026-12-21).
