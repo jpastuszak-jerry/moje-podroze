@@ -3,7 +3,7 @@
 Robocza lista kontrolna do śledzenia postępu uzupełniania i dopisywania podróży w bazie Neon.
 Plik aktualizowany na bieżąco (nie zastępuje roadmapy technicznej w `BACKLOG.md`).
 
-**Ostatni przegląd bazy:** 2026-12-20
+**Ostatni przegląd bazy:** 2026-12-21
 
 ## Legenda statusów
 
@@ -147,7 +147,7 @@ Mają już rozbudowany szkielet albo sporo wpisów z importów, ale nadal czekaj
 
 Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do bazy.
 
-*(Potwierdzone duplikaty / domknięte pominięte w sekcji D, bo już są w bazie: Gran Canaria z Romanem i Agnieszką → `#39` [B]; Sztokholm z Olgą 2024 → `#16` [C2]; Tropea → `#34` [kompletna]; Sewilla + Portugalia + UK + północne Włochy z Pudełkami → `#9` [przeniesiona do C3]; Pueblos Blancos + Sewilla z Beatą → `#40` [C2]; Madryt i Galicja z Olgą → `#38` [C2]; Kreta rodzinnie z Neckermannem → `#55` [kompletna]; Samos Hani z Gosią → `#12` [kompletna]; Niemcy / Arnsberg / wizyta u Cioci Steni i na grobie Wujka → `#13` [A2]; 1 z 3 wizyt w Berlinie → `#33` [kompletna]; Hania i Baśka w Rydze 2024 → `#19` [kompletna/E]; Hania z Baśką w Lizbonie 2025 → `#11` [kompletna]; Dublin i Klify Moheru Hani i Basi 2026 → `#60` [kompletna]; Hania i Baśka w Pradze 2026-06-17–20 → `#68` [kompletna, koszt/wspomnienia do dołożenia].)*
+*(Potwierdzone duplikaty / domknięte pominięte w sekcji D, bo już są w bazie: Gran Canaria z Romanem i Agnieszką → `#39` [B]; Sztokholm z Olgą 2024 → `#16` [C2]; Tropea → `#34` [kompletna]; Sewilla + Portugalia + UK + północne Włochy z Pudełkami → `#9` [przeniesiona do C3]; Pueblos Blancos + Sewilla z Beatą → `#40` [C2]; Madryt i Galicja z Olgą → `#38` [C2]; Kreta rodzinnie z Neckermannem → `#55` [kompletna]; Samos Hani z Gosią → `#12` [kompletna]; Niemcy / Arnsberg / wizyta u Cioci Steni i na grobie Wujka → `#13` [A2]; 1 z 3 wizyt w Berlinie → `#33` [kompletna]; Hania i Baśka w Rydze 2024 → `#19` [kompletna, 41 wpisów / 37 miejsc]; Hania z Baśką w Lizbonie 2025 → `#11` [kompletna, 46 wpisów / 44 miejsca]; Dublin i Klify Moheru Hani i Basi 2026 → `#60` [kompletna]; Hania i Baśka w Pradze 2026-06-17–20 → `#68` [kompletna, koszt/wspomnienia do dołożenia].)*
 
 ### D1. Wyjazdy wakacyjne i rodzinne — Europa (35)
 
@@ -231,7 +231,6 @@ Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do b
 Nie wchodzą w główną pulę braków (`is_description_complete = true`), ale warto je mieć na oku:
 
 - `#8` · `2013-07-04`–`2013-07-07` (4 dni) · **City Break w Zadarze** — tylko 1 miejsce (`Zadar`), brak kosztu.
-- `#19` · `2024-05-28`–`2024-06-01` (5 dni) · **Hania i Baśka w Rydze** — tylko 2 miejsca (`Ryga`, `Jurmała`).
 - `#31` · `2023-09-12`–`2023-09-14` (3 dni) · **OPER8IT w Gdyni** — 2 miejsca (`Gdynia`, `Gdańsk`), brak oceny.
 - `#35` · `2022-11-06`–`2022-11-08` (3 dni) · **Kolejne szkolenie w Krakowie** — 1 miejsce (`Kraków`), brak oceny.
 - `#37` · `2020-07-22`–`2020-07-29` (8 dni) · **Tydzień na Santorini Hani i Jarka** — 30 miejsc (bogata trasa), brakuje tylko oceny.

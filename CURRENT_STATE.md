@@ -10,6 +10,40 @@ Krotki stan projektu dla nowych sesji. Szczegoly historyczne zostaja w
   Temat PARKING; zakres i technologia nie sa zatwierdzone. Nie rozpoczynac
   realizacji do powrotu uzytkownika do tematu.
 
+- 2026-12-21: analogicznym przepływem (**Gmail + wizualny skan Google Photos z
+  udostępniania partnerowi Hani + OpenStreetMap Nominatim**) w pełni
+  uzupełniono i poprawiono w bazie Neon dwa wcześniejsze wyjazdy Hani i Baśki:
+  - `#11` (`Hania z Baśką w Lizbonie`, `2025-01-13`–`2025-01-17`, loty Ryanair
+    `AMEL9M` `FR9575`/`FR9574` POZ ↔ LIS, `1 367,48 PLN`, nocleg `Be Poet Baixa
+    Hotel` przy `Rua Augusta 220` z salą śniadaniową `Al Dante`): dodano 34 nowe
+    kompletne lokalizacje (w tym `Port Lotniczy Poznań-Ławica`, `Port lotniczy
+    Lizbona`, zabytki Baixy/Alfamy/Mourarii/Graçy/Bairro Alto/Chiado, `Cascais`
+    z `Praia da Rainha`, `Farol de Santa Marta`, `Boca do Inferno` i `O Pescador`,
+    `Time Out Market`, `Museu Nacional do Azulejo`, `Martinho da Arcada`, `Café
+    A Brasileira`, `Cervejaria O Trevo`, `The Folks Blue Street`, `Tasca
+    Zebras`), wzbogacono i poprawiono typy/opisy 10 istniejących miejsc (m.in.
+    `Lizbona`, `Cascais`, `Kościół św. Dominika`, `Targ Złodziei`, `Casa do
+    Alentejo`, `Cmentarz Prazeres`) wraz z przypisaniem ich właściwych dat ze
+    zdjęć zamiast zbiorczego `2025-01-15`, dopisano pełny spis dni w
+    `travels.notes` (**46 wpisów / 44 unikalne miejsca, 5/5 dni, 0 braków GPS**).
+  - `#19` (`Hania i Baśka w Rydze`, `2024-05-28`–`2024-06-01`, loty Ryanair
+    `SPHHWT` `FR6370`/`FR6371` GDN ↔ RIX, `803,70 PLN`, nocleg `Apartament przy
+    Laipu iela 5` w zabytkowej kamienicy z 1760 r. `ANNO MDCCLX` w Vecrīdze):
+    dodano 34 nowe kompletne lokalizacje (w tym `Port lotniczy Ryga`, `Vecrīga`,
+    `Dom Bractwa Czarnogłowych`, `Park Bastejkalns`, `Park Esplanāde`, `Park
+    Kronvalda`, `Łotewska Akademia Nauk / Panorama Riga`, `Hala Targowa / ryski
+    food court`, `Katedra Ryska`, `Kościół św. Piotra`, `Trzej Bracia`, `Alberta
+    iela`, rejs po `Kanale Miejskim i Dźwinie`, oba wyjazdy do `Jurmały` 30–31.05
+    z `Majori`, `Jomas iela`, `Plażą w Jurmale`, `Dukāts`, `Dubulti`, `Willą
+    Morberga` i `Dzintari`, a także lokale `Molberts`, `Rozengrāls`, `Cruffins`,
+    `The Good Father`, `Neiburgs`, `Rocket Bean`), podpięto istniejące lotnisko
+    w Gdańsku (`#776`), wzbogacono `Rygę` (`#39`) i `Jurmałę` (`#40`) oraz
+    zapisano spis dni w `travels.notes` (**41 wpisów / 37 unikalnych miejsc,
+    5/5 dni, 0 braków GPS**).
+  - Backup przed zmianą w `scratch/backup_lisbon_riga_before.json`; zaktualizowano
+    `TRAVELS_BACKLOG.md` (usunięto `#19` z lekkiej sekcji E). Brak zmian kodu
+    aplikacji.
+
 - 2026-12-20: przetestowano i wdrożono nowy, szybki przepływ uzupełniania bazy
   z **Gmail + wizualny skan Google Photos (Udostępnianie partnerowi Hani) +
   OpenStreetMap Nominatim** na dwóch wyjazdach Hani i Baśki:
