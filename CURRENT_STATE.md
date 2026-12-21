@@ -19,7 +19,8 @@ Krotki stan projektu dla nowych sesji. Szczegoly historyczne zostaja w
     Dolomiti, bilet parkingowy Flowbird z Jeżyc / ul. Polna, paragon Ubera z
     `3 Maja 47` pod `Bukowską 350`) oraz pełnego skanu Google Photos (18–26.10):
     nocleg przedwylotowy w `Comm Hotel Poznań Airport` (`6804103408`,
-    `278,64 PLN`) po obiedzie na Jeżycach i koktajlach w `Iluzja Cocktail Bar`,
+    `278,64 PLN`) po obiedzie w `Owcy Całej` na Jeżycach (`ul. Szamarzewskiego 1`)
+    i koktajlach w `Iluzja Cocktail Bar`,
     tygodniowy obóz „Joga i Konie w Umbrii” w `Agriturismo Casa del Vento`
     (`Località Porziano 84`, koło Asyżu) z wycieczkami do `Spello` (`Torri di
     Properzio`, `Bar Giardino Bonci`), `Asyżu` (`Il Baccanale Hosteria Nova`,
@@ -28,9 +29,9 @@ Krotki stan projektu dla nowych sesji. Szczegoly historyczne zostaja w
     istniejącym `Novotel München Airport` (`#649`, `6955617681`, `158 EUR`) i
     wieczorne centrum `Monachium` (`Marienplatz`, `Nowy Ratusz`, `Frauenkirche`,
     `Andechser am Dom`, `Stary Ratusz`, `Viktualienmarkt`).
-  - Dodano 21 nowych kompletnych lokalizacji ze zweryfikowanym WGS-84 GPS,
+  - Dodano 22 nowe kompletne lokalizacje ze zweryfikowanym WGS-84 GPS,
     wzbogacono istniejące `Poznań` (`#244`) i osierocony `Novotel München
-    Airport` (`#649`) — łącznie **34 wpisy / 26 unikalnych miejsc, 9/9 dni,
+    Airport` (`#649`) — łącznie **35 wpisów / 27 unikalnych miejsc, 9/9 dni,
     0 braków GPS** (backup w `scratch/backup_umbria_before.json`).
   - Zaktualizowano `TRAVELS_BACKLOG.md` (57 podróży w bazie: 28 kompletnych, 29
     niekompletnych, 52 spoza bazy — usunięto `Perugia — obóz jogi (Hania)` z
