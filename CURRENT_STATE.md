@@ -10,6 +10,372 @@ Krotki stan projektu dla nowych sesji. Szczegoly historyczne zostaja w
   Temat PARKING; zakres i technologia nie sa zatwierdzone. Nie rozpoczynac
   realizacji do powrotu uzytkownika do tematu.
 
+- 2026-12-27: zweryfikowano nowy przepływ ze zdjęciami Jarka w **iCloud Photos**
+  (`icloud.com/photos`, iPhone z pełnym GPS) — domknięto i doprecyzowano **trzy
+  podróże** w bazie Neon (łącznie `1 292` aktywne lokalizacje; 59 aktywnych
+  podróży: 28 kompletnych, 8 gotowych szkieletów, 23 niegotowe w bazie):
+  - **`#16` Jarek i Olga w Sztokholmie** (`2024-07-25`–`2024-07-28`, 4 dni,
+    `Wakacje`, Jarek `#1` + Olga `#4`, ocena `5.0`, koszt `5 147,38 PLN`,
+    `is_description_complete = false`, przeniesiona w `TRAVELS_BACKLOG.md` z 3B
+    do **2A**; backup `scratch/backup_stockholm16_before.json`):
+    - Z Gmaila (Wizz Air `YJKISZ` **GDN ↔ ARN**, `480 PLN`, `Flygbussarna`,
+      `Booking 4491549748` `Best Western Kom Hotel Stockholm`, rejs Strömma
+      `ZAJI89` `Under the Bridges of Stockholm`, bilety `Skansen` `1192528`)
+      i iCloud Photos z pełnym GPS dodano **21 nowych kompletnych lokalizacji**
+      (`#1302`–`#1322`, w tym `ARN`, `Best Western Kom Hotel Stockholm`,
+      `Solna` + `Strawberry Arena (Friends Arena) — 18. południk wschodni 18°E`
+      z GPS `59.37309, 17.99992`, `Gamla Stan`, `Stortorget`, `Mårten Trotzigs
+      gränd`, `Riddarholmen`, `Stacja metra Stadion`, `Kungsträdgården`,
+      `Strömkajen`, `Djurgården`, `Gröna Lund`, `Hötorgshallen`, `Södermalm`,
+      `Monteliusvägen`, `Zamek Królewski`, `Belgian Bakery`, `Café Schweizer`,
+      `Taco Bar`, `Cityterminalen`).
+    - Rozwiązano wszystkie wątpliwości z 24.12 i z importu Revolut: `#634
+      Mamaokami` potwierdzono jako **`MamaWolf (Mamaokami)`** (`Timmermansgatan
+      15`, Södermalm, `59.31888, 18.05993`, 27.07 wieczór), `#630 CH Thai Asia
+      Mat` i `#632 Oooh Gelato` potwierdzono jako stoiska na `#623 Streetfood
+      Festival Stockholm` w Anna Lindhs park (`26.07`), `#627 Le Mirage` jako
+      butik przy `Västerlånggatan 29` (`28.07`), a 3 puste artefakty adresów
+      firmowych (`#629 Furusund`, `#631 Ekerö`, `#633 Nacka Strand`) oznaczono
+      soft-delete (`deleted_at`).
+    - Skorygowano opóźnienia księgowania Revolut na właściwe dni wizyt z
+      zachowaniem nietkniętych wszystkich 16 dotychczasowych notatek Revolut w
+      `travel_locations.notes` (26 nowych wpisów z pustym `notes`) — łącznie
+      **42 wpisy / 38 unikalnych miejsc, 4/4 dni, 0 braków GPS**.
+  - **`#61` Deszczowe i chłodne Brindisi** (`2026-02-10`–`2026-02-14`, 5 dni,
+    `Wakacje`, Jarek `#1` + Hania `#2`, ocena `4.0`, koszt `4 276,68 PLN`,
+    `is_description_complete = false`, przeniesiona w `TRAVELS_BACKLOG.md` z 3C
+    do **2A**; backupy `scratch/backup_brindisi61_before.json` i
+    `backup_brindisi61_before_icloud_refine.json`):
+    - Najpierw zbudowano szkielet z Gmaila (Wizz Air `YW658T` **WMI ↔ BDS**,
+      `568,09 PLN` z `Lider Parking Modlin`, `Booking 6395261392` `Bed and
+      Breakfast Station`) i Google Photos Hani, a następnie zweryfikowano go
+      ze zdjęciami Jarka w iCloud Photos (iPhone 13 z GPS): dodano łącznie
+      **43 nowe kompletne lokalizacje** (`#1243`–`#1285`, m.in. `WMI`, `BDS`,
+      `Taranto`, `My Poké (Poke U Poke)`, `Piazza del Ferrarese`, `Teatro
+      Margherita`, `Castello Normanno-Svevo di Bari`, `Bar Europa Bistrot`,
+      `La Locanda del Porto`, `FAO 37`, `Bar Ausonia`, `Nicanto`, `Tempio
+      Dorico`), wzbogacono 5 istniejących (`#321`, `#323`, `#332`, `#603 Bar
+      Betty` + GPS, `#605 Cafe Do Mar` + GPS) i poprawiono adres `Caffè
+      Continental 33` (`Corso Umberto I 33`).
+    - Skorygowano 1-dniowe opóźnienia księgowania Revolut dla `#603 Bar Betty`
+      (`12.02` → `11.02`) i `#605 Cafe Do Mar` (`14.02` → `13.02`), zachowując
+      nietknięte wszystkie 4 dotychczasowe notatki w `travel_locations.notes`
+      (osobisty opis przy `#332` + 3 surowe wpisy Revolut) oraz puste `notes`
+      dla wszystkich 52 nowych wpisów — łącznie **56 wpisów / 50 unikalnych
+      miejsc, 5/5 dni, 0 braków GPS**.
+  - **`#65` Grosseto, Piza i … finanse** (`2026-10-08`–`2026-10-10`, 3 dni,
+    `Project ITALY`, samotny wyjazd Jarka `#1`, 4 loty, `is_description_complete
+    = false`, przeniesiona w `TRAVELS_BACKLOG.md` z 3D do **2A**; backup
+    `scratch/backup_grosseto65_before.json`):
+    - Z Gmaila i iCloud Photos (iPhone 17 Pro Max z pełnym GPS) odtworzono całą
+      trasę: loty **SAS** (Mytrip `1151-116-470`, `1 036,12 PLN`, **GDN ↔ CPH
+      ↔ PSA**, w tym powrotne `SK 0698` i `SK 753`; tranzytowe lotnisko
+      Kopenhaga `CPH` celowo niepodpięte jako kraj odwiedzony i odnotowane w
+      `travels.notes`), nocleg `La Locanda Chic B&B` (`Booking 5683006204`,
+      `Via Goffredo Mameli 3`, `151 EUR`), spotkanie finansowe/hipoteczne
+      `09.10` o `16:00` przy `Via Tripoli 109/A` (Matteo Evangelisti, Katarzyna
+      Malinowska), pociąg powrotny Trenitalia `Regionale 18300` (`10.10`,
+      `Grosseto 11:37 → Pisa Centrale 13:29`, `15,10 EUR`).
+    - Wykorzystano **17 istniejących lokalizacji** (Gdańsk, GDN, Piza, PSA,
+      Grosseto, `Trattoria Da Maria`, zabytki Grosseto i Pizy z `#70`) i dodano
+      **16 nowych kompletnych lokalizacji** (`#1286`–`#1301`: `La Locanda Chic
+      B&B`, `Basilica del Sacro Cuore di Gesù`, `Piazza Fratelli Rosselli`,
+      `Bar La Vasca dal 1966`, `Essenza`, `Hashtag Cafè`, `Osteria del Mercato`,
+      `Pasticceria Corsini`, `Pisa Centrale`, `Mural Tuttomondo`, `Corso Italia
+      w Pizie`, `Chiesa di San Michele in Borgo`, `Chiesa di San Sisto`,
+      `Osteria I Santi`, `Cavalieri Specialty Coffee`, `Chiesa di Santa Maria
+      della Spina`) — łącznie **38 wpisów / 33 unikalne miejsca, 3/3 dni, 0
+      braków GPS**, puste `travel_locations.notes` (`0/38`) na osobiste opisy
+      Jarka, pełna logistyka i spis dni w `travels.notes`. Brak zmian kodu
+      aplikacji.
+
+- 2026-12-26: utworzono w bazie Neon ramowy rekord nowej podróży `#71`
+  (**Wyprawa na Kubę**, `2016-02-05`–`2016-02-22`, 18 dni, `Wakacje`, ocena
+  `4.5`, loty `4`, `has_photo_album = true`, koszt `0.00 PLN`,
+  `is_description_complete = false`, `reflections = NULL`, puste
+  `travel_locations.notes`; uczestnicy: Jarek `#1`, Hania `#2`, Ania Rzeszko
+  `#18`, Marek Rzeszko `#19`):
+  - Dodano kraj **Kuba** (`#48`) w tabeli `countries`.
+  - Dodano niepodpięte lotnisko tranzytowe **Port lotniczy Moskwa-Szeremietiewo
+    (Sheremetyevo International Airport)** (`#1178`, `lotnisko`, `Rosja #8`,
+    GPS `55.97609, 37.42380`, pełny opis i metryczka) — celowo bez podpięcia do
+    `#71` (`0` wizyt dla Rosji w statystykach), gotowe na przyszłą flagę
+    `is_transit`; przesiadki WAW↔SVO↔HAV odnotowane w `travels.notes`.
+  - Dodano **19 kompletnych lokalizacji na Kubie** (`#1179`–`#1197`, 0 braków
+    GPS, dwuakapitowe opisy `address`, metryczki `notes`, hierarchia):
+    `Hawana` (`#1179`), `Port lotniczy Hawana im. José Martí` (`#1180`, pod
+    `Hawana`), `Palma Rubia` (`#1181`), `Viñales` (`#1182`), `Playa Larga`
+    (`#1183`), `Playa Girón` (`#1184`), `Cienfuegos` (`#1185`), `Playa Rancho
+    Luna` (`#1186`, pod `Cienfuegos`), `El Nicho` (`#1187`), `Trinidad`
+    (`#1188`), `Torre de Manaca Iznaga` (`#1189`, pod `Trinidad`), `Finca
+    Guachinango` (`#1190`, pod `Trinidad`), `Playa Ancón` (`#1191`, pod
+    `Trinidad`), `Santiago de Cuba` (`#1192`), `Gran Piedra` (`#1193`, pod
+    `Santiago de Cuba`), `Cafetal La Isabelica` (`#1194`, pod `Santiago de
+    Cuba`), `Castillo de San Pedro de la Roca (Castillo del Morro)` (`#1195`,
+    pod `Santiago de Cuba`), `El Verraco` (`#1196`, pod `Santiago de Cuba`)
+    oraz `Varadero` (`#1197`).
+  - Podpięto **75 wpisów / 65 unikalnych miejsc** (z istniejącą `Warszawą #265`
+    i `Lotniskiem Chopina #896`, 18/18 dni pokrytych zakresem ramowej trasy)
+    oraz zapisano spis dni, lotów i sekcję przewodniczki **Carolina Núñez
+    Cuesta** w `travels.notes` (backupy w `scratch/`).
+  - `2016-02-06` (Hawana — dzień 1): dodano 3 kompletne lokalizacje ze
+    zweryfikowanym WGS-84 GPS (`#1198`–`#1200`) i podpięto do `#71`
+    (`visit_order` 3–5 po `HAV` i `Hawana`): `Stare Miasto w Hawanie (La Habana
+    Vieja)` (`#1198`, `dzielnica`, pod `Hawana`, `23.13610, -82.35293`), `Casa
+    Azul (Azul Habana)` (`#1199`, `apartament`, Calle Habana 54, pod `#1198`,
+    `06.02–09.02`, `23.14239, -82.35519`) oraz `El del Frente` (`#1200`,
+    `restauracja`, Calle O'Reilly 303, pod `#1198`, `23.13927, -82.35329` —
+    spotkanie z przewodniczką Caroliną Núñez Cuestą); odnotowano noc spędzoną
+    na lotnisku Moskwa-Szeremietiewo.
+  - `2016-02-07` (Hawana — dzień 2): dodano 27 kompletnych lokalizacji ze
+    zweryfikowanym WGS-84 GPS OSM (`#1202`–`#1228`) i podpięto 28 wizyt dnia
+    (`visit_order` 1–28, w tym ponowne `El del Frente #1200`): rano samodzielny
+    spacer po `La Habana Vieja` (`Plaza de la Catedral`, `Archikatedra
+    Niepokalanego Poczęcia NMP w Hawanie`, `Pomnik Antonio Gadesa`, `Plaza de
+    Armas`, `Palacio de los Capitanes Generales (Casa de Gobierno)`, drewniana
+    `Calle de Madera (Calle Tacón)`, `Castillo de la Real Fuerza`, `El
+    Templete`, `Hotel Ambos Mundos`, `Café Bohemia`, `Restaurante Paladar El
+    Cubano` przy Muralla 309); po południu zwiedzanie z Caroliną (`El Malecón`
+    z widokiem na El Morro, `Pomnik Francisco de Mirandy`, `Parque 13 de
+    Marzo`, `Muzeum Rewolucji`, `Sloppy Joe's Bar`, `Pomnik José Martíego w
+    Parque Central`, `El Capitolio`, `Palacio de los Condes de Jaruco`, `Plaza
+    Vieja`, `Antigua Cámara de Representantes`, `Casa Gaia`, `Coche Mambí`,
+    `Plaza de San Francisco de Asís`, `Terminal Sierra Maestra`, `Convento de
+    San Francisco de Asís`, `Pomnik Fray Junípero Serry` oraz ponownie `El del
+    Frente`).
+  - `2016-02-08` (Hawana — dzień 3): dodano 14 kompletnych lokalizacji ze
+    zweryfikowanym WGS-84 GPS OSM (`#1229`–`#1242`) i podpięto 19 wizyt dnia
+    (`visit_order` 1–19, w tym 5 ponownych): `Droguería Johnson`, ponownie
+    `Plaza Vieja`, ulice `Calle Mercaderes`, `Calle Santa Clara`, `Calle San
+    Ignacio`, `Mercado Artesanal San José (Almacenes San José)`, `Restaurante
+    Los Nardos`, `Parque de la Fraternidad` (objazd zabytkowym samochodem),
+    `Barrio Chino`, `Plaza de la Revolución`, `Vedado`, `Calle 23 (La Rampa)`
+    (wypożyczenie białego chińskiego BYD na objazd po Kubie), ponownie `El
+    Malecón`, `Ambasada Stanów Zjednoczonych w Hawanie`, `Hotel Nacional de
+    Cuba`, ponownie `Plaza de la Catedral`, `El Templete`, zwiedzanie `Castillo
+    de la Real Fuerza` oraz wieczorem `Máximo Mojito Bar` (Calle Cuba 6).
+  - Zaktualizowano `TRAVELS_BACKLOG.md` (59 aktywnych podróży w bazie: 28
+    kompletnych, 5 gotowych szkieletów, 26 niegotowych w bazie — przeniesiono
+    `Kuba` z 3E do 3B jako `#71`; 50 spoza bazy; łącznie 1 215 aktywnych
+    lokalizacji). Następny krok w kolejnej sesji: uzupełnianie `#71` od dnia
+    `2016-02-09` (wyjazd białym BYD z Hawany w kierunku `Palma Rubia` i
+    `Viñales`). Brak zmian kodu aplikacji.
+
+- 2026-12-24: wykonano losową partię 50 niekompletnych / nieustandaryzowanych
+  miejsc w bazie Neon (uproszczone podejście: pewne rekordy zaktualizowane od
+  razu, wątpliwe odłożone do wspólnej decyzji z użytkownikiem):
+  - Zaktualizowano **48 z 50 miejsc** (dwuakapitowe opisy w `address`, pełne
+    metryczki `notes` z `Nazwa:`/`Adres:`/`Region:`/`GPS:`/`Typ:`, zachowane
+    100% wpisów Revolut/Booking/osobistych):
+    - **11 nowych zweryfikowanych WGS-84 GPS**: `#196` (`Świątynia Odpoczywającego
+      Buddy / Wat Pho`), `#648` (`Domus Viola in San Giovanni`), `#650` (`Żurawi
+      Jar`), `#651` (`Clarion Hotel Helsinki Airport`), `#654` (`Mazarassai`),
+      `#660` (`Pocanic's apartment` — punkt orientacyjny Tomići/Dobrota przy
+      plaży Virtu), `#667` (`Poggiamico Guest House`), `#673` (`Casa BuonVento`),
+      `#692` (`Marcelin Apartments Poznań`), `#694` (`Art Nouveau Centre`) oraz
+      `#695` (`Campanile Varsovie / Warszawa`).
+    - **3 korekty istniejącego GPS**: `#186` (`Voi` — korekta o **32,5 km** z
+      centroidu okręgu w buszu na centrum miasta `-3.39328, 38.56353`), `#151`
+      (`Cefalu` — ok. 550 m na historyczne centrum / Duomo `38.03981, 14.02359`)
+      oraz `#341` (`Zamek Sarny` — ok. 144 m na budynek pałacu `50.54615,
+      16.46255`). Poprawiono też literówkę wielkości litery w nazwie `#194`
+      (`Wielki Pałac Królewski w Bangkoku`).
+  - **2 miejsca wątpliwe pozostawione bez zmian na życzenie użytkownika (do
+    późniejszej naprawy, z zapisanymi ustaleniami)**:
+    - `#597` (`Clarion Hotel Helsinki`, Finlandia, `parent=Helsinki #6`, GPS
+      `60.15968, 24.92202` — śródmiejski hotel przy `Tyynenmerenkatu 2`,
+      Jätkäsaari): wpis pochodzi z Revolut `2025-07-28: Clarion Hotels / Nor -
+      Clarion Vaanta, Helsinki / 119,70 EUR`, co nazwą terminala (`Vaanta`) i
+      datą wymeldowania pokrywa się z **`#651 Clarion Hotel Helsinki Airport`**
+      (`Taivastie 3, Vantaa`, Booking `2025-07-27 -> 2025-07-28`, nr
+      `4614411429`, `€156.60`, ten sam wyjazd `#2 Helsinki, Tallin i Tartu`).
+      Prawdopodobnie do scalenia do `#651` (dopisanie linii Revolut, usunięcie
+      duplikatu wizyty z `#2`, soft-delete `#597`), chyba że była też wizyta w
+      hotelu w Jätkäsaari.
+    - `#634` (`Mamaokami`, Szwecja, `parent=Nacka Strand #633`, brak GPS, wyjazd
+      `#16 Jarek i Olga w Sztokholmie`): Revolut `2024-07-28: Mamaokami Ab /
+      Mamaokami Ab, Nacka Strand / 460,00 SEK`. `Fabrikörvägen 6, Nacka Strand`
+      to wyłącznie adres rejestrowy spółki `MamaOkami AB`, prowadzącej japońską
+      restaurację **MamaWolf** na Södermalm w Sztokholmie (`Timmermansgatan 15`,
+      GPS `59.31888, 18.05993`, dawniej `Krukmakargatan`); jednocześnie
+      niedziela `2024-07-28` była ostatnim dniem `Streetfood Festival Stockholm`
+      (GPS `59.30920, 18.09901` — jak przy `#624 Kanto STHLM`). Do rozstrzygnięcia
+      w przyszłości: restauracja `MamaWolf` na Södermalm czy stoisko na
+      festiwalu street food (w obu wariantach przepięcie pod `Sztokholm #617`).
+  - Stan aktywnych lokalizacji (`1 151`) po obu losowych partiach z 2026-12-24
+    (łącznie przejrzano `100` miejsc: **96 zaktualizowanych**, **4 wątpliwe
+    odłożone**):
+    - **Partia 2 (kolejne 50 losowych miejsc — 48 zaktualizowanych, 2 wątpliwe
+      odłożone)**:
+      - **6 nowych zweryfikowanych WGS-84 GPS**: `#458` (`Terpsi N Oia`,
+        Nikolaou Nomikou, Oia `36.46166, 25.37606`), `#663` (`UROCZY APARTAMENT
+        GDAŃSK 5 Wzgórz`, rejon ul. K. Porębskiego `54.31874, 18.58022`), `#668`
+        (`Le Camere di Mariú`, Via Damiani 39, Castellammare del Golfo
+        `38.02427, 12.88336`), `#675` (`Matriz Guest House`, Rua de Medeiros
+        Corrêa 10, Ribeira Grande `37.82410, -25.51784`), `#680` (`Hospedaje Los
+        Rosales`, Av. de Logroño 130, Barajas, Madryt `40.47653, -3.58215`) oraz
+        `#685` (`Villa Italiana`, ul. Morska 20, Gdynia `54.52350, 18.52114`).
+      - **6 istotnych korekt istniejącego GPS**: `#200` (`Kanchanaburi` miasto —
+        korekta o **54,5 km** z centroidu prowincji na miasto `14.02271,
+        99.53232`), `#130` (`Benedict` Berlin — korekta o **8,27 km** z
+        Prenzlauer Berg na `Uhlandstraße 49` w Wilmersdorf `52.49685,
+        13.32393`), `#141` (`Kraków` — korekta o **4,58 km** na Rynek Główny
+        `50.06150, 19.93711`), `#53` (`Marathokampos` — korekta o **2,7 km** z
+        górskiej wsi na nadmorską `Votsalakia / Kampos Marathokampou` `37.70803,
+        26.67107`, gdzie mieszkała Hania), `#237` (`Bydgoszcz` — korekta o
+        **2,13 km** na Stary Rynek `53.12196, 18.00027`, z zachowaniem `Miasto
+        rodzinne`) oraz `#179` (`Piazza dell'Esquilino` — korekta o **636 m** na
+        właściwy plac przy Santa Maria Maggiore `41.89829, 12.49757` + poprawka
+        literówki nazwy z `Piazza del'Esquilino`).
+      - **2 naprawione hierarchie**: `#170` (`Schody Hiszpańskie`) podpięte pod
+        `Rzym #161`, `#296` (`Kościół św. Mikołaja` / Chiesa Madre San Nicolò)
+        podpięte pod `Avola #286`.
+      - **2 miejsca wątpliwe z partii 2 pozostawione bez zmian do późniejszej
+        naprawy (z zapisanymi ustaleniami)**:
+        - `#633` (`Nacka Strand`, Szwecja, `dzielnica`, `parent=None`, GPS
+          `59.31655, 18.15826`): brak własnych wizyt — jedyne podpięte dziecko
+          to wątpliwe `#634 Mamaokami` (adres rejestrowy spółki `MamaOkami AB`).
+          Jeśli w przyszłości `#634` zostanie przepięte pod `Sztokholm #617`,
+          `#633 Nacka Strand` będzie pustym artefaktem do usunięcia/archiwizacji.
+        - `#690` (`Casa Pedrada El Coso`, Saragossa, Hiszpania, Booking
+          `2018-05-26 -> 2018-05-28`, nr `1092450811`, `€130`, brak podpiętej
+          podróży i brak GPS): nazwa rezerwacji z 2018 r. wskazuje na centralną
+          ulicę `Calle del Coso`, natomiast jedyny obecnie widoczny na
+          Booking.com apartament `Casa Pedrada` mieści się po drugiej stronie
+          Ebro przy `Calle Sobrarbe 9` (dzielnica `El Arrabal`, ~700–900 m
+          dalej). Wymaga w przyszłości weryfikacji w mailu z rezerwacją z 2018 r.
+    - **Bilans bazy po obu partiach (`1 151` aktywnych miejsc)**: **900** w
+      pełni zgodnych ze schematem (`78,2%`, wzrost z `804` / `69,9%`), braki
+      per pole: `GPS` `53` (z `70`), `address` `147` (z `198`), `notes` `91`
+      (z `136`), łącznie z dowolnym brakiem `205` (z `289`). Backupy przed
+      zmianą i raporty w katalogu scratch sesji
+      (`backup_random50_20261224.json`, `backup_random50_batch2_20261224.json`).
+      Brak zmian kodu aplikacji.
+
+- 2026-12-23: domknięto pełny szkielet 16-dniowej podróży `#67` (**Pastuszaki na
+  Bali**, `2016-10-27`–`2016-11-11`, **74 wpisy / 61 unikalnych miejsc**,
+  **16/16 dni**, `0` braków GPS; przeniesiona w `TRAVELS_BACKLOG.md` z sekcji
+  3B do **2A. Gotowy szkielet — czekają na osobiste opisy i wspomnienia Jarka**;
+  backupy w scratch sesji: `bali67_snapshot.json`,
+  `bali67_before_nov02.json`..`bali67_before_nov10.json`):
+  - `2016-11-01`: podpięto dwie ponowne wizyty w istniejących miejscach w `Ubud`
+    (`#909`, pobyt bazowy w `Villa Ubud Sunshine` `#910` `28.10–03.11` bez
+    powielania): `Fair Warung Balé` (`#933`, `tl_id=1135`, `visit_order=1` —
+    lunch) oraz `Inggrith Spa` (`#925`, `tl_id=1136`, `visit_order=2` — masaż).
+  - `2016-11-02`: dodano 9 kompletnych lokalizacji (`#1147`–`#1155`) z
+    dwuakapitowymi opisami, metryczkami `notes` i zweryfikowanym WGS-84 GPS
+    oraz podpięto 10 wizyt dnia (`tl_id=1137`–`1146`, `visit_order` 1–10):
+    `Setia Darma House of Masks and Puppets` (`#1147`, `muzeum`, pod `Ubud`),
+    `Tampaksiring` (`#1148`, `wieś`, pod `Bali`), `Pura Tirta Empul` (`#1149`,
+    `świątynia`, pod `#1148`), `Pura Gunung Kawi` (`#1150`, `świątynia`, pod
+    `#1148`, ze szczegółowym opisem `Candi Prasada Ukir`, `Tirta Kaman Sakti`
+    i `Tirta Surya`), `Tegallalang` (`#1151`, `wieś`, pod `Bali`), `Galeria i
+    Muzeum I Made Ada (Ada Garuda Gallery)` (`#1152`, `muzeum`, pod `#1151`,
+    Pakudui), `Tarasy ryżowe Tegallalang (Ceking Rice Terrace)` (`#1153`,
+    `atrakcja turystyczna`, pod `#1151`), `Melting Wok Warung` (`#1154`,
+    `restauracja`, pod `Ubud`, Jl. Gootama 13), `Warung Biah Biah` (`#1155`,
+    `restauracja`, pod `Ubud`, Jl. Gootama) oraz ponowną wizytę w `Inggrith
+    Spa` (`#925`).
+  - `2016-11-03`: dodano 3 kompletne lokalizacje (`#1156`–`#1158`) i ustawiono
+    kolejność dnia (`visit_order` 1–5): `Padangbai` (`#1156`, `wieś`, pod
+    `Bali`, `tl_id=1147`, `-8.53154, 115.50656`), `Gili Trawangan` (`#1157`,
+    `wyspa`, `tl_id=1148`, `-8.35034, 116.03626`), istniejące `Gili Meno`
+    (`#911`, `tl_id=835`, `03.11–06.11`, order `3`), istniejący `Seri Resort
+    Gili Meno` (`#912`, `tl_id=836`, `03.11–06.11`, order `4`) oraz `Yaya
+    Warung` (`#1158`, `restauracja`, pod `Gili Meno`, `tl_id=1149`, `-8.34875,
+    116.06148`).
+  - `2016-11-04`: dodano 3 kompletne lokalizacje pod `Gili Meno` (`#911`) i
+    podpięto do `#67` (`visit_order` 1–3): `Kura Kura (Kura Kura Resort &
+    Restaurant)` (`#1159`, `restauracja`, `tl_id=1150`, `-8.35290, 116.06157`),
+    `Atta's Travel` (`#1160`, `atrakcja turystyczna`, `tl_id=1151`, `-8.35251,
+    116.06168`) oraz `Pojok No 5 Star` (`#1161`, `restauracja`, `tl_id=1152`,
+    `-8.34851, 116.05862`).
+  - `2016-11-05`: podpięto 3 ponowne wizyty na `Gili Meno` (`visit_order` 1–3,
+    bez powielania bazowego pobytu `Seri Resort Gili Meno` `03.11–06.11`):
+    `Atta's Travel` (`#1160`, `tl_id=1153` — poranny rejs dookoła wyspy i
+    pływanie z żółwiami morskimi), `Kura Kura` (`#1159`, `tl_id=1154`) oraz
+    `Pojok No 5 Star` (`#1161`, `tl_id=1155` — lunch); wieczorna uroczysta
+    kolacja na plaży w `Seri Resort Gili Meno` zapisana w `travels.notes`.
+  - `2016-11-06`: po bazowych wpisach powrotu na `Bali` (`#907`), `Sanur`
+    (`#913`) i `Abian Harmony Hotel` (`#697`, `06.11–11.11`, `visit_order` 1–3)
+    dodano 3 kompletne lokalizacje pod `Sanur` (`#913`) i podpięto do `#67`
+    (`visit_order` 4–6): `Warung Kecil` (`#1162`, `restauracja`, Jl. Duyung 1,
+    `tl_id=1156`, `-8.70329, 115.26292`), `Plaża w Sanur (Pantai Sanur)`
+    (`#1163`, `plaża`, `tl_id=1157`, `-8.70402, 115.26454`) oraz `Canang
+    Kitchen & Bar` (`#1164`, `restauracja`, Jl. Danau Tamblingan 212,
+    `tl_id=1158`, `-8.70484, 115.26062`).
+  - `2016-11-07`: dodano 3 kompletne lokalizacje dla wieczornego wyjazdu na
+    zachód słońca (`visit_order` 1–3; spacer po Sanur i nienazwany masaż w
+    centrum Sanur zapisane w `travels.notes`, bez powielania bazowego pobytu
+    w `Sanur` / `Abian Harmony Hotel`): `Jimbaran` (`#1165`, `miasto`, pod
+    `Bali` `#907`, `tl_id=1159`, `-8.78968, 115.16250`), `Plaża w Jimbaran
+    (Pantai Jimbaran)` (`#1166`, `plaża`, pod `#1165`, `tl_id=1160`,
+    `-8.78089, 115.16392`) oraz `Lia Cafe` (`#1167`, `restauracja`, Jl.
+    Pemelisan Agung, pod `#1165`, `tl_id=1161`, `-8.77034, 115.16909`).
+  - `2016-11-08`: ostatnia wycieczka z Mesti Orienta (Grażyna Ograbek) — dodano
+    6 kompletnych lokalizacji (`visit_order` 1–6; sąsiednie świątynie kompleksu
+    Tanah Lot oraz DTW Ulun Danu Beratan ujęte w opisach i `travels.notes`):
+    `Pura Tanah Lot` (`#1168`, `świątynia`, pod `Bali` `#907`, `tl_id=1162`,
+    `-8.62122, 115.08688`), `Jezioro Beratan (Danau Beratan)` (`#1169`,
+    `jezioro`, pod `Bali`, `tl_id=1163`, `-8.27336, 115.17538`), `Pura Ulun
+    Danu Beratan` (`#1170`, `świątynia`, pod `Bali`, `tl_id=1164`, `-8.27551,
+    115.16626`), `Pura Taman Ayun` (`#1171`, `świątynia`, pod `Bali`,
+    `tl_id=1165`, `-8.54185, 115.17249`), `Warung Little Bird` (`#1172`,
+    `restauracja`, Jl. Danau Tamblingan 34, pod `Sanur` `#913`, `tl_id=1166`,
+    `-8.68599, 115.26233`) oraz `Sindhu Night Market (Pasar Sindhu)` (`#1173`,
+    `targ`, pod `Sanur` `#913`, `tl_id=1167`, `-8.68527, 115.26017`).
+  - `2016-11-09`: dodano 2 kompletne lokalizacje i podpięto ponowną wizytę w
+    `Warung Little Bird` (`visit_order` 1–3): `Bali Safari & Marine Park`
+    (`#1174`, `atrakcja turystyczna`, Gianyar, pod `Bali` `#907`, `tl_id=1168`,
+    `-8.58050, 115.34389`, wraz z opisem parkowego `Water Play Zone`),
+    `Tsavo Lion Restaurant` (`#1175`, `restauracja`, pod `#1174`, `tl_id=1169`,
+    `-8.58180, 115.34520` — rozpoznana restauracja z panoramiczną szybą na
+    wybieg lwów) oraz `Warung Little Bird` (`#1172`, `tl_id=1170`).
+  - `2016-11-10`–`2016-11-11`: dodano 2 kompletne lokalizacje pod `Sanur`
+    (`#913`) i podpięto 4 wizyty dnia `10.11` (`visit_order` 1–4): ponowna
+    `Plaża w Sanur (Pantai Sanur)` (`#1163`, `tl_id=1171`), `Warung Sanur
+    Segar` (`#1176`, `restauracja`, Jl. Pantai Sindhu 2A, `tl_id=1172`,
+    `-8.68442, 115.26086`), ponowny `Warung Little Bird` (`#1172`,
+    `tl_id=1173`) oraz `Massimo Italian Restaurant` (`#1177`, `restauracja`,
+    Jl. Danau Tamblingan 228, `tl_id=1174`, `-8.70476, 115.26071` — uroczysta
+    pożegnalna kolacja; długi spacer po Sanur, masaż i kultowe lody zapisane w
+    `travels.notes`); doprecyzowano poranny wylot `11.11` o 9:00 z `Ngurah Rai`
+    na `Okęcie`.
+  - Zaktualizowano pełny spis dni w `travels.notes` (`2016-10-27`–`2016-11-11`)
+    oraz `TRAVELS_BACKLOG.md` (58 aktywnych podróży: 28 kompletnych, 5 gotowych
+    szkieletów, 25 niegotowych w bazie). Brak zmian kodu aplikacji.
+
+- 2026-12-22: utworzono w bazie Neon pełny szkielet podróży `#70` (**Grosseto
+  po raz trzeci**, `2026-11-09`–`2026-11-16`, 8 dni / 7 nocy, `Project ITALY`,
+  ocena `4.0`, loty `2`, `is_description_complete = false`, `reflections = NULL`
+  i puste `travel_locations.notes` we wzorcu `#66 Wietnam, Kambodża i Tajlandia`
+  do uzupełnienia przez Jarka):
+  - Dodano nową relację `bratanek / syn chrzestny` (`#17`) i uczestnika
+    **Mateusz Hekiert** (`#28`); uczestnicy `#70`: Jarek (`#1`), Hania (`#2`),
+    Mateusz Hekiert (`#28`, obecny 13.11 wieczór – 15.11 po lunchu).
+  - Ustalono z Gmaila i Google Photos (zdjęcia Hani z Xiaomi 17T Pro z pełnym
+    GPS): loty Wizz Air `ZKUI8F` (`2 097,84 PLN`) **WAW ↔ PSA** (`09.11` W6 1467,
+    `16.11` W6 1468; parking `NextPark / Dominik Parking` ul. Modularna 3,
+    `NP906361841`, `149 PLN`; w `notes` także wzmianka o niewykorzystanym
+    bilecie `LQZNST` na 13.11), noclegi w `Corso Italia Pisa Smart Rooms`
+    (`5328625178`, pokój *Pacinotti*, 09–10.11) oraz `Appartamento Letterario e
+    Musicale - Art & Design` (`Via Fulcieri Paulucci di Calboli 15`, Grosseto,
+    10–16.11), wieczorne zwiedzanie Pizy (09.11), całodniowe wycieczki do
+    **Sieny** (11.11) oraz nad morze do **Folloniki** (14.11, m.in. *Ristorante
+    Abissinia*, *Plaża w Follonice*, *Bar e Gelateria Ipanema*), codzienne
+    poranne śniadania w **Caffè Carducci** (6×: 11–16.11), 3 wizyty w **Loft -
+    Enoteca Urbana** (11.11, 12.11, 16.11) oraz lokale *Trattoria Da Maria*,
+    *Iru Ramen* (tylko Hania), *El Barrio Bistrot*, *Alibi Bistrot*, *Gelateria
+    Il Tropico*, *Vineria da Romolo* i *Ristorante Al Numero Nove*.
+  - Dodano 44 nowe kompletne lokalizacje (`#1103`–`#1146`) z dwuakapitowymi
+    opisami, metryczkami `notes` i zweryfikowanym WGS-84 GPS oraz wzbogacono i
+    poprawiono błędny prowincyjny GPS istniejących `Pisa` (`#69`), `Siena`
+    (`#64`) i `Toskania` (`#34`) — łącznie **61 wpisów / 48 unikalnych miejsc,
+    8/8 dni, 0 braków GPS** (backup przed zmianą w `scratch/backup_grosseto3_before.json`).
+  - Zaktualizowano `TRAVELS_BACKLOG.md` (58 aktywnych podróży: 28 kompletnych,
+    30 niekompletnych — przeniesiono `Grosseto #3 i Siena` z D1 do C1 jako
+    `#70`, 51 spoza bazy). Brak zmian kodu aplikacji.
+
 - 2026-12-21: utworzono w bazie Neon i domknięto nową podróż `#69` (**Hania w
   Umbrii: joga, konie i Monachium**, `2025-10-18`–`2025-10-26`, 9 dni,
   `Wakacje`, uczestnicy: Hania `#2`, Mariolka `#25`, ocena `4.5`, loty `4`
