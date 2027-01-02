@@ -10,6 +10,321 @@ Krotki stan projektu dla nowych sesji. Szczegoly historyczne zostaja w
   Temat PARKING; zakres i technologia nie sa zatwierdzone. Nie rozpoczynac
   realizacji do powrotu uzytkownika do tematu.
 
+- 2026-12-30 / 2027-01-02: domknięto i zweryfikowano w bazie Neon szkielet
+  9-dniowej podróży **`#56` Sycylia 55** (`2026-05-10`–`2026-05-18`, `Wakacje`,
+  5 os.: Jarek `#1`, Hania `#2`, Kuba `#3`, Olga `#4`, Adam `#5`, ocena `4.5`,
+  koszt `14 162,52 PLN`, 2 loty, `is_description_complete = false`, przeniesiona
+  w `TRAVELS_BACKLOG.md` z 3A do **2B** — sekcja 3A jest teraz pusta `0`;
+  łącznie w bazie **`1 612`** aktywnych lokalizacji; `60` aktywnych podróży:
+  `28` kompletnych, `14` gotowych szkieletów, `18` niegotowych w bazie, `49`
+  spoza bazy; `31` odwiedzonych krajów; backup
+  `scratch/backup_sycylia56_before.json` i snapshot
+  `scratch/after_sycylia56_snapshot.json`):
+  - Materiał dla dni `12–18.05.2026` (dni `10–11.05` były już w pełni opisane
+    przez Jarka) zweryfikowano na bazie **Gmaila** (Ryanair `VSW7KF`
+    `FR5440`/`FR5441` **WMI ↔ CTA**, `Lider Parking Modlin` `PC89120984`,
+    `Sicily by Car` `940782164`, Booking: `Casa Manila` `5050804489`,
+    `La Maison Sicula` `6534563334`, `B&B Scala dei Turchi Beach` `5948447391`),
+    **zdjęć Jarka w iCloud Photos** (`12–18.05.2026`), **zdjęć Hani w Google
+    Photos** (`579` plików z `12–18.05.2026` — potwierdzone `Bar Stesicoro`,
+    `Caffè Sicilia`, brak dodatkowych kolacji i brak Ortygii `17.05`, dodany
+    kośc. `Chiesa di San Domenico` w Agrigento `16.05`) oraz **OSM Overpass**.
+  - Wzbogacono i ustandaryzowano **15 istniejących lokalizacji** (w tym
+    uzupełniono brakujący GPS w `#614 Bar Sinue Di Di Fini` `37.56298,
+    14.68846` na podstawie zdjęć z wnętrza lokalu, uściślono GPS `#312
+    Trattoria Sicula`, uzupełniono opisy `#293 Casa Manila`, `#298`, `#302`,
+    `#303`, `#307`, `#315`, `#316`, `#318`, `#319`, `#611 Caffè Sicilia`,
+    `#613 Catenanuova`, `#615 Sferro`, `#616 Bar Granata`), podpięto wszystkie
+    **14 czekających sycylijskich lokalizacji-sierot** (`#295`, `#302` 2×,
+    `#303`, `#304`, `#307`, `#308`, `#313`, `#314`, `#315`, `#316`, `#317`,
+    `#319`, `#610`, `#778`) i dodano **16 nowych kompletnych lokalizacji**
+    (`#1630`–`#1645`: *Fera 'o Luni*, *Panificio di Rotatore Roberto*, *Red
+    Bar*, *Monastero del SS. Salvatore*, *Katedra św. Mikołaja w Noto*, *Chiesa
+    di San Carlo al Corso*, *Piazza XVI Maggio*, *Mercato di Avola*, *Spiaggia
+    di Vendicari*, *Lido Rossello*, *Belvedere Scala dei Turchi*, *Chiesa di
+    Santa Maria dei Greci*, *Cavagrande del Cassibile*, *Belvedere di Avola
+    Antica*, *Spiaggia della Loggia*, *Chiesa di San Domenico (Agrigento)*).
+  - Skorygowano 1-dniowe opóźnienia księgowań Revolut (`#611` `14→13.05`,
+    `#614` `16→15.05`, `#616` & `#312` `17→16.05`, `#318` `18→17.05`) przy
+    100% zachowaniu wszystkich **43** istniejących notatek `travel_locations`;
+    uzupełniono pełny spis 9 dni i logistykę w `travels.notes` (zachowując
+    oryginalne `10–11.05`, `reflections`, `rating`, `amount`). Wynik: **`81`
+    wpisów / `75` unikalnych miejsc**, **`9/9` dni**, `0` duplikatów
+    `visit_order`, `0` braków GPS/opisów. Brak zmian kodu aplikacji.
+
+- 2026-12-30: zweryfikowano, poprawiono i w pełni rozbudowano w bazie Neon
+  6-dniową podróż **`#40` Pueblos Blancos i Sevilla** (`2019-03-07`–
+  `2019-03-12`, `Wakacje`, Jarek `#1`, Hania `#2`, Beata Jagódka `#10`, koszt
+  `5 568,83 PLN`, `rating = NULL`, 2 loty, `is_description_complete = false`,
+  poprawiona literówka tytułu `Peublos` → `Pueblos`, przeniesiona w
+  `TRAVELS_BACKLOG.md` z 3B do **2A**; łącznie w bazie **`1 596`** aktywnych
+  lokalizacji; `60` aktywnych podróży: `28` kompletnych, `13` gotowych
+  szkieletów, `19` niegotowych w bazie, `49` spoza bazy; `31` odwiedzonych
+  krajów; backup `scratch/backup_pueblos40_before.json` i snapshot
+  `scratch/after_pueblos40_snapshot.json`):
+  - Materiał zweryfikowano na bazie **Gmaila** (Ryanair `A46TQQ` `FR5202`/
+    `FR5201` **SXF ↔ SVQ** `133,16 EUR`, `APCOA Parking P3 BER` `2558271`
+    `29,00 EUR`, Europcar `1099219504` `282,75 EUR`, Booking `La Casa Grande`
+    `1430975788` w Arcos `07–08.03` i `Casa de las Remigias` `1754358393` w
+    Esteponie `08–09.03`), **zdjęć Jarka w iCloud Photos** (`574` zdjęcia z
+    pełnym GPS), **zdjęć Hani w Google Photos** oraz **OSM Overpass/Nominatim**.
+  - Naprawiono istniejące dane: wzbogacono i ustandaryzowano **7 istniejących
+    lokalizacji** (`#523 Arcos de la Frontera`, `#684 La Casa Grande`, `#524
+    Taberna Jóvenes Flamencos`, `#525 Estepona`, `#683 Casa de las Remigias`,
+    `#528 Hotel Mediterraneo Estepona`, `#479 Plaza de España w Sewilli`) oraz
+    skorygowano 2–3-dniowe opóźnienia księgowań Revolut (`#524` `09.03` →
+    `07.03`, `#526/#527/#528/#529` `12.03` → `09.03`, pobyt `#528` `09–10.03`)
+    z zachowaniem 100% wszystkich **7** oryginalnych notatek Booking/Revolut.
+  - Dodano **26 nowych kompletnych lokalizacji** (`#1604`–`#1629` w Andaluzji:
+    Arcos, Mirador del Puerto del Boyar, Grazalema, Setenil de las Bodegas,
+    Ronda, Estepona, Tocina / Los Rosales i Sewilla; 0 braków GPS/opisów/
+    metryczek) i podpięto **43 wpisy / 41 unikalnych miejsc** (**6/6 dni**,
+    `0` duplikatów `visit_order`, `0` braków GPS, `36/43` nowych wpisów z
+    pustym `travel_locations.notes`, pełna logistyka i spis 6 dni w
+    `travels.notes` z zachowaniem oryginalnej notatki o kosztach, oryginalne
+    `reflections`/`amount` nietknięte). Brak zmian kodu aplikacji.
+
+- 2026-12-30: zweryfikowano, naprawiono i w pełni rozbudowano w bazie Neon
+  9-dniową podróż **`#39` Gran Canaria z Agnieszką i Romanem** (`2019-05-30`–
+  `2019-06-07`, `Wakacje`, Jarek `#1`, Hania `#2`, Roman `#15`, Agnieszka `#16`,
+  ocena `4.0`, koszt `9 632,30 PLN`, 2 loty, `is_description_complete = false`,
+  przeniesiona w `TRAVELS_BACKLOG.md` z 3C do **2A** oraz zdjęta z listy braków
+  lotniskowych 4A po potwierdzeniu `WAW`; łącznie w bazie **`1 570`** aktywnych
+  lokalizacji; **`0`** niekompletnych lokalizacji w całym drzewie Gran Canarii
+  `44/44`; `60` aktywnych podróży: `28` kompletnych, `12` gotowych szkieletów,
+  `20` niegotowych w bazie, `49` spoza bazy; `31` odwiedzonych krajów; backup
+  `scratch/backup_grancanaria39_before.json` i snapshot
+  `scratch/after_grancanaria39_snapshot.json`):
+  - Materiał zweryfikowano na bazie **Gmaila** (Rainbow Tours umowa `3625881`,
+    czarter Enter Air `ENT1535` / `SP-ENV` **WAW ↔ LPA**, `START Parking`
+    `R-971940`, Booking `3048501242` `Cichy Apartament na Nowym Świecie`,
+    `LABRANDA Riviera Marina` 4* AI w Playa del Cura, CICAR `T92PE` — biały
+    SEAT Leon ST `6060 KLV`), **zdjęć Jarka w iCloud Photos** (`774` pliki z
+    pełnym GPS), **zdjęć Hani w Google Photos** (`~560` plików z `H P`) oraz
+    **OSM Overpass/Nominatim**.
+  - Naprawiono istniejące dane i braki Gran Canarii:
+    - Rozwiązano zagadkę **`#535 Palmitos Park`** (`64,00 EUR` online
+      `Www.palmitospark.es` = dokładnie 2 bilety normalne; `0` zdjęć zarówno u
+      Jarka, jak i u Hani przy w pełni domkniętych lukach czasowych) — za zgodą
+      użytkownika odpięto `tl=494` z `#39` i oznaczono `#535` soft-delete
+      (`deleted_at`), odnotowując w `travels.notes` jako bilety prezentowe dla
+      Agnieszki i Romana (podobnie jak rejs żółtą łodzią podwodną `Atlántida`
+      `05.06`, którym płynęli tylko oni).
+    - Skorygowano 3-dniowe opóźnienie księgowań Revolut na faktyczne daty wizyt
+      z zachowaniem 100% oryginalnych notatek (`#531 Cactualdea Park` `05.06` →
+      `02.06`, `#533 Restaurante El Cactus` `06.06` → `03.06`, `#537
+      Restaurante Asador Grill El Almendro` `07.06` → `04.06`).
+    - Poprawiono błędny GPS w **`#533 Restaurante El Cactus`** (z Playa del
+      Inglés na `Cactus Faro` przy Paseo del Faro `27.73579, -15.59624`,
+      potwierdzone zdjęciem paelli Hani `27.7359, -15.5965`) oraz w **`#537
+      Restaurante Asador Grill El Almendro`** (na `27.99215, -15.61505` w
+      Tejedzie); uzupełniono puste opisy i metryczki w **`#530 La Aldea de San
+      Nicolás`** i **`#536 Tejeda`**, ustandaryzowano `#532` i `#534` oraz
+      podpięto całą hierarchię (w tym `#1540 LPA`) pod nową wyspę **`#1564 Gran
+      Canaria`**.
+  - Dodano **40 nowych kompletnych lokalizacji** (`#1564`–`#1603`: `4` w
+    Warszawie, `36` na Gran Canarii; 0 braków GPS/opisów/metryczek) i podpięto
+    **48 wpisów / 45 unikalnych miejsc** (**9/9 dni**, `0` duplikatów
+    `visit_order`, `0` braków GPS, `45/48` nowych wpisów z pustym
+    `travel_locations.notes` na osobiste opisy Jarka, pełna logistyka i spis 9
+    dni w `travels.notes`, oryginalne `reflections`/`rating`/`amount`
+    nietknięte). Brak zmian kodu aplikacji.
+
+- 2026-12-29: przeprowadzono przekrojowy audyt i uporządkowanie lotnisk w bazie
+  Neon (weryfikacja z **Gmaila** i **OSM Overpass**, backup przed zmianą
+  `scratch/backup_airports_before.json`, snapshot po zmianie
+  `scratch/after_airports_snapshot.json`; łącznie w bazie **`1 531`** aktywnych
+  lokalizacji, w tym **`73`** lotniska typu `lotnisko` — `0` braków GPS/opisów/
+  metryczek; wszystkie **`44/44`** aktywne podróże lotnicze w bazie mają już
+  podpięte lotniska; liczba odwiedzonych krajów pozostała niezmieniona = `31`,
+  bez sztucznego zawyżania przez tranzyty):
+  - Dodano **4 nowe kraje** do słownika `countries` pod węzły tranzytowe:
+    `Malezja` (`#49`), `Zjednoczone Emiraty Arabskie` (`#50`), `Dania` (`#51`),
+    `Egipt` (`#52`).
+  - Dodano **43 nowe kompletne lotniska** (`#1521`–`#1563`, ze zweryfikowanym
+    WGS-84 GPS, dwuakapitowymi opisami i pełnymi metryczkami `notes`):
+    - **7 tranzytowych** (wzorzec `#1178 SVO` — niepodpięte w `travel_locations`,
+      widoczne na mapie, odnotowane w `travels.notes`, gotowe pod przyszłą
+      flagę `is_transit`): `CDG` Paryż (`#1521`, z `#66`), `KUL` Kuala Lumpur
+      (`#1522`, z `#66`), `FRA` Frankfurt (`#1523`, z `#66`), `DXB` Dubaj
+      (`#1524`, z `#17`), `CPH` Kopenhaga (`#1525`, z `#65`), `HRG` Hurghada
+      (`#1526`, z `#41`) i `ISL/IST` Stambuł-Atatürk (`#1527`, z `#42`).
+    - **28 lotnisk dla istniejących podróży w bazie**: `KTW` (`#1528`), `WRO`
+      (`#1529`), `BRU` (`#1530`), `ZAD` (`#1531`), `BGY` (`#1532`), `STN`
+      (`#1533`), `SVQ` (`#1534`), `CIA` (`#1535`), `FCO` (`#1536`), `SXF/BER`
+      (`#1537`), `MAD` (`#1538`), `SCQ` (`#1539`), `LPA` (`#1540`), `MLE`
+      (`#1541`), `VAM` (`#1542`), `JTR` (`#1543`), `SUF` (`#1544`), `OPO`
+      (`#1545`), `PDL` (`#1546`), `FLW` (`#1547`), `PMO` (`#1548`), `TPS`
+      (`#1549`), `TGD` (`#1550`), `DTM` (`#1551`), `SMI` (`#1552`), `HER`
+      (`#1553`), `BKK` (`#1554`), `MBA` (`#1555`).
+    - **8 niepodpiętych lotnisk z backlogu** (do podpięcia przy dopisywaniu
+      wycieczek z sekcji 3E): `VAR` Warna (`#1556`), `TFN` Teneryfa-Północ
+      (`#1557`), `KGS` Kos (`#1558`), `RHO` Rodos (`#1559`), `CFU` Korfu
+      (`#1560`), `NAP` Neapol (`#1561`), `BRI` Bari (`#1562`), `BCN` Barcelona
+      (`#1563`).
+  - Podpięto **115 nowych wpisów lotniskowych** w `travel_locations` (w tym
+    powrót przez `BRU` w `#1 Lizbona Hani i Jarka`), ustawiono
+    chronologiczną kolejność (`visit_order`) w **34 dniach** (w tym poprawiono
+    kolejność istniejących miejsc w `#1` Lizbona/Bruksela, `#9` Stansted/
+    Sewilla, `#38` Madryt, `#6` Malaga, `#56` Sycylia 55) oraz zaktualizowano
+    notatki lotnicze w **29 podróżach** (`#1`, `#4`, `#5`, `#6`, `#7`, `#8`,
+    `#9`, `#12`, `#13`, `#17`, `#21`, `#23`, `#24`, `#27`, `#28`, `#30`, `#32`,
+    `#34`, `#36`, `#37`, `#38`, `#39`, `#40`, `#41`, `#42`, `#55`, `#56`, `#63`,
+    `#64`, `#66`).
+  - Zapisano w nowej sekcji **4** pliku `TRAVELS_BACKLOG.md` kontrolną listę
+    **7 podróży** z brakującym jeszcze polskim lotniskiem wylotu (lub lotami
+    wewnętrznymi na Azorach `#24`) oraz zestawienie niepodpiętych lotnisk
+    backlogowych i tranzytowych. Brak zmian kodu aplikacji.
+
+- 2026-12-29: zweryfikowano, poprawiono i w pełni rozbudowano w bazie Neon
+  11-dniową podróż **`#2` Helsinki, Tallin i Tartu** (`2025-07-18`–`2025-07-28`,
+  11 dni / 10 nocy, `Wakacje`, Jarek `#1` + Hania `#2`, ocena `4.5`, koszt
+  `17 296,96 PLN`, 2 loty, `is_description_complete = false`, przeniesiona w
+  `TRAVELS_BACKLOG.md` z 3B do **2A**; łącznie w bazie `1 488` aktywnych
+  lokalizacji; `0` niekompletnych lokalizacji w całej Finlandii i Estonii;
+  `60` aktywnych podróży: `28` kompletnych, `11` gotowych szkieletów, `21`
+  niegotowych w bazie, `49` spoza bazy; backup
+  `scratch/backup_helsinki2_before.json` i snapshot
+  `scratch/after_helsinki2_snapshot.json`):
+  - Materiał zweryfikowano na bazie **Gmaila** (Ryanair `XM94WI` `FR9318`/
+    `FR9317` **WMI ↔ HEL**, `1 661,37 PLN`, po zmianie rozkładu z 20.03.2025;
+    `Lider Parking Modlin` `PC85388726`; `AXA Assistance` `4571581896`,
+    `187,04 PLN`; promy `Eckerö Line` `17240086` `M/S Finlandia`, `102,00 EUR`
+    w obie strony; pociągi `Elron` Tallin ↔ Tartu; 4 faktyczne noclegi
+    Booking: `Hotel Bastian` `4878092312` `€409,50`, `Hygge Home` w Tartu
+    `4478886108` `€175,50`, `Lovely studio 5 min walk from Old Town and
+    seaside` przy `Roseni 12` w Tallinie `4903487594` `€243,00`, `Clarion Hotel
+    Helsinki Airport` `4614411429` `€156,60`; rezerwacja w gwiazdkowej
+    `Restaurant Grön` `56423002` `19.07` oraz rachunki Uber/Bolt), **zdjęć
+    Jarka w iCloud Photos** (18–28.07.2025 z pełnym GPS), **zdjęć Hani w
+    Google Photos** (`Udostępnione przez H P`) oraz **OSM Nominatim**.
+  - Naprawiono wszystkie błędy, duplikaty i braki w Finlandii i Estonii:
+    - Rozwiązano zagadkę **`#597 Clarion Hotel Helsinki`** z 24.12 (`Nor -
+      Clarion Vaanta, Helsinki / 119,70 EUR`): to dachowa restauracja
+      **`Restaurant NÒR (Clarion Hotel Helsinki Airport)`** w Vantaa (`27.07`
+      wieczór) — zmieniono nazwę, typ (`restauracja`), rodzica (`Vantaa`), GPS
+      (`60.31644, 24.96905`), dodano dwuakapitowy opis i metryczkę z
+      zachowaniem wpisu Revolut.
+    - Usunięto z trasy `#2` i oznaczono soft-delete (`deleted_at`) anulowaną/
+      zastąpioną rezerwację **`#652 Cozy Studio Apartments 47`** (Booking
+      `4607672988`, `21–28.07`, zastąpioną podziałem na Tartu + `Roseni 12` w
+      Tallinie + `Clarion Airport`).
+    - Uzupełniono brakujące dwuakapitowe opisy i metryczki w `#591 Scandinavia
+      Cafe` (w *Starej Hali Targowej*), `#592 Enchanté Café` (`Eerikinkatu 9`)
+      oraz ustandaryzowano `#6 Helsinki`, `#7 Suomenlinna`, `#241 Tartu`,
+      `#594 Werner Café-Lounge` (przepięto `#589 Viaporin Deli & Café` pod
+      `#7 Suomenlinna` i `#651 Clarion Hotel Helsinki Airport` pod `Vantaa`).
+    - Skorygowano 1-dniowe opóźnienie księgowań dla wszystkich **9 transakcji
+      Revolut** (`#590 Cafe Java` i `#589 Viaporin Deli` → `19.07`, `#592
+      Enchanté`, `#591 Scandinavia Cafe` i `#593 Café Ursula` → `20.07`, `#594
+      Werner` → `22–23.07`, `#595 Reval Café` w Kvartal w Tartu → `24.07`,
+      `#596 Kanuti Ramen Bar` → `26.07`, `#597 Restaurant NÒR` → `27.07`),
+      zachowując 100% oryginalnych notatek Revolut/Booking (`11` wpisów;
+      wyczyszczono `"Tbd"` przy Suomenlinnie).
+  - Dodano **75 nowych kompletnych lokalizacji** (`#1446`–`#1520`: `28` w
+    Finlandii, `18` w Tartu, `29` w Tallinie; 0 braków GPS/opisów/metryczek,
+    pełna hierarchia) i podpięto **109 wpisów / 90 unikalnych miejsc** (z
+    istniejącym `#1243 WMI`, **11/11 dni**, `0` braków GPS, `98/109` nowych
+    wpisów z pustym `travel_locations.notes` na osobiste opisy Jarka, pełna
+    logistyka i spis 11 dni w `travels.notes`, oryginalne `reflections`/
+    `rating`/`amount` nietknięte). Ponadto dodano prefiksy `[...]` do 8
+    nieoznaczonych czatów projektu. Brak zmian kodu aplikacji.
+
+- 2026-12-28: dodano w bazie Neon nową, pełną wycieczkę ramową **`#72` Malta
+  i Gozo** (`2018-09-30`–`2018-10-07`, 8 dni / 7 nocy, `Wakacje`, Jarek `#1` +
+  Hania `#2`, 2 loty, `is_description_complete = false`, przeniesiona w
+  `TRAVELS_BACKLOG.md` z 3E do **2A**; łącznie w bazie `1 414` aktywnych
+  lokalizacji — `1 197` w pełni kompletnych `84,7%`, niekompletnych w
+  `/api/locations/todo` spadło z `236` do **`217`**, `not_visited` z `80` do
+  `62`, `missing_address` z `133` do `127`, `missing_notes` z `88` do `87`;
+  `60` aktywnych podróży: `28` kompletnych, `10` gotowych szkieletów, `22`
+  niegotowe w bazie, `49` spoza bazy; backup `scratch/backup_malta_before.json`
+  i snapshot `scratch/after_malta_snapshot.json`):
+  - Materiał zweryfikowano na bazie **Gmaila** (Ryanair `CZUPXG` `FR5208`/
+    `FR5207` **GDN ↔ MLA**, `1 211,43 PLN`, `30.09–07.10`; AXA Travel `136,68
+    PLN`; Booking `1390486363` `Sunset Seaview Apartments` na Gozo `03–05.10`),
+    **zdjęć Jarka w iCloud Photos** (`1 134` pliki z pełnym GPS) oraz **zdjęć
+    Hani w Google Photos** (`99` ujęć z iPada, w tym przedwyjazdowe zdjęcie
+    profilu rodziny goszczącej `Easy SL Host Family` — **Juanita Zarb Grech,
+    148 Merchant Street, Valletta**, a także `Dolne Ogrody Barrakka`, `Siege
+    Bell`, `Wiatrak Ta' Kola`, `Bazylika w Xagħra` i `The Granaries` we
+    Florianie) oraz **OSM Nominatim/Overpass**.
+  - Naprawiono **100% dotychczasowych braków Malty (`18` → `0` niekompletnych
+    na `65` miejsc)** plus bonusowo **`#76 Gdańsk`** (brak opisu, notatek i
+    błędny GPS ze Świbna poprawiony na `54.34829, 18.65402`):
+    - Uzupełniono brakujące dwuakapitowe opisy i metryczki (`missing_address`)
+      w 5 miejscach: `#500 La Sfoglia`, `#504 Vinum Wine Bar & Bistro`, `#510
+      Horizon Restaurant`, `#512 Ggantija`, `#515 Ortygia Food Experience`.
+    - Ustandaryzowano 4 kolejne (`#499 Valletta`, `#502 Wignacourt Museum`,
+      `#509 Marsalforn`, `#511 Xaghra` — ostatnie dwa przepięte pod nowe
+      `Gozo`).
+    - Rozwiązano zagadkę `#505 Gululu Restaurant` (`Gululu-kcina Maltija,
+      Valletta` w Revolut + zdjęcia z 01.10 w hali `Is-Suq tal-Belt`):
+      przepięto `#505` spod `#906 St. Julian's` pod `#499 Valletta` z GPS
+      `35.89783, 14.51453`, a pusty artefakt `#906 St. Julian's` oznaczono
+      soft-delete (`deleted_at`), analogicznie do artefaktów ze Sztokholmu.
+    - Skorygowano 2–3-dniowe opóźnienie księgowań Revolut na rzeczywiste daty
+      wizyt ze zdjęć (zachowując 100% wpisów Revolut w `locations.notes`).
+  - Dodano **48 nowych kompletnych lokalizacji na Malcie i Gozo**
+    (`#1398`–`#1445`, `country_id = 15`, 0 braków GPS/opisów/metryczek, pełna
+    hierarchia) i podpięto **81 wpisów / 67 unikalnych miejsc** (z `#76 Gdańsk`
+    i `#776 GDN`, **8/8 dni**, `0` braków GPS, wszystkie `travel_locations.notes`
+    puste `0/81` na osobiste opisy Jarka, pełna logistyka i spis 8 dni w
+    `travels.notes`, `reflections`/`rating`/`amount` do uzupełnienia przez
+    Jarka). Brak zmian kodu aplikacji.
+
+- 2026-12-28: zbudowano w bazie Neon pełny, zweryfikowany szkielet 12-dniowej
+  podróży **`#20` Dookoła Azerbejdżanu z Kubą** (`2024-04-19`–`2024-04-30`,
+  `Wakacje`, Jarek `#1`, Hania `#2`, Kuba `#3`, ocena `5.0`, koszt
+  `19 947,03 PLN`, 2 loty, `is_description_complete = false`, przeniesiona w
+  `TRAVELS_BACKLOG.md` z 3D do **2A**; łącznie w bazie `1 367` aktywnych
+  lokalizacji; 59 aktywnych podróży: 28 kompletnych, 9 gotowych szkieletów,
+  22 niegotowe w bazie; backup `scratch/backup_azerbaijan20_before.json` i
+  snapshot `scratch/after_azerbaijan20_snapshot.json`):
+  - Materiał bazowy zebrano ze **zdjęć Jarka w iCloud Photos** (959 plików z
+    pełnym GPS z iPhone'a, 19–30.04.2024), a następnie zweryfikowano kolejność
+    i uzupełniono nazwy/miejsca ze **zdjęć Hani w Google Photos** (`Udostępnione
+    przez H P`), **Gmaila** (PLL LOT `LO721`/`LO722` **WAW ↔ GYD** `TV6FKH` i
+    `SHAWUP`, parking `Park for you / Parklot #535982`, e-wizy ASAN, polisa
+    Warta `910100436884`, pociągi Kuby GDN↔BYD) oraz **OpenStreetMap
+    Nominatim/Overpass**.
+  - Dodano **75 nowych kompletnych lokalizacji w Azerbejdżanie** (`#1323`–`#1397`,
+    `country_id = 28`, 0 braków GPS/opisów/metryczek, pełna hierarchia):
+    - **Baku i Półwysep Apszeroński (33):** `Baku`, `GYD`, `Apartament w Baku
+      (Rəşid Behbudov 144B)`, `Dolma Restaurant`, `Państwowy Teatr Lalek w
+      Baku`, `Bulwar w Baku`, `Stare Miasto w Baku (İçərişəhər)`, `Baszta
+      Dziewicza`, `Park im. Heydəra Əliyeva`, `Yanardağ`, `Świątynia Ognia
+      Atəşgah`, `Highland Park`, `Pomnik Męczenników Tureckich`, `Flame Towers`,
+      `Kolejka linowo-terenowa w Baku`, `Mała Wenecja`, `Narodowe Muzeum
+      Dywanów`, `Dəniz Mall`, `Ogród Filharmonii`, `Plac Bazarowy`, `Çay Bağı
+      145`, `Muzeum Literatury im. Nizamiego`, `Park Nizamiego`, `Meczet
+      Bibiheybət`, `Qaynana Restaurant`, `Brama Gosha Gala`, `Pałac
+      Szirwanszachów`, `Plac Fontann`, `Rosyjski Teatr Dramatyczny`, `Park
+      Mołokański`, `the BRONX COFFEE & BAR`, `Düşbərə Restaurant`, `Teatr
+      Pieśni im. Rəşida Behbudova`.
+    - **Południe / Góry Tałyskie (8):** `Siyavar`, wieś górska `Sım` (nocleg
+      21–22.04, UAZ `90-HT-273`), `Wodospad Şırhal`, `Yanar Bulaq` (Ərçivan),
+      `Astara`, `Bulwar w Astarze`, `Park Narodowy Hirkan`, `Baba Nənə Çayı`.
+    - **Zachód i Kaukaz (20):** `Pirsaat Baba`, `Qəbələ`, `Rus Meşəsi Restoran`,
+      `Tufandağ Mountain Resort`, `Gabala Shooting Club`, `Jezioro Nohur`,
+      `Nohur Göl Restoran`, `Vəndam` (nocleg 24–25.04), `Laza (Qəbələ)`, `Laza
+      Qartalı`, `Kiş`, `Świątynia Albańska w Kiş`, `Şəki`, `Twierdza w Şəki`,
+      `Cerkiew Trzech Świętych / Muzeum Sztuki Ludowej`, `Pałac Chanów
+      Szekijskich`, `ABAD Ceramics & Applied Arts Center`, `Górny Karawanseraj`,
+      wieś rodziców przewodnika Ibry `Kiçik Dəhnə` (nocleg 25–26.04), `Wodospad
+      Yeddi Gözəl`.
+    - **Qobustan (3):** `Park Narodowy Qobustan`, `Muzeum Qobustan`, `Wulkany
+      błotne Dashgil`.
+    - **Północ (11):** `Beş Barmaq ProCoffee`, `Góry Cukierkowe (Xızı)`, `Quba`,
+      `Las Qəçrəş`, `Qımılqazma`, `Qrızdəhnə` (przesiadka na białą Ładę Nivę),
+      `Xınalıq`, `Muzeum Historyczno-Etnograficzne w Xınalıq`, `Qırmızı Qəsəbə`,
+      `Mykwa w Qırmızı Qəsəbə`, `Sześciokopułowa Synagoga`.
+  - Podpięto **89 wpisów / 77 unikalnych miejsc** (z istniejącą `Warszawą #265`
+    i `Lotniskiem Chopina #896`, **12/12 dni**, 0 braków GPS, wszystkie
+    `travel_locations.notes` puste `0/89` na osobiste opisy Jarka, pełna
+    logistyka i spis 12 dni w `travels.notes`, oryginalne `reflections`
+    nietknięte). Brak zmian kodu aplikacji.
+
 - 2026-12-27: zweryfikowano nowy przepływ ze zdjęciami Jarka w **iCloud Photos**
   (`icloud.com/photos`, iPhone z pełnym GPS) — domknięto i doprecyzowano **trzy
   podróże** w bazie Neon (łącznie `1 292` aktywne lokalizacje; 59 aktywnych

@@ -3,7 +3,7 @@
 Robocza lista kontrolna do śledzenia postępu uzupełniania i dopisywania podróży w bazie Neon.
 Plik aktualizowany na bieżąco (nie zastępuje roadmapy technicznej w `BACKLOG.md`).
 
-**Ostatni przegląd bazy:** 2026-12-27
+**Ostatni przegląd bazy:** 2027-01-02
 
 ## Legenda statusów i 3 główne kategorie
 
@@ -11,19 +11,19 @@ Plik aktualizowany na bieżąco (nie zastępuje roadmapy technicznej w `BACKLOG.
 - `[s]` — **2. Gotowy szkielet** (`is_description_complete = false` w bazie — pełna trasa, miejsca i spis dni gotowe, czekają na osobiste opisy/wspomnienia Jarka)
 - `[~]` / `[ ]` — **3. Niegotowe** (`is_description_complete = false` z niepełną/pustą trasą w bazie oraz wycieczki jeszcze spoza bazy do dopisania z pamięci)
 
-## Podsumowanie stanu bazy (2026-12-27)
+## Podsumowanie stanu bazy (2027-01-02)
 
 | Kategoria | Liczba |
 |---|---:|
-| **Aktywne podróże w bazie ogółem** | **59** |
+| **Aktywne podróże w bazie ogółem** | **60** |
 | **1. W pełni opisane** (`is_description_complete = true`, w tym 7 wyjazdów bez udziału Jarka) | **28** |
-| **2. Gotowy szkielet — czekają na opisy Jarka** (`is_description_complete = false`) | **8** |
-| **3. Niegotowe w bazie** (`is_description_complete = false`) | **23** |
-| — 3A. Prawie gotowe / w trakcie domknięcia | 1 |
-| — 3B. W budowie / częściowa lub ramowa trasa (7–25 wpisów) | 6 |
-| — 3C. Lekkie placeholdery (1–5 miejsc) | 7 |
-| — 3D. Puste placeholdery (0 miejsc) | 9 |
-| **3E. Niegotowe — jeszcze spoza bazy (do dopisania z pamięci)** | **50** |
+| **2. Gotowy szkielet — czekają na opisy Jarka** (`is_description_complete = false`) | **14** |
+| **3. Niegotowe w bazie** (`is_description_complete = false`) | **18** |
+| — 3A. Prawie gotowe / w trakcie domknięcia | 0 |
+| — 3B. W budowie / częściowa lub ramowa trasa (7–25 wpisów) | 4 |
+| — 3C. Lekkie placeholdery (1–5 miejsc) | 6 |
+| — 3D. Puste placeholdery (0 miejsc) | 8 |
+| **3E. Niegotowe — jeszcze spoza bazy (do dopisania z pamięci)** | **49** |
 | *Razem wszystkie znane podróże (w bazie + spoza bazy)* | *109* |
 
 ---
@@ -63,11 +63,11 @@ Wszystkie aktywne podróże oznaczone w bazie jako kompletne (stan wiedzy na 202
 
 ---
 
-## 2. Gotowy szkielet — czekają na opisy Jarka (`[s]`, `is_description_complete = false`) (8)
+## 2. Gotowy szkielet — czekają na opisy Jarka (`[s]`, `is_description_complete = false`) (14)
 
 Podróże z udziałem Jarka, które mają już kompletną trasę, lokalizacje i plan dzień po dniu, ale nie mają jeszcze pełnych osobistych opisów Jarka przy miejscach.
 
-### 2A. Czysty szkielet (bez osobistych opisów Jarka przy miejscach) (6)
+### 2A. Czysty szkielet (bez osobistych opisów Jarka przy miejscach) (11)
 
 - [s] **#70** · `2026-11-09`–`2026-11-16` (8 dni) · **Grosseto po raz trzeci** · `Project ITALY` · uczestnicy: Jarek, Hania, Mateusz Hekiert
   - Jest: pełny szkielet trasy (**61 wpisów / 48 unikalnych miejsc**, 8/8 dni, 0 braków GPS — Warszawa/Lotnisko Chopina ↔ Piza, *Corso Italia Pisa Smart Rooms*, *Appartamento Letterario e Musicale - Art & Design* w Grosseto, całodniowe wycieczki do Sieny i Folloniki, 6× *Caffè Carducci*, 3× *Loft - Enoteca Urbana* i pozostałe lokale), spis dni i lotów (`ZKUI8F`) w `notes`, wspomnienia (`698 zn.`), koszt (`10 863,07 PLN`), ocena `4.0`, 2 loty.
@@ -78,9 +78,24 @@ Podróże z udziałem Jarka, które mają już kompletną trasę, lokalizacje i 
 - [s] **#61** · `2026-02-10`–`2026-02-14` (5 dni) · **Deszczowe i chłodne Brindisi** · `Wakacje` · 2 os. (Jarek, Hania)
   - Jest: pełny, zweryfikowany z Google Photos + iCloud Photos + Gmaila szkielet trasy (**56 wpisów / 50 unikalnych miejsc**, 5/5 dni, 0 braków GPS — WMI ↔ BDS Wizz Air `YW658T`, baza *Bed and Breakfast Station*, pełne zwiedzanie **Brindisi**: *Corso Umberto I*, *Il Salumino*, *Piazza Mercato*, *Lungomare Regina Margherita*, *Bar Betty*, *Kolumny Rzymskie*, *Piazza Duomo*, *Katedra w Brindisi*, *My Poké (Poke U Poke)*, *Chocoloso*, *Bar Europa Bistrot*, *Panificio Focacceria De Matteis*, *Campagna Amica*, *Pizza In Piazza*, *La Locanda del Porto*, *Cafe Do Mar*, *Tempio di San Giovanni al Sepolcro*, *FAO 37*, *Bar Ausonia*, *Caffè Continental 33*; całodniowe **Bari** 12.02: *Bari Centrale*, *Via Sparano*, *Palazzo Mincuzzi*, *Bari Vecchia*, *Panificio Santa Rita*, *Piazza del Ferrarese*, *Bazylika św. Mikołaja*, *Lungomare*, *Teatro Margherita*, *Teatro Kursaal Santalucia*, *Corso Vittorio Emanuele II*, *Sorsi e Morsi*, *Castello Normanno-Svevo*; całodniowe **Taranto** 14.02: *Stazione di Taranto*, *Taranto Vecchia*, *Torre dell'Orologio*, *Katedra św. Katalda*, *Nicanto*, *Ponte Girevole*, *Castello Aragonese*, *Tempio Dorico*, *Piazza Fontana*), spis dni i logistyki w `notes` (z zachowaniem oryginalnej notatki ogólnej), wspomnienia (`852 zn.`), ocena `4.0`, koszt `4 276,68 PLN`, 2 loty.
   - Brakuje: osobistych notatek Jarka przy nowych miejscach (`4/56` wypełnione: 1 osobista notatka przy B&B Station + 3 zachowane wpisy Revolut) i oznaczenia jako kompletnej.
+- [s] **#2** · `2025-07-18`–`2025-07-28` (11 dni) · **Helsinki, Tallin i Tartu** · `Wakacje` · 2 os. (Jarek, Hania)
+  - Jest: pełny, zweryfikowany z Gmaila, iCloud Photos, Google Photos i OSM szkielet trasy (**109 wpisów / 90 unikalnych miejsc**, 11/11 dni, 0 braków GPS — Ryanair `XM94WI` WMI ↔ HEL, promy Eckerö Line `M/S Finlandia`, pociągi Elron Tallin ↔ Tartu; **Helsinki i Vantaa**: *Hotel Bastian*, *Stara Hala Targowa*, *Kauppatori*, *Sobór Uspieński*, *Park Tove Jansson*, *Plac Senacki*, *Katedra*, *Esplanadi*, *Dworzec Główny*, *Cafe Java*, *Hietaniemi* i *Hietaranta*, urodzinowo-imieninowy lunch w Michelinowym *Restaurant Grön*, *Suomenlinna* z *Viaporin Deli & Café* i *Kościołem*, *Ruttopuisto*, *Enchanté Café*, *Kaplica Ciszy Kamppi*, *Oodi*, *Töölönlahti*, *Temppeliaukio*, *Scandinavia Cafe*, *Kaivopuisto* i *Café Ursula*, *Punavuori* / *Kaffa Roastery*, *Phở Viet*, *Thai Vegan Kitchen*, *Matcha Crew*, *Mall of Tripla*, *Clarion Hotel Helsinki Airport* i dachowa *Restaurant NÒR*; **Tartu**: *Karlova* z *Hygge Home* i *Karlova Kohv*, *Raekoja plats*, 2× *Werner Café-Lounge*, *Uniwersytet*, *Toomemägi*, *Ruiny Katedry / Muzeum Uniwersytetu*, *Aparaaditehas*, *Ogród Botaniczny*, *Ö-baar*, *Kościół św. Jana*, *Krempel Kohvik*, *Turuhoone*, rejs *Seto Line* po *Emajõgi*, *TOKO Restoran*, *Supilinn*, *Restaurant München*, *Reval Café*; **Tallin**: *Rotermann* z *Lovely studio* przy *Roseni 12*, *Purée*, *PoCo* i *RØST Bakery*, *Stare Miasto*, *Sobór Aleksandra Newskiego*, *Balti Jaama Turg*, *Katedra św. Piotra i Pawła*, *Pasaż św. Katarzyny*, *Brama Viru*, *Oleviste*, *Gruba Małgorzata*, *Patkuli*, *Ogród Króla Duńskiego*, *Raekoja plats*, *Beer House*, *Park Kadriorg* i *Pałac Kadriorg*, *Rusałka / Inglirand*, *Restoran Radio*, *Cerkiew św. Symeona i Hanny*, Michelinowy *Restoran Mon Repos*, *Muzeum Tammsaare*, *Kiosk No. 4*, *Kanuti Ramen Bar*, *Plac Wolności*, *La Boulangerie*; naprawiono `#597` → *Restaurant NÒR*, soft-delete anulowanego `#652 Cozy Studio Apartments 47`, skorygowano 1-dniowe opóźnienia wszystkich 9 płatności Revolut), pełna logistyka i spis 11 dni w `notes`, krótkie wspomnienia (`84 zn.`), ocena `4.5`, koszt `17 296,96 PLN`, 2 loty.
+  - Brakuje: osobistych notatek Jarka przy miejscach (`11/109` to zachowane wpisy Revolut/Booking, `98/109` puste), ewentualnego rozbudowania wspomnień i oznaczenia jako kompletnej.
 - [s] **#16** · `2024-07-25`–`2024-07-28` (4 dni) · **Jarek i Olga w Sztokholmie** · `Wakacje` · 2 os. (Jarek, Olga)
   - Jest: pełny, zweryfikowany z iCloud Photos + Gmaila + Revoluta szkielet trasy (**42 wpisy / 38 unikalnych miejsc**, 4/4 dni, 0 braków GPS — GDN ↔ ARN Wizz Air `YJKISZ`, Flygbussarna, *Best Western Kom Hotel Stockholm*, *Komet Café*, **Solna / Strawberry Arena — 18. południk wschodni 18°E**, *Gamla Stan*, *Stortorget*, *Mårten Trotzigs gränd*, *Grön Hermitage*, *Strömmingsvagnen*, *Riddarholmen*, *Storkyrkan*, *Verte*, *Stacja metra Stadion*, *Kungsträdgården*, rejs Strömma ze *Strömkajen*, *Streetfood Festival Stockholm* w Anna Lindhs park z *Oooh Gelato*, *CH Thai Asia Mat* i *Kanto STHLM*, *Djurgården* z *Gröna Lund* i *Skansenem*, *Da Peppe*, *Hötorgshallen* z *Tokyo Ramen*, *Södermalm* z *Monteliusvägen* i *MamaWolf (Mamaokami)*, *Zamek Królewski*, *Belgian Bakery*, *Le Mirage*, *Café Schweizer*, *Taco Bar*, *Cityterminalen*), spis dni i logistyki w `notes`, wspomnienia (`658 zn.`), ocena `5.0`, koszt `5 147,38 PLN`, 2 loty.
   - Brakuje: osobistych notatek Jarka przy miejscach (`16/42` to zachowane wpisy Revolut, `26/42` puste) i oznaczenia jako kompletnej.
+- [s] **#20** · `2024-04-19`–`2024-04-30` (12 dni) · **Dookoła Azerbejdżanu z Kubą** · `Wakacje` · 3 os. (Jarek, Hania, Kuba)
+  - Jest: pełny, zweryfikowany z iCloud Photos Jarka + Google Photos Hani + Gmaila + OSM szkielet trasy (**89 wpisów / 77 unikalnych miejsc**, 12/12 dni, 0 braków GPS — WAW ↔ GYD PLL LOT `LO721`/`LO722` `TV6FKH`/`SHAWUP`, baza *Apartament w Baku (Rəşid Behbudov 144B)*, **Baku i Półwysep Apszeroński**: *Dolma Restaurant* 2×, *Teatr Lalek*, *Bulwar w Baku* 2×, *Stare Miasto (İçərişəhər)* 3×, *Baszta Dziewicza*, *Park im. Heydəra Əliyeva*, *Yanardağ*, *Świątynia Ognia Atəşgah*, *Highland Park*, *Pomnik Męczenników Tureckich*, *Flame Towers*, *Kolejka linowo-terenowa*, *Mała Wenecja*, *Muzeum Dywanów*, *Dəniz Mall*, *Ogród Filharmonii*, *Plac Bazarowy*, *Çay Bağı 145*, *Muzeum Literatury im. Nizamiego*, *Park Nizamiego* 2×, *Meczet Bibiheybət*, *Qaynana Restaurant*, *Brama Gosha Gala*, *Pałac Szirwanszachów*, *Plac Fontann*, *Rosyjski Teatr Dramatyczny*, *Park Mołokański*, *the BRONX COFFEE & BAR*, *Düşbərə Restaurant*, *Teatr Pieśni im. Rəşida Behbudova*; **Południe / Góry Tałyskie**: *Siyavar*, nocleg w górskiej wsi *Sım* z *Wodospadem Şırhal*, *Yanar Bulaq* w Ərçivan, *Astara* i *Bulwar w Astarze*, *Park Narodowy Hirkan*, *Baba Nənə Çayı*; **Zachód i Kaukaz**: *Pirsaat Baba*, *Qəbələ*, *Rus Meşəsi*, *Tufandağ*, *Gabala Shooting Club*, *Jezioro Nohur* + *Nohur Göl Restoran*, nocleg w *Vəndam*, *Laza* + *Laza Qartalı*, *Kiş* + *Świątynia Albańska*, *Şəki* (*Twierdza Nuxa Qalası*, *Cerkiew Trzech Świętych*, *Pałac Chanów Szekijskich*, *ABAD*, *Górny Karawanseraj*), nocleg u rodziców przewodnika Ibry w *Kiçik Dəhnə*, *Wodospad Yeddi Gözəl*; **Qobustan**: *Park Narodowy Qobustan*, *Muzeum Qobustan*, *Wulkany błotne Dashgil*; **Północ**: *Beş Barmaq ProCoffee*, *Góry Cukierkowe (Xızı)*, *Quba*, *Las Qəçrəş*, *Qımılqazma*, *Qrızdəhnə*, *Xınalıq* + *Muzeum*, *Qırmızı Qəsəbə* z *Mykwą* i *Sześciokopułową Synagogą*), pełna logistyka i spis 12 dni w `notes`, długie wspomnienia (`1 213 zn.`), ocena `5.0`, koszt `19 947,03 PLN`, 2 loty.
+  - Brakuje: osobistych notatek Jarka przy miejscach (`0/89`) i oznaczenia jako kompletnej.
+- [s] **#39** · `2019-05-30`–`2019-06-07` (9 dni) · **Gran Canaria z Agnieszką i Romanem** · `Wakacje` · 4 os. (Jarek, Hania, Roman i Agnieszka Hekiert)
+  - Jest: pełny, zweryfikowany z iCloud Photos Jarka (`774` zdjęcia z GPS), Google Photos Hani (`~560` zdjęć), Gmaila i OSM szkielet trasy (**48 wpisów / 45 unikalnych miejsc**, 9/9 dni, 0 braków GPS — wieczór `30.05` w Warszawie: *Krakowskie Przedmieście*, *Ogród Saski*, *Grób Nieznanego Żołnierza*, *Cichy Apartament na Nowym Świecie* Booking `3048501242`; czarter Enter Air `ENT1535` / `SP-ENV` **WAW ↔ LPA** Rainbow `3625881` + `START Parking` `R-971940`; baza *LABRANDA Riviera Marina* 4* AI w Playa del Cura + auto CICAR `T92PE` biały SEAT Leon ST `6060 KLV`; *Playa del Cura*, 2× *Puerto de Mogán*, *Playa de Mogán*, *Cofradía de Pescadores*, *Playa de Tauro*, *Playa de Amadores*; zachód: *Mirador de Veneguera*, *Los Azulejos de Veneguera*, *Mirador de Tasartico*, *Cactualdea Park*, *Mirador del Balcón*, plantacja kawy *Bodega Los Berrazales / Finca La Laja* w Valle de Agaete; południe: *Dunas de Maspalomas*, *Playa de Maspalomas*, *Restaurante El Cactus / Cactus Faro* z poprawionym GPS przy Paseo del Faro, *Camello Safari Duna Oasis*; góry i północ: *Presa de las Niñas*, *Roque Nublo*, *Mirador del Pico de las Nieves*, *Cruz de Tejeda*, *Tejeda* i *Restaurante Asador Grill El Almendro*, *Teror* z *Basílica de Nuestra Señora del Pino*, *Firgas* z *Paseo de Canarias* i *Parroquia de San Roque*; **Las Palmas**: *Vegueta* z *Catedral de Santa Ana* i *Casa de Colón*, *Triana* z *Calle Mayor de Triana* i *Alameda de Colón*, *Playa de Las Canteras* i *Bar la Peña „Casa Domingo”*; skorygowano 3-dniowe opóźnienie księgowań Revolut przy zachowaniu 3 oryginalnych wpisów, odpięto i oznaczono soft-delete nieodwiedzony przez Jarka i Hanię `#535 Palmitos Park`), pełna logistyka i spis 9 dni w `notes`, wspomnienia (`566 zn.`), ocena `4.0`, koszt `9 632,30 PLN`, 2 loty.
+  - Brakuje: osobistych notatek Jarka przy miejscach (`3/48` to zachowane wpisy Revolut, `45/48` puste) i oznaczenia jako kompletnej.
+- [s] **#40** · `2019-03-07`–`2019-03-12` (6 dni) · **Pueblos Blancos i Sevilla** · `Wakacje` · 3 os. (Jarek, Hania, Beata Jagódka)
+  - Jest: pełny, zweryfikowany z Gmaila, iCloud Photos Jarka (`574` zdjęcia z GPS), Google Photos Hani i OSM szkielet trasy (**43 wpisy / 41 unikalnych miejsc**, 6/6 dni, 0 braków GPS, poprawiona literówka tytułu `Peublos` → `Pueblos` — Ryanair `A46TQQ` `FR5202`/`FR5201` **SXF ↔ SVQ**, `APCOA Parking P3 BER` `2558271`, auto Europcar `1099219504`; **Arcos de la Frontera**: *La Casa Grande* Booking `1430975788`, *Balcón de Arcos*, *Basílica Menor de Santa María de la Asunción*, *Taberna Jóvenes Flamencos*; **Pueblos Blancos `08.03`**: *Mirador del Puerto del Boyar*, *Grazalema*, *Setenil de las Bodegas* z *Calle Cuevas del Sol*, *Ronda* z *Real Maestranza / Plaza de Toros* i *Puente Nuevo*; **Estepona `08–10.03`**: 1. noc *Casa de las Remigias* Booking `1754358393`, 2. noc *Hotel Mediterraneo Estepona*, *Cafeteria Zulu*, *Playa de la Rada*, *Puerto Deportivo de Estepona*, *Faro de Punta Doncella*, *Heladería Vitin*, *Iglesia de Nuestra Señora de los Remedios*, *Siopa Cafe Bar*, *Cafetería Bar Los Naranjos*; **Tocina / Los Rosales `10–12.03`** u Beaty: *Tocina*, *Bar El Zorro*, *Iglesia de San Vicente Mártir*, *Los Rosales*; **Sewilla `11.03`**: *Barrio de Santa Cruz*, *Real Alcázar*, *Archivo General de Indias*, *Katedra w Sewilli* + Giralda, *El Patio San Eloy (Mateos Gago)*, *Iglesia Colegial del Divino Salvador*, *Setas de Sevilla*, *La Alacena Sevillana*, *Hotel Alfonso XIII*, *Park Marii Luizy*, *Plaza de España*; skorygowano 2–3-dniowe opóźnienia księgowań Revolut przy zachowaniu 7 oryginalnych notatek Booking/Revolut), pełna logistyka i spis 6 dni w `notes` (z zachowaną notatką o kosztach), wspomnienia, koszt `5 568,83 PLN`, 2 loty.
+  - Brakuje: osobistych notatek Jarka przy miejscach (`7/43` to zachowane wpisy Booking/Revolut, `36/43` puste), oceny (`rating`) i oznaczenia jako kompletnej.
+- [s] **#72** · `2018-09-30`–`2018-10-07` (8 dni) · **Malta i Gozo** · `Wakacje` · 2 os. (Jarek, Hania)
+  - Jest: pełny, zweryfikowany z iCloud Photos Jarka (`1 134` pliki z GPS), Google Photos Hani (`99` ujęć z iPada), Gmaila i OSM szkielet trasy (**81 wpisów / 67 unikalnych miejsc**, 8/8 dni, 0 braków GPS — GDN ↔ MLA Ryanair `CZUPXG` `FR5208`/`FR5207` `1 211,43 PLN`, AXA Travel `136,68 PLN`; baza w **Valletcie** przy `148 Merchant Street` u Juanity Zarb Grech `30.09–03.10` i `05.10–07.10` oraz na **Gozo** w *Sunset Seaview Apartments* w Xwejni/Marsalforn `03.10–05.10` Booking `1390486363`; pełne zwiedzanie **Valletty** wraz z sobotnią **Notte Bianca** `06.10` i Konkatedrą św. Jana, **Mdiny**, **Rabatu**, **Mosty**, **Blue Grotto + Ħaġar Qim + Mnajdra**, **Gozo**: Victoria/Cytadela, panwie solne Xwejni, Ramla Bay, Nadur, Xagħra z Wiatrakiem Ta' Kola, Ġgantija, Bazyliką i Jaskinią Kalipso, Ta' Pinu i Xlendi, **Marsaxlokk**, **Trzech Miast**: Cospicua i Birgu oraz **Floriany**; naprawiono i podpięto wszystkie dotychczasowe braki Malty — 17 miejsc + soft-delete błędnego `#906 St. Julian's` po wyjaśnieniu filii `Gululu` w `Is-Suq tal-Belt` + bonusowo `#76 Gdańsk`), pełna logistyka i spis 8 dni w `notes`, 2 loty.
+  - Brakuje: osobistych notatek Jarka przy miejscach (`0/81`), wspomnień (`reflections`), oceny, całkowitego kosztu i oznaczenia jako kompletnej.
 - [s] **#67** · `2016-10-27`–`2016-11-11` (16 dni) · **Pastuszaki na Bali** · `Wakacje` · 4 os.
   - Jest: pełny szkielet trasy (**74 wpisy / 61 unikalnych miejsc**, 16/16 dni, 0 braków GPS — Warszawa/Okęcie ↔ Denpasar/Ngurah Rai, tydzień w Ubud z bazą w *Villa Ubud Sunshine* i wycieczkami z Mesti Orienta / Grażyną Ograbek: Sekumpul, Pacung, Klungkung + Kertha Gosa, Pura Besakih, Wulkan Agung, Mahagiri, Taman Ujung, Setia Darma, Tampaksiring + Tirta Empul + Gunung Kawi, Tegallalang + Galeria I Made Ada + tarasy ryżowe; 3 dni na *Gili Meno* w *Seri Resort* przez Padangbai i Gili Trawangan; 5 dni w Sanur w *Abian Harmony Hotel* z wypadem na zachód słońca do Jimbaran / *Lia Cafe*, ostatnią wycieczką z Mesti Orienta do *Pura Tanah Lot*, *Jeziora Beratan* + *Pura Ulun Danu Beratan* i *Pura Taman Ayun*, dniem w *Bali Safari & Marine Park* + *Tsavo Lion Restaurant*, *Sindhu Night Market* oraz pożegnalną kolacją w *Massimo Italian Restaurant*), pełny spis dni i sekcja organizatora w `notes`, ocena `5.0`.
   - Brakuje: osobistych notatek przy miejscach (`1/74` — tylko krótka wzmianka przy Klungkung), wspomnień (`reflections`), ewentualnego kosztu i oznaczenia jako kompletnej.
@@ -88,7 +103,11 @@ Podróże z udziałem Jarka, które mają już kompletną trasę, lokalizacje i 
   - Jest: pełna lista miejsc (**102 wpisy / 98 unikalnych miejsc**, 17/17 dni, 0 braków GPS), spis dni w `notes`, ocena `4.5`, album, 8 lotów.
   - Brakuje: osobistych notatek przy miejscach (`0/102`), wspomnień (`reflections`), ewentualnego kosztu i oznaczenia jako kompletnej.
 
-### 2B. Pełny szkielet z hasłowymi notatkami z importu (czekają na osobiste opisy) (2)
+### 2B. Pełny szkielet z częściowymi opisami lub hasłowymi notatkami z importu (czekają na dokończenie osobistych opisów) (3)
+
+- [s] **#56** · `2026-05-10`–`2026-05-18` (9 dni) · **Sycylia 55** · `Wakacje` · 5 os. (Jarek, Hania, Kuba, Olga, Adam)
+  - Jest: pełny, zweryfikowany z Gmaila, iCloud Photos Jarka, Google Photos Hani (`579` zdjęć z `12–18.05`) i OSM szkielet wszystkich 9 dni (**81 wpisów / 75 unikalnych miejsc**, 9/9 dni, 0 braków GPS — `10–11.05` już w pełni opisane osobiście przez Jarka: **Avola** + **Katania**; domknięte dni **`12–18.05`**: podpięto wszystkie 14 sycylijskich lokalizacji-sierot i dodano 16 nowych kompletnych miejsc `#1630`–`#1645`, m.in. **Katania `12.05`**: *Panificio Leotta*, *La Pescheria*, *Bar Stesicoro*, targ *Fera 'o Luni*, *Panificio di Rotatore Roberto*, *Red Bar*, wieczorem *Tonnara di Avola*; **`13.05`**: *Bar Waikiki*, *Plaża Pantanello*, 1. wizyta w *Stu…pisci Bistrot di mare*, barokowe **Noto**: *Monastero del SS. Salvatore*, *Katedra św. Mikołaja*, *Caffè Sicilia*, *Chiesa di San Carlo al Corso*, *Piazza XVI Maggio*; **`14.05`**: czwartkowy *Mercato di Avola*, 2. wizyta w *Stu…pisci* z Kubą, *Rezerwat Vendicari* + *Spiaggia di Vendicari* + *Tonnara di Vendicari*; **`15.05`**: *Bar Sinue Di Di Fini* w Catenanuova z dodanym GPS, *B&B Scala dei Turchi Beach*, *Restauracja Maragia*, *Lido Rossello*, *Belvedere Scala dei Turchi*, *Spiaggia di Scala dei Turchi*, *Scala dei Turchi*; **`16.05`**: **Agrigento** — *Katedra św. Gerlanda*, *Chiesa di Santa Maria dei Greci*, *Pasticceria Rizzo*, *Chiesa di San Domenico (Agrigento)*, powrót przez *Bar Granata* w Sferro i kolacja w *Trattorii Sicula* w Avoli; **`17.05`**: *Avola Antica*, *Cavagrande del Cassibile*, *Belvedere di Avola Antica*, **Syrakuzy** — *Sanktuarium św. Łucji* + *Bar JALEGI*, *Spiaggia della Loggia*, *La Dolcezza di Essere Gluten Free*; **`18.05`**: *CTA* → *WMI*; skorygowano 1-dniowe opóźnienia księgowań Revolut przy 100% zachowaniu 43 istniejących notatek), pełny spis 9 dni i logistyka w `notes`, wspomnienia (`689 zn.`), ocena `4.5`, koszt `14 162,52 PLN`, 2 loty.
+  - Brakuje: osobistych notatek Jarka przy miejscach z dni `12–18.05` (`43/81` wypełnione: 38 opisów Jarka + 5 wpisów Revolut; `38/81` puste) i oznaczenia jako kompletnej.
 
 - [s] **#4** · `2025-05-08`–`2025-05-19` (12 dni) · **Workation w Trapani** · `Workation` · 2 os.
   - Jest: pełna trasa (**74 miejsca**, 12/12 dni rozpisanych w `notes`), wspomnienia (`399 zn.`), ocena `5.0`, koszt `11 894,61 PLN`, 2 loty.
@@ -99,15 +118,13 @@ Podróże z udziałem Jarka, które mają już kompletną trasę, lokalizacje i 
 
 ---
 
-## 3. Niegotowe (`[~]` / `[ ]`) — 23 w bazie + 50 spoza bazy
+## 3. Niegotowe (`[~]` / `[ ]`) — 18 w bazie + 49 spoza bazy
 
-### 3A. Prawie gotowe — w trakcie domknięcia (1)
+### 3A. Prawie gotowe — w trakcie domknięcia (0)
 
-- [~] **#56** · `2026-05-10`–`2026-05-18` (9 dni) · **Sycylia 55** · `Wakacje` · 5 os.
-  - Jest: **44 miejsca** (8/9 dni z przystankami — brak wpisów z `2026-05-12`, 43/44 z notatkami — w większości długie osobiste opisy Jarka, śr. 305 zn.), wspomnienia (`689 zn.`), ocena `4.5`, koszt `14 162,52 PLN`.
-  - Brakuje: sprawdzenia/dopisania dnia `12.05`, dokończenia spisu dni w `notes` (obecnie tylko `10–11.05`), 1 pustej notatki (`Sycylia`), podmiany 6 surowych wpisów Revolut, 1 brakującego GPS i flagi kompletności.
+*(Brak — wszystkie pozycje z tej grupy zostały przeniesione do sekcji 2.)*
 
-### 3B. W budowie i częściowa lub ramowa trasa (7–25 wpisów miejsc) (6)
+### 3B. W budowie i częściowa lub ramowa trasa (7–25 wpisów miejsc) (4)
 
 Trasy w trakcie budowania, ramowe szkielety lub trasy złożone głównie z punktów z Revoluta / Bookingu (bez pełnego zwiedzania):
 
@@ -115,9 +132,6 @@ Trasy w trakcie budowania, ramowe szkielety lub trasy złożone głównie z punk
   - Jest: ramowy szkielet trasy + szczegółowo rozpisane dni `06–08.02` (**75 wpisów / 65 unikalnych miejsc**, 18/18 dni, 0 braków GPS — WAW ↔ HAV przez tranzytowe SVO zapisane w `notes` i osobno jako niepodpięte `#1178`, cały pierwszy pobyt w Hawanie: `Casa Azul`, `La Habana Vieja`, 2× `El del Frente`, 27 miejsc z 07.02 i 14 nowych miejsc z 08.02 w tym objazd zabytkowym autem i wypożyczenie białego BYD na Calle 23, plus ramowo: Palma Rubia, Viñales, Playa Larga, Playa Girón, Cienfuegos, Playa Rancho Luna, El Nicho, Trinidad, Torre de Manaca Iznaga, Finca Guachinango, Playa Ancón, Santiago de Cuba, Gran Piedra, Cafetal La Isabelica, Castillo de San Pedro de la Roca, El Verraco, Varadero), sekcja przewodniczki **Carolina Núñez Cuesta** w `notes`, ocena `4.5`, album zdjęć, 4 loty.
   - Brakuje: szczegółowych miejsc z poszczególnych dni (hotele/casas, restauracje, zabytki), osobistych notatek przy miejscach, wspomnień (`reflections`), ewentualnego kosztu i oznaczenia jako kompletnej.
 
-- [~] **#2** · `2025-07-18`–`2025-07-28` (11 dni) · **Helsinki, Tallin i Tartu** · `Wakacje` · 2 os.
-  - Jest: **14 wpisów / 13 miejsc** (8/11 dni — głównie kawiarnie z Revoluta i noclegi), bardzo krótkie wspomnienia (`84 zn.`), ocena `4.5`, koszt `17 296,96 PLN`.
-  - Brakuje: zabytków/atrakcji, pełniejszych wspomnień i brakujących dni.
 - [~] **#5** · `2025-03-15`–`2025-03-22` (8 dni) · **Tydzień Hani i Jarka w Sevilli** · `Workation` · 2 os.
   - Jest: **9 miejsc** (7/8 dni — nocleg z Bookingu + lokale z Revoluta), wspomnienia, ocena `4.0`, koszt `10 933,43 PLN`.
   - Brakuje: samej Sewilli / atrakcji zwiedzania i domknięcia opisu.
@@ -127,11 +141,8 @@ Trasy w trakcie budowania, ramowe szkielety lub trasy złożone głównie z punk
 - [~] **#38** · `2019-07-23`–`2019-08-05` (14 dni) · **Galicia i Madryt z Olgą** · `Wakacje` · 3 os.
   - Jest: **9 wpisów / 8 miejsc** (5/14 dni — Booking/Revolut), długie wspomnienia (`1602 zn.`), ocena `4.5`, koszt `16 592,25 PLN`.
   - Brakuje: miejsc z większości z 14 dni (m.in. trasa po Galicji i Madrycie).
-- [~] **#40** · `2019-03-07`–`2019-03-12` (6 dni) · **Peublos Blancos i Sevilla** *(do poprawy literówka: Pueblos)* · `Wakacje` · 3 os.
-  - Jest: **7 miejsc** (4/6 dni — głównie hotele/lokale z Bookingu/Revoluta), wspomnienia, notatka o kosztach, koszt `5 568,83 PLN`.
-  - Brakuje: białych miasteczek i atrakcji Sewilli, oceny.
 
-### 3C. Lekkie placeholdery — szczątkowa trasa (1–5 miejsc) (7)
+### 3C. Lekkie placeholdery — szczątkowa trasa (1–5 miejsc) (6)
 
 Wycieczki, które w bazie mają zazwyczaj tylko 1–5 punktów (np. sam hotel z Bookingu albo pojedyncze wpisy z Revoluta) zamiast realnej trasy wyjazdu:
 
@@ -153,11 +164,8 @@ Wycieczki, które w bazie mają zazwyczaj tylko 1–5 punktów (np. sam hotel z 
 - [ ] **#30** · `2022-01-11`–`2022-01-15` (5 dni) · **Porto i Braga** · `Wakacje` · 2 os.
   - Jest: tylko **1 miejsce** (`Katedra w Porto` z Revoluta, 1/5 dni), wspomnienia, ocena `5.0`, koszt `4 519,12 PLN`.
   - Brakuje: całego Porto, Bragi, hoteli i restauracji.
-- [ ] **#39** · `2019-05-30`–`2019-06-07` (9 dni) · **Gran Canaria z Agnieszką i Romanem** · `Wakacje` · 4 os.
-  - Jest: tylko **4 miejsca** (z Revoluta, 3/9 dni), wspomnienia, ocena `4.0`, koszt `9 632,30 PLN`.
-  - Brakuje: hotelu, głównych miejsc na wyspie i reszty dni.
 
-### 3D. Puste placeholdery w bazie — 0 miejsc w trasie (9)
+### 3D. Puste placeholdery w bazie — 0 miejsc w trasie (8)
 
 **Całkowicie puste szkice (brak miejsc, brak wspomnień/oceny/kosztów) (1):**
 
@@ -165,7 +173,7 @@ Wycieczki, które w bazie mają zazwyczaj tylko 1–5 punktów (np. sam hotel z 
   - Stan: **0 miejsc**, brak wspomnień, krótka notatka robocza o celu wyjazdu, brak oceny, koszt `0 PLN`, 2 loty.
   - Do uzupełnienia: cała trasa/miejsca, wspomnienia, ocena, koszty.
 
-**Podróże z wpisanymi wspomnieniami/kosztami, ale całkowicie pustą trasą (0 miejsc) (8):**
+**Podróże z wpisanymi wspomnieniami/kosztami, ale całkowicie pustą trasą (0 miejsc) (7):**
 
 - [ ] **#14** · `2025-04-24`–`2025-04-28` (5 dni) · **Turkusowa Wyspa i Kraina Wygasłych Wulkanów z Olgą i Adasiem** · `Workation` · 4 os.
   - Jest: wspomnienia (`642 zn.`), ocena `4.5`, koszt `3 964,59 PLN`.
@@ -173,9 +181,6 @@ Wycieczki, które w bazie mają zazwyczaj tylko 1–5 punktów (np. sam hotel z 
 - [ ] **#13** · `2025-04-11`–`2025-04-14` (4 dni) · **Wizyta u Cioci Steni i Wujka Zbyszka w Arnsbergu** · `Wakacje` · 3 os.
   - Jest: wspomnienia (`753 zn.`), ocena `3.5`, koszt `1 542,90 PLN`, 2 loty.
   - Brakuje: **miejsc (0)**, opisu dni.
-- [ ] **#20** · `2024-04-19`–`2024-04-30` (12 dni) · **Dookoła Azerbejdżanu z Kubą** · `Wakacje` · 3 os.
-  - Jest: długie wspomnienia (`1213 zn.`), ocena `5.0`, koszt `19 947,03 PLN`, 2 loty.
-  - Brakuje: **miejsc (0)**, całej 12-dniowej trasy.
 - [ ] **#22** · `2024-02-11`–`2024-02-13` (3 dni) · **Nasza 25-ta rocznica w Warszawie z Gosiaczkami** · `Wakacje` · 4 os.
   - Jest: krótkie wspomnienia (`163 zn.`), koszt `3 219,33 PLN`.
   - Brakuje: **miejsc (0)**, oceny.
@@ -194,13 +199,13 @@ Wycieczki, które w bazie mają zazwyczaj tylko 1–5 punktów (np. sam hotel z 
 
 ---
 
-### 3E. Niegotowe — jeszcze spoza bazy (do dopisania z pamięci) (50)
+### 3E. Niegotowe — jeszcze spoza bazy (do dopisania z pamięci) (49)
 
 Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do bazy.
 
-*(Potwierdzone duplikaty pominięte w sekcji 3E, bo już są w bazie: Gran Canaria z Romanem i Agnieszką → `#39` [3C]; Sztokholm z Olgą 2024 → `#16` [3B]; Tropea → `#34` [1]; Sewilla + Portugalia + UK + północne Włochy z Pudełkami → `#9` [2B]; Pueblos Blancos + Sewilla z Beatą → `#40` [3B]; Madryt i Galicja z Olgą → `#38` [3B]; Kreta rodzinnie z Neckermannem → `#55` [1]; Samos Hani z Gosią → `#12` [1]; Niemcy / Arnsberg / wizyta u Cioci Steni i na grobie Wujka → `#13` [3D]; 1 z 3 wizyt w Berlinie → `#33` [1]; Grosseto #3 i Siena → `#70` [2A]; Perugia — obóz jogi Hani → `#69` [1]; wszystkie 4 wyjazdy Hani i Baśki — Ryga `#19`, Lizbona `#11`, Dublin `#60`, Praga `#68` → [1].)*
+*(Potwierdzone duplikaty pominięte w sekcji 3E, bo już są w bazie: Gran Canaria z Romanem i Agnieszką → `#39` [2A]; Sztokholm z Olgą 2024 → `#16` [2A]; Tropea → `#34` [1]; Sewilla + Portugalia + UK + północne Włochy z Pudełkami → `#9` [2B]; Pueblos Blancos + Sewilla z Beatą → `#40` [2A]; Madryt i Galicja z Olgą → `#38` [3B]; Kreta rodzinnie z Neckermannem → `#55` [1]; Samos Hani z Gosią → `#12` [1]; Niemcy / Arnsberg / wizyta u Cioci Steni i na grobie Wujka → `#13` [3D]; 1 z 3 wizyt w Berlinie → `#33` [1]; Grosseto #3 i Siena → `#70` [2A]; Perugia — obóz jogi Hani → `#69` [1]; wszystkie 4 wyjazdy Hani i Baśki — Ryga `#19`, Lizbona `#11`, Dublin `#60`, Praga `#68` → [1]; Malta i Gozo 2018 → `#72` [2A].)*
 
-#### Wyjazdy wakacyjne i rodzinne — Europa (33)
+#### Wyjazdy wakacyjne i rodzinne — Europa (32)
 
 **Włochy (5)**
 - [ ] **Rzym z Hanią** · `2025` · uczestnicy: Hania, Jarek
@@ -209,8 +214,7 @@ Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do b
 - [ ] **Hania i Jarek — Neapol** · `termin do ustalenia` · uczestnicy: Hania, Jarek
 - [ ] **Bari — pierwszy raz** · `termin do ustalenia`
 
-**Malta (2)**
-- [ ] **Malta i Gozo** · `ok. październik 2018` · uczestnicy: Hania, Jarek
+**Malta (1)**
 - [ ] **Malta — obóz językowy Hani** · `ok. luty 2018` · uczestnicy: Hania
 
 **Hiszpania (5)**
@@ -271,3 +275,27 @@ Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do b
 - [ ] **Dublin — delegacja BSB #1** · `termin do ustalenia` · uczestnicy: Jarek
 - [ ] **Dublin — delegacja BSB #2** · `termin do ustalenia` · uczestnicy: Jarek
 - [ ] **Cypr — delegacja Hani** · `termin do ustalenia` · uczestnicy: Hania
+
+---
+
+## 4. Braki lotniskowe i lotniska niepodpięte (audyt 2026-12-29)
+
+### 4A. Do uzupełnienia w istniejących podróżach w bazie (6)
+
+Docelowe lotniska są już podpięte (i uporządkowane chronologicznie), natomiast do ustalenia i dopisania przy późniejszym uzupełnianiu tych podróży zostały:
+
+- [ ] **#55 Kreta rodzinnie z Neckermannem (2006)** — brak polskiego lotniska wylotu/powrotu (`HER` już podpięte).
+- [ ] **#42 Baśniowa Tajlandia z Rainbow Tours (2010)** — brak polskiego lotniska wylotu/powrotu (`BKK` już podpięte, tranzyt `Stambuł-Atatürk ISL/IST` dodany jako niepodpięty i zapisany w `notes`).
+- [ ] **#41 Hania i Jarek w Kenii (2014)** — do potwierdzenia polskie lotnisko wylotu/powrotu (prawdopodobnie `WAW`; `MBA` już podpięte, tranzyt `Hurghada HRG` dodany jako niepodpięty).
+- [ ] **#30 Porto i Braga (2022)** — brak polskiego lotniska wylotu/powrotu dla rezerwacji Ryanair (`OPO` już podpięte).
+- [ ] **#24 Hania i Jarek na Azorach (2023)** — brak 2 z 3 lotów wewnętrznych między wyspami (`WAW ↔ LIS ↔ PDL` i `PDL → FLW` już podpięte z Gmaila; reszta + prom Atlânticoline do dopisania z notatek Jarka).
+- [ ] **#12 Hania z Gosiaczkiem na Samos z TUI (2025)** — brak polskiego lotniska wylotu/powrotu (`SMI` już podpięte).
+
+### 4B. Lotniska z backlogu dodane na mapę jako niepodpięte (8)
+
+Pełne rekordy z GPS i opisami — do podpięcia, gdy powstaną odpowiadające im podróże z sekcji 3E:
+`VAR` Warna (`#1556`), `TFN` Teneryfa-Północ (`#1557`, do weryfikacji czy nie `TFS`), `KGS` Kos (`#1558`), `RHO` Rodos (`#1559`), `CFU` Korfu (`#1560`), `NAP` Neapol (`#1561`), `BRI` Bari (`#1562`), `BCN` Barcelona (`#1563`).
+
+### 4C. Lotniska tranzytowe w bazie (8, niepodpięte pod przyszłą flagę `is_transit`)
+
+`SVO` Moskwa-Szeremietiewo (`#1178`, z `#32` i `#71`), `CDG` Paryż-Charles de Gaulle (`#1521`, z `#66`), `KUL` Kuala Lumpur (`#1522`, z `#66`), `FRA` Frankfurt (`#1523`, z `#66`), `DXB` Dubaj (`#1524`, z `#17`), `CPH` Kopenhaga-Kastrup (`#1525`, z `#65`), `HRG` Hurghada (`#1526`, z `#41`), `ISL/IST` Stambuł-Atatürk (`#1527`, z `#42`).
