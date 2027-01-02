@@ -10,6 +10,59 @@ Krotki stan projektu dla nowych sesji. Szczegoly historyczne zostaja w
   Temat PARKING; zakres i technologia nie sa zatwierdzone. Nie rozpoczynac
   realizacji do powrotu uzytkownika do tematu.
 
+- 2027-01-02: wykonano **partię 3 losowych 50 miejsc z największą liczbą braków**
+  w bazie Neon (wszystkie `2` rekordy z `missing_count = 3` + `48` losowych z
+  `93` rekordów z `missing_count = 2`; backup
+  `scratch/backup_random50_batch3_20270102.json`, snapshot
+  `scratch/after_random50_batch3_20270102.json`):
+  - Zaktualizowano i ustandaryzowano **47 z 50 miejsc** (dwuakapitowe opisy w
+    `address`, pełne metryczki `notes` z `Nazwa:`/`Adres:`/`Region:`/`GPS:`/
+    `Typ:`, 100% zachowanych wpisów Revolut/Booking/tras):
+    - **12 nowych zweryfikowanych WGS-84 GPS** (Gmail Booking/Ryanair + OSM
+      Nominatim/Overpass): `#197` (*Świątynia Świtu / Wat Arun*), `#203`
+      (*Kolej Śmierci* — wiadukt Tham Krasae / Wang Pho), `#546` (*Cafe Bar
+      Madrid Barajas* — Terminal 1 MAD, potwierdzony wylot `FR2528` `04.08.2019`),
+      `#551` (*Spaghetti Pizza & Seafood*, Via Giuseppe Garibaldi 51, Lipari),
+      `#588` (*Bar Gelateria La Sirenetta*, Via Savoia 4, San Vito Lo Capo),
+      `#665` (*Noclegi Beata*, Żukowo Morskie 3A k. Dąbek), `#669` (*Bohaterów
+      Modlina Point by sleepwell*, ul. Bohaterów Modlina 20/79, Nowy Dwór Maz.),
+      `#676` (*Premiere Classe Varsovie/Warszawa*, ul. Towarowa 2), `#677`
+      (*Hotel Czerniewski*, ul. Jutrzenki 119, Warszawa), `#688` (*Apartamentos
+      Doctor Clara*, Av. Doctor Clara 18, Castellón de la Plana), `#691`
+      (*Gdynia4You Apartment*, ul. Legionów 107G/14) oraz `#693` (*Novotel
+      Gdańsk Marina*, ul. Jelitkowska 20).
+    - **1 korekta błędnego GPS**: `#75` (*Gdynia* — korekta o **~4,0 km** z
+      centroidu w wodach Zatoki Gdańskiej `54.52333, 18.60403` na Śródmieście /
+      Skwer Kościuszki `54.51918, 18.54266`).
+    - **1 oczywiste podpięcie do istniejącej podróży**: `#669` (*Bohaterów
+      Modlina Point by sleepwell*, Booking `4087138851`, `2023-11-04 ->
+      2023-11-05`) podpięte jako `tl_id=1870` do **`#23` Długie workation w
+      Catani** (potwierdzony w Gmailu poranny wylot Ryanair `EFCQFF` `FR5440`
+      **WMI 06:15 → CTA** w dniu `05.11.2023`). Pozostałych `10` zaktualizowanych
+      miejsc bez wizyt nie podpięto (brak pasującej podróży w bazie — m.in.
+      wyjazdy z sekcji 3E: Singapur 2019, Berlin 2018, pobyty krajowe/Hiszpania
+      oraz nieodwiedzone *Lecce*).
+  - **3 miejsca wątpliwe odłożone bez zmian do weryfikacji z użytkownikiem**:
+    - `#420` (*Cala Venezia*, Trapani, `#4 Workation w Trapani`, `2025-05-12`):
+      brak oficjalnej plaży o tej nazwie w OSM i lokalnych przewodnikach — do
+      sprawdzenia ze zdjęć Hani / pinezki Google Maps z `12.05.2025` (obok
+      *Mura di Tramontana* i *Bastione Conca*).
+    - `#600` (*Portopizza*, Rzym, Revolut `2025-11-17`, `20,00 EUR`, brak
+      podróży): jedyne lokale *Porto Pizza S.r.l.* leżą na dalekich północnych
+      obrzeżach Rzymu (Cesano i Flaminia, 15–25 km od `#648 Domus Viola in San
+      Giovanni`) — do weryfikacji przy dopisywaniu wyjazdu `Rzym z Hanią (2025)`.
+    - `#548` (*Wine Art Gallery*, Santorini, `#37`, Revolut `2020-07-26`,
+      `21,00 EUR`): trzy pasujące kandydatury na wyspie (*Alisachni Art & Wine
+      Gallery* w Megalochori odwiedzanym `25.07`, sklep *Wine & Art* w Firze
+      oraz *Art Space* w Exo Gonia) — do potwierdzenia ze zdjęć/paragonu.
+  - **Bilans jakości lokalizacji po partii 3 (`1 612` aktywnych miejsc)**:
+    w pełni kompletnych **`1 447` (`89,8%`**, wzrost z `1 410` / `87,5%`),
+    do uzupełnienia w `/api/locations/todo` **`165`** (spadek z `202`), braki
+    per pole: `missing_gps` `30` (z `42`), `missing_address` `75` (z `114`),
+    `missing_notes` `46` (z `78`), `not_visited` `64` (z `65`); rozkład:
+    `3` braki = `2`, `2` braki = `46` (z `93`), `1` brak = `117`. Brak zmian
+    kodu aplikacji.
+
 - 2026-12-30 / 2027-01-02: domknięto i zweryfikowano w bazie Neon szkielet
   9-dniowej podróży **`#56` Sycylia 55** (`2026-05-10`–`2026-05-18`, `Wakacje`,
   5 os.: Jarek `#1`, Hania `#2`, Kuba `#3`, Olga `#4`, Adam `#5`, ocena `4.5`,
