@@ -10,6 +10,48 @@ Krotki stan projektu dla nowych sesji. Szczegoly historyczne zostaja w
   Temat PARKING; zakres i technologia nie sa zatwierdzone. Nie rozpoczynac
   realizacji do powrotu uzytkownika do tematu.
 
+- 2027-01-02: przeprowadzono przekrojowy audyt **Gmaila pod kątem polskich
+  organizatorów wycieczek** (Rainbow, Itaka, TUI, Exim Tours, Wezyr Holidays,
+  Ecco Holiday / Travelplanet, Wakacje.pl, Wytwórnia Wypraw, JPEdukacja,
+  Mesti Orienta; backup `scratch/backup_tour_operators_20270102.json`):
+  - **Uzupełniono w bazie Neon 4 istniejące podróże** (z umów PDF i maili):
+    - **`#42` Baśniowa Tajlandia z Rainbow Tours (`2010-02-12`–`2010-02-27`)**:
+      z maila MITOUR/Rainbow potwierdzono wylot i powrót z **Warszawy-Okęcia
+      (`WAW`)** liniami **Turkish Airlines** przez Stambuł — podpięto `#896 WAW`
+      (`2010-02-12` i `2010-02-27`, `tl_id=1871, 1872`), uzupełniono
+      `travels.notes` i zdjęto `#42` z listy braków lotniskowych 4A (zostało `5`).
+    - **`#17` Malediwy Hani i Jarka (`2019-10-30`–`2019-11-08`)**: dopisano w
+      `travels.notes` dane umowy PDF **TUI Poland** (`41745248`, `19 928,00 PLN`,
+      *Sun Island Resort and Spa 4**, FB, 8 nocy, ubezp. Allianz).
+    - **`#34` Tropea z Rainbow (`2021-05-30`–`2021-06-06`)**: dopisano dane
+      zamówienia **Rainbow** `4436129` (`5 143,38 PLN`, `LO8539` `WAW 06:30 →
+      SUF 09:05`, zwrot seatingu `41,82 PLN`).
+    - **`#28` Skopelos Hani i Jarka (`2022-06-14`–`2022-06-21`)**: dopisano dane
+      zamówienia **Rainbow** `4775806` (`5 556,72 PLN`, dokładne godziny
+      `ENT1121`/`ENT1122` `WAW ↔ JSI`).
+  - **Uzupełniono i rozbudowano `TRAVELS_BACKLOG.md` (3E: `49` → `51` pozycji,
+    razem `111` znanych podróży):**
+    - Doprecyzowano **6 istniejących pozycji 3E** o dokładne daty, organizatorów,
+      numery umów, loty i kwoty: *Meksyk* (`2018-01-05`–`2018-01-13`, Rainbow
+      „Hasta la vista!” `2928055`, `WAW ↔ CUN`), *Besarabia — Lwów, Mołdawia,
+      Odessa* (`2018-08-10`–`2018-08-19`, Wytwórnia Wypraw `10515`, `2 205 PLN`),
+      *Tunezja z całą rodzinką* (`2009-06-11`–`2009-06-18`, Exim Tours /
+      Wakacje.pl `616242`, *Mahdia Palace Thalasso 5**, `GDN ↔ MIR`, `5 176 PLN`),
+      *Korfu #1 z Pudełkami* (`2015-06-09`–`2015-06-16`, TUI przelot `23828088`/
+      `23828038`, Enter Air `WAW ↔ CFU`, `1 098 PLN`), *Malta — obóz językowy
+      Hani* (`2018-02-12`–`2018-02-23`, JPEdukacja `12888`) oraz bonusowo
+      *Rodos* (`2016-05-20`–`2016-05-27`, wylot `WAW`).
+    - Dopisano **2 nowo odkryte wyjazdy w 3E**: *Egipt (Taba) + Jerozolima /
+      Petra — Hania i Jarek* (`2009-02-16`–`2009-02-23`, Exim Tours / Wakacje.pl
+      `415145`, *Radisson SAS Taba 5**, `WAW ↔ TCP`, `4 798,02 PLN`) oraz
+      *wyjazd z Wezyr Holidays / Wakacje.pl z Gdańska* (wylot `2012-03-09`,
+      kierunek do potwierdzenia — prawdopodobnie Egipt).
+    - Odnotowano jako **niedodane**: anulowaną w VIII 2017 rezerwację **Ecco
+      Holiday / Travelplanet** „Magia Izraela” (`17–25.10.2017`, z p. Hekiert),
+      brak zrealizowanych umów **Itaki** (tylko 2 zapytania/linki: Turcja 2010
+      i Madera 2020) oraz kurs językowy Olgi na Malcie (JPEdukacja, I 2014).
+    - Brak zmian kodu aplikacji.
+
 - 2027-01-02: wykonano **partię 3 losowych 50 miejsc z największą liczbą braków**
   w bazie Neon (wszystkie `2` rekordy z `missing_count = 3` + `48` losowych z
   `93` rekordów z `missing_count = 2`; backup

@@ -23,8 +23,8 @@ Plik aktualizowany na bieżąco (nie zastępuje roadmapy technicznej w `BACKLOG.
 | — 3B. W budowie / częściowa lub ramowa trasa (7–25 wpisów) | 4 |
 | — 3C. Lekkie placeholdery (1–5 miejsc) | 6 |
 | — 3D. Puste placeholdery (0 miejsc) | 8 |
-| **3E. Niegotowe — jeszcze spoza bazy (do dopisania z pamięci)** | **49** |
-| *Razem wszystkie znane podróże (w bazie + spoza bazy)* | *109* |
+| **3E. Niegotowe — jeszcze spoza bazy (do dopisania z pamięci)** | **51** |
+| *Razem wszystkie znane podróże (w bazie + spoza bazy)* | *111* |
 
 ---
 
@@ -118,7 +118,7 @@ Podróże z udziałem Jarka, które mają już kompletną trasę, lokalizacje i 
 
 ---
 
-## 3. Niegotowe (`[~]` / `[ ]`) — 18 w bazie + 49 spoza bazy
+## 3. Niegotowe (`[~]` / `[ ]`) — 18 w bazie + 51 spoza bazy
 
 ### 3A. Prawie gotowe — w trakcie domknięcia (0)
 
@@ -199,7 +199,7 @@ Wycieczki, które w bazie mają zazwyczaj tylko 1–5 punktów (np. sam hotel z 
 
 ---
 
-### 3E. Niegotowe — jeszcze spoza bazy (do dopisania z pamięci) (49)
+### 3E. Niegotowe — jeszcze spoza bazy (do dopisania z pamięci) (51)
 
 Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do bazy.
 
@@ -215,7 +215,7 @@ Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do b
 - [ ] **Bari — pierwszy raz** · `termin do ustalenia`
 
 **Malta (1)**
-- [ ] **Malta — obóz językowy Hani** · `ok. luty 2018` · uczestnicy: Hania
+- [ ] **Malta — obóz językowy Hani** · `2018-02-12`–`2018-02-23` *(JPEdukacja rez. `12888`, rodzina goszcząca Juanita Zarb Grech, Valletta)* · uczestnicy: Hania
 
 **Hiszpania (5)**
 - [ ] **Pierwszy wyjazd do Sewilli i do dziewczyn (z zahaczeniem o Portugalię)** · `termin do ustalenia`
@@ -226,9 +226,9 @@ Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do b
 
 **Grecja (6)**
 - [ ] **Kreta z Darkiem** · `1998` *(8 lat przed `#55` z 2006)*
-- [ ] **Hania i Jarek — Rodos** · `termin do ustalenia` · uczestnicy: Hania, Jarek
+- [ ] **Hania i Jarek — Rodos** · `2016-05-20`–`2016-05-27` *(wylot `WAW`, Park & Fly `8616282371`; miasto Rodos, Symi, Faliraki, Lindos)* · uczestnicy: Hania, Jarek
 - [ ] **Kos z Romanem i Moniką** · `termin do ustalenia`
-- [ ] **Korfu #1 — z Pudełkami** · `termin do ustalenia`
+- [ ] **Korfu #1 — z Pudełkami** · `2015-06-09`–`2015-06-16` *(TUI Poland przelot czarterowy rez. `23828088`/`23828038`, Enter Air `ENT7235`/`ENT7236` `WAW ↔ CFU`, `1 098,00 PLN` za przelot Hani i Jarka; z Grzegorzem Pudłą)*
 - [ ] **Korfu #2 (pośrodku) — samochodem z Olgą** *(przez Macedonię / Ochryd)* · `termin do ustalenia` · uczestnicy: Jarek, Olga
 - [ ] **Korfu #3 — z Pudełkami i z dziećmi** · `termin do ustalenia`
 
@@ -246,20 +246,22 @@ Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do b
 - [ ] **Drezno — osobny wyjazd** · `termin do ustalenia`
 - [ ] **Międzyzdroje oraz Wolin / część niemiecka** · `termin do ustalenia`
 - [ ] **Strasburg wyłącznie z Kubą** · `termin do ustalenia` · uczestnicy: Jarek, Kuba
-- [ ] **Ukraina — Lwów i Odessa** · `termin do ustalenia`
+- [ ] **Ukraina i Mołdawia — Besarabia (Lwów, Mołdawia, Odessa)** · `2018-08-10`–`2018-08-19` *(Wytwórnia Wypraw zam. `10515`, „Besarabia 10 dni”, autokar z Warszawy Wschodniej, `2 205,00 PLN` z ubezp. KR Signal Iduna)* · uczestnicy: Hania, Jarek
 - [ ] **Bliżej nieokreślone wizyty w Czechach** · `termin do ustalenia` *(do rozbicia po przypomnieniu)*
 
 **Europa Północna i Zachodnia (2)**
 - [ ] **Jarek i Olga — Oslo** · `2014` · uczestnicy: Jarek, Olga
 - [ ] **Studencka wyprawa: Dublin, Irlandia, Wielka Brytania i Holandia** · `termin do ustalenia` · uczestnicy: Jarek
 
-#### Wyjazdy wakacyjne i rodzinne — poza Europą i Turcja (8)
+#### Wyjazdy wakacyjne i rodzinne — poza Europą i Turcja (10)
 
-- [ ] **Meksyk** · `termin do ustalenia` · uczestnicy: Hania, Jarek
+- [ ] **Meksyk (objazd „Hasta la vista!”)** · `2018-01-05`–`2018-01-13` *(Rainbow Tours rez. `2928055`, loty `WAW ↔ CUN`, dopłata do wyższej klasy na powrocie, przelew `5 461,82 PLN` `11.12.2017`, parking Park4You Okęcie)* · uczestnicy: Hania, Jarek
+- [ ] **Egipt (Taba) + Jerozolima / Petra — Hania i Jarek** · `2009-02-16`–`2009-02-23` *(Exim Tours / Wakacje.pl rez. `415145`/`238230`, hotel `Radisson SAS Taba 5*` AI, loty `AMV 1169`/`AMV 1168` `WAW ↔ TCP`, `4 798,02 PLN`; Jerozolima Gratis + korespondencja z Bożeną Hennig o 2-dniowej wycieczce Petra + Amman + Jerozolima)* · uczestnicy: Hania, Jarek
+- [ ] **Wyjazd z Wezyr Holidays z Gdańska** *(kierunek do potwierdzenia — prawdopodobnie Egipt; do sprawdzenia, czy nie pokrywa się z jedną z pozycji egipskich)* · wylot `2012-03-09` *(Wakacje.pl / Wezyr Holidays, wylot `16:30` z `GDN`)*
 - [ ] **Egipt z teściami** · `termin do ustalenia`
 - [ ] **Egipt — Jarek i Kuba** · `termin do ustalenia` · uczestnicy: Jarek, Kuba
 - [ ] **Tunezja z Darkiem** · `termin do ustalenia`
-- [ ] **Tunezja z całą rodzinką** · `termin do ustalenia`
+- [ ] **Tunezja z całą rodzinką (Mahdia)** · `2009-06-11`–`2009-06-18` *(Exim Tours / Wakacje.pl rez. `616242`/`255722`, hotel `Mahdia Palace Thalasso 5*` FB, loty `LSK 869`/`LSK 870` `GDN ↔ MIR`, `5 176,00 PLN`)* · uczestnicy: Hania, Jarek, Olga, Kuba
 - [ ] **Pierwszy raz w Turcji z Miedzią** · `termin do ustalenia`
 - [ ] **Turcja (Hania i Olga)** · `termin do ustalenia` · uczestnicy: Hania, Olga
 - [ ] **Turcja (Hania z Moniką)** · `termin do ustalenia` · uczestnicy: Hania, Monika
@@ -280,12 +282,11 @@ Nazwy i orientacyjne daty są robocze — do doprecyzowania przy wpisywaniu do b
 
 ## 4. Braki lotniskowe i lotniska niepodpięte (audyt 2026-12-29)
 
-### 4A. Do uzupełnienia w istniejących podróżach w bazie (6)
+### 4A. Do uzupełnienia w istniejących podróżach w bazie (5)
 
 Docelowe lotniska są już podpięte (i uporządkowane chronologicznie), natomiast do ustalenia i dopisania przy późniejszym uzupełnianiu tych podróży zostały:
 
 - [ ] **#55 Kreta rodzinnie z Neckermannem (2006)** — brak polskiego lotniska wylotu/powrotu (`HER` już podpięte).
-- [ ] **#42 Baśniowa Tajlandia z Rainbow Tours (2010)** — brak polskiego lotniska wylotu/powrotu (`BKK` już podpięte, tranzyt `Stambuł-Atatürk ISL/IST` dodany jako niepodpięty i zapisany w `notes`).
 - [ ] **#41 Hania i Jarek w Kenii (2014)** — do potwierdzenia polskie lotnisko wylotu/powrotu (prawdopodobnie `WAW`; `MBA` już podpięte, tranzyt `Hurghada HRG` dodany jako niepodpięty).
 - [ ] **#30 Porto i Braga (2022)** — brak polskiego lotniska wylotu/powrotu dla rezerwacji Ryanair (`OPO` już podpięte).
 - [ ] **#24 Hania i Jarek na Azorach (2023)** — brak 2 z 3 lotów wewnętrznych między wyspami (`WAW ↔ LIS ↔ PDL` i `PDL → FLW` już podpięte z Gmaila; reszta + prom Atlânticoline do dopisania z notatek Jarka).
